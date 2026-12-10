@@ -167,6 +167,7 @@ views:
       entity: climate.living_room_airco
       name: Air conditioning
       icon: mdi:air-conditioner
+      state_color: true
       show_state: true
       card_layout: large
       sub_button:
@@ -179,6 +180,13 @@ views:
       button_type: state
       entity: weather.knmi_eindhoven
       name: Weather today
+      button_action:
+        tap_action:
+          action: navigate
+          navigation_path: '#weather'
+      tap_action:
+        action: navigate
+        navigation_path: '#weather'
       card_layout: large-2-rows
       show_state: true
       show_attribute: true
@@ -228,7 +236,7 @@ views:
         - entity: sensor.living_room_temperature
           show_state: true
           show_background: false
-          show_icon: false
+          icon: mdi:thermometer
         - entity: sensor.living_room_lights_on
           show_state: true
           show_background: false
@@ -240,6 +248,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -267,7 +278,7 @@ views:
         - entity: sensor.kitchen_motion_3_temperature
           show_state: true
           show_background: false
-          show_icon: false
+          icon: mdi:thermometer
         - entity: sensor.kitchen_lights_on
           show_state: true
           show_background: false
@@ -279,6 +290,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -306,7 +320,7 @@ views:
         - entity: sensor.office_sensor_temperature
           show_state: true
           show_background: false
-          show_icon: false
+          icon: mdi:thermometer
         - entity: sensor.office_lights_on
           show_state: true
           show_background: false
@@ -318,6 +332,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -345,7 +362,7 @@ views:
         - entity: sensor.bedroom_temperature_temperature
           show_state: true
           show_background: false
-          show_icon: false
+          icon: mdi:thermometer
         - entity: sensor.bedroom_lights_on
           show_state: true
           show_background: false
@@ -357,6 +374,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -384,7 +404,7 @@ views:
         - entity: sensor.frontdoor_sensor_temperature
           show_state: true
           show_background: false
-          show_icon: false
+          icon: mdi:thermometer
         - entity: sensor.hallway_lights_on
           show_state: true
           show_background: false
@@ -396,6 +416,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -431,6 +454,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -466,6 +492,9 @@ views:
         columns: 6
         rows: 2
       card_layout: large
+      styles: '.bubble-content-container { align-self: center; }
+
+        '
   - type: grid
     cards:
     - type: custom:bubble-card
@@ -560,6 +589,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_bright
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_bright
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -570,6 +605,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_bright_warm
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_bright_warm
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -582,6 +623,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_concentrate
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_concentrate
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -592,6 +639,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_dimmed
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_dimmed
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -604,6 +657,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_palm_beach
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_palm_beach
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -614,6 +673,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_relax
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_relax
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -626,6 +691,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_soho
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_soho
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -636,6 +707,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.living_tokyo
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.living_tokyo
       - type: custom:bubble-card
         card_type: separator
         name: Climate
@@ -662,6 +739,7 @@ views:
         entity: climate.living_room_airco
         name: Air conditioning
         icon: mdi:air-conditioner
+        state_color: true
         show_state: true
         sub_button:
         - name: HVAC modes menu
@@ -741,6 +819,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.kitchen_on
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.kitchen_on
       - type: custom:bubble-card
         card_type: separator
         name: Presence
@@ -828,6 +912,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.office_bright
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.office_bright
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -838,6 +928,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.office_colors
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.office_colors
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -850,6 +946,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.office_concentrate
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.office_concentrate
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -860,6 +962,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.office_night
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.office_night
       - type: history-graph
         title: Temperature (24 h)
         hours_to_show: 24
@@ -927,6 +1035,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.bedroom_day
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_day
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -937,6 +1051,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.bedroom_day_bright
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_day_bright
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -949,6 +1069,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.bedroom_dimmed
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_dimmed
       - type: history-graph
         title: Temperature (24 h)
         hours_to_show: 24
@@ -1002,6 +1128,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.hallway_bright
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.hallway_bright
         - type: custom:bubble-card
           card_type: button
           button_type: name
@@ -1012,6 +1144,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.hallway_day
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.hallway_day
       - type: horizontal-stack
         cards:
         - type: custom:bubble-card
@@ -1024,6 +1162,12 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.hallway_night
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.hallway_night
       - type: custom:bubble-card
         card_type: separator
         name: Presence
@@ -1111,6 +1255,43 @@ views:
         modules:
         - default
         - ulm_icon
+    - type: custom:bubble-card
+      card_type: pop-up
+      hash: '#weather'
+      name: Weather
+      icon: mdi:weather-partly-cloudy
+      entity: weather.knmi_eindhoven
+      button_type: state
+      show_state: true
+      modules:
+      - default
+      sub_button:
+        main: []
+        bottom: []
+      cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Rain radar
+        icon: mdi:radar
+      - type: picture
+        image: https://image.buienradar.nl/2.0/image/animation/RadarMapRainNL?height=512&width=500&renderBackground=True&renderBranding=False&renderText=True
+        tap_action:
+          action: url
+          url_path: https://www.buienradar.nl
+      - type: custom:bubble-card
+        card_type: separator
+        name: Forecast
+        icon: mdi:calendar-week
+      - type: weather-forecast
+        entity: weather.knmi_eindhoven
+        forecast_type: hourly
+        show_current: false
+        show_forecast: true
+      - type: weather-forecast
+        entity: weather.knmi_eindhoven
+        forecast_type: daily
+        show_current: false
+        show_forecast: true
   - type: grid
     cards:
     - type: custom:bubble-card
