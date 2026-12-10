@@ -517,14 +517,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.living_room_lights
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -753,39 +745,6 @@ views:
                 entity_id: scene.living_tokyo
               data:
                 transition: 0.5
-      - type: custom:bubble-card
-        card_type: separator
-        name: Climate
-        icon: mdi:thermostat
-      - type: custom:bubble-card
-        card_type: climate
-        entity: climate.living_room
-        name: Central heating
-        icon: mdi:radiator
-        min_temp: 17
-        max_temp: 23
-        step: 0.5
-        state_color: true
-        show_state: true
-        show_attribute: true
-        attribute: current_temperature
-        sub_button:
-        - name: HVAC modes menu
-          select_attribute: hvac_modes
-          state_background: false
-          show_arrow: false
-      - type: custom:bubble-card
-        card_type: climate
-        entity: climate.living_room_airco
-        name: Air conditioning
-        icon: mdi:air-conditioner
-        state_color: true
-        show_state: true
-        sub_button:
-        - name: HVAC modes menu
-          select_attribute: hvac_modes
-          state_background: false
-          show_arrow: false
       - type: history-graph
         title: Temperature (24 h)
         hours_to_show: 24
@@ -807,14 +766,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.kitchen_lights
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -912,14 +863,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.office_lights
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -1069,14 +1012,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.bedroom_lights
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -1192,14 +1127,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.hallway_lights
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -1316,15 +1243,7 @@ views:
       modules:
       - default
       sub_button:
-        main:
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.bathroom_lights
+        main: []
         bottom: []
       cards:
       - type: custom:bubble-card
@@ -1362,15 +1281,7 @@ views:
       modules:
       - default
       sub_button:
-        main:
-        - name: All off
-          icon: mdi:lightbulb-off-outline
-          show_background: true
-          tap_action:
-            action: perform-action
-            perform_action: light.turn_off
-            target:
-              entity_id: light.toilet_lights
+        main: []
         bottom: []
       cards:
       - type: custom:bubble-card

@@ -69,14 +69,6 @@ for i, (name, slug, prefix, icon, temp, hum, motion, lights) in enumerate(ROOMS,
     sc = scenes(prefix, name)
     if sc:
         cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
-    if slug == "living_room":
-        modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_background": False, "show_arrow": False}]
-        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Climate", "icon": "mdi:thermostat"},
-          {"type": "custom:bubble-card", "card_type": "climate", "entity": "climate.living_room", "name": "Central heating",
-           "icon": "mdi:radiator", "min_temp": 17, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True,
-           "show_attribute": True, "attribute": "current_temperature", "sub_button": modes},
-          {"type": "custom:bubble-card", "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
-           "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "sub_button": modes}]
     presence = [e for e in (motion, "binary_sensor.frontdoor_sensor_contact" if slug == "hallway" else None) if e]
     if presence:
         cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Presence", "icon": "mdi:motion-sensor"}]
@@ -86,8 +78,7 @@ for i, (name, slug, prefix, icon, temp, hum, motion, lights) in enumerate(ROOMS,
         cards += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
-        "sub_button": {"main": head + [{"name": "All off", "icon": "mdi:lightbulb-off-outline", "show_background": True,
-            "tap_action": {"action": "perform-action", "perform_action": "light.turn_off", "target": {"entity_id": group}}}], "bottom": []}, "cards": cards})
+        "sub_button": {"main": head, "bottom": []}, "cards": cards})
     nav |= {f"{i}_name": name, f"{i}_icon": icon, f"{i}_link": hash_, f"{i}_entity": group}
     if motion: nav[f"{i}_pir_sensor"] = motion
 
