@@ -28,7 +28,8 @@ Scenes → Blueprints → Import Blueprint** and paste the **raw** URL.
 ├── LICENSE
 ├── README.md
 ├── scripts/
-│   └── ha_install.py                # install into Home Assistant (uv)
+│   ├── ha_install.py                # install into Home Assistant (uv)
+│   └── gen_home_dashboard.py        # generates dashboards/home-bubble.yaml
 ├── dashboards/
 │   └── home-bubble.yaml             # ULM-style Bubble Card dashboard
 ├── helpers/

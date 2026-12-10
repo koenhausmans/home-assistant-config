@@ -1,0 +1,212 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["websockets>=12", "pyyaml>=6"]
+# ///
+"""Generate dashboards/home-bubble.yaml. Scene buttons come from live scene entities.
+
+Usage: scripts/gen_home_dashboard.py, then scripts/ha_install.py dashboards home-bubble
+"""
+
+import re
+
+import yaml
+
+from ha_install import REPO, HAClient, get_config
+
+with HAClient(get_config(False)) as ha:
+    names = {s["entity_id"]: s["attributes"].get("friendly_name", "") for s in ha.call("get_states")}
+
+ROOMS = [  # (name, slug, scene prefix, icon, temp, humidity, motion, lights)
+ ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature","sensor.living_room_humidity",None,
+  [("light.living_room_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.living_room_globe","Globe","mdi:globe-light-outline"),
+   ("light.living_room_standing","Standing lamp","mdi:floor-lamp-outline"),("light.dinnertable_left","Dinner table left","mdi:ceiling-light-multiple-outline"),
+   ("light.dinnertable_right","Dinner table right","mdi:ceiling-light-multiple-outline")]),
+ ("Kitchen","kitchen","kitchen","mdi:fridge-outline","sensor.kitchen_motion_3_temperature",None,"binary_sensor.kitchen_motion_3_occupancy",
+  [("light.kitchen_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.kitchen_lightstrip","Light strip","mdi:led-strip-variant"),
+   ("light.kitchen_lightstrip_top","Light strip top","mdi:led-strip-variant")]),
+ ("Office","office","office","mdi:desk","sensor.office_sensor_temperature","sensor.office_sensor_humidity",None,
+  [("light.office_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.office_desklight_light","Desk light","mdi:desk-lamp"),
+   ("light.office_lightstrip","Light strip","mdi:led-strip-variant")]),
+ ("Bedroom","bedroom","bedroom","mdi:bed-outline","sensor.bedroom_temperature_temperature","sensor.bedroom_temperature_humidity",None,
+  [("light.bedroom_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.bedroom_standing","Standing lamp","mdi:floor-lamp-outline")]),
+ ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature",None,"binary_sensor.hallway_motion_occupancy_2",
+  [("light.hallway_ceiling","Ceiling","mdi:ceiling-light-outline")]),
+ ("Bathroom","bathroom","bathroom","mdi:shower","",None,None,
+  [("light.bathroom_mirror","Mirror","mdi:mirror"),("light.bathroom_spots","Spots","mdi:light-recessed")]),
+ ("Toilet","toilet","toilet","mdi:toilet","",None,None,[("light.toilet_ceiling","Ceiling","mdi:ceiling-light-outline")]),
+]
+
+def sub(entity, icon=None, **kw):
+    b = {"entity": entity, "show_state": True, "show_background": False}
+    if icon: b["icon"] = icon
+    return b | kw
+
+def scenes(prefix, room):
+    out = []
+    for e in sorted(names):
+        if e.startswith(f"scene.{prefix}_") and not e.endswith("_off"):
+            label = re.sub(rf"^{re.escape(prefix)}\s*-?\s*", "", names[e], flags=re.I).strip() or names[e]
+            out.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "name",
+                        "name": label.capitalize(), "icon": "mdi:palette-outline",
+                        "tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
+                        "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
+    return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
+
+room_cards, popups, nav = [], [], {"type": "custom:bubble-card", "card_type": "horizontal-buttons-stack", "auto_order": True}
+for i, (name, slug, prefix, icon, temp, hum, motion, lights) in enumerate(ROOMS, 1):
+    group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
+    subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
+    room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
+        "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon"],
+        "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
+        "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
+        "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n"})
+    head = [sub(e, None, show_icon=True) for e in (temp, hum) if e]
+    cards = [{"type": "custom:bubble-card", "card_type": "separator", "name": "Lights", "icon": "mdi:lightbulb-outline"}]
+    cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "slider", "entity": e, "name": n,
+               "icon": ic, "show_state": True, "modules": ["default", "ulm_icon"]} for e, n, ic in lights]
+    sc = scenes(prefix, name)
+    if sc:
+        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
+    if slug == "living_room":
+        modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_background": False, "show_arrow": False}]
+        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Climate", "icon": "mdi:thermostat"},
+          {"type": "custom:bubble-card", "card_type": "climate", "entity": "climate.living_room", "name": "Central heating",
+           "icon": "mdi:radiator", "min_temp": 17, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True,
+           "show_attribute": True, "attribute": "current_temperature", "sub_button": modes},
+          {"type": "custom:bubble-card", "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
+           "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "sub_button": modes}]
+    presence = [e for e in (motion, "binary_sensor.frontdoor_sensor_contact" if slug == "hallway" else None) if e]
+    if presence:
+        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Presence", "icon": "mdi:motion-sensor"}]
+        cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": e,
+                   "show_state": True, "show_last_changed": True} for e in presence]
+    if temp:
+        cards += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
+    popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
+        "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
+        "sub_button": {"main": head + [{"name": "All off", "icon": "mdi:lightbulb-off-outline", "show_background": True,
+            "tap_action": {"action": "perform-action", "perform_action": "light.turn_off", "target": {"entity_id": group}}}], "bottom": []}, "cards": cards})
+    nav |= {f"{i}_name": name, f"{i}_icon": icon, f"{i}_link": hash_, f"{i}_entity": group}
+    if motion: nav[f"{i}_pir_sensor"] = motion
+
+B = "custom:bubble-card"
+VAC = "vacuum.roborock_qrevo_master"
+PRINTER_DEV, AMS_DEV, AMS_HT_DEV = "3e33c4e522ff2944ddc80ed8bcea3fd7", "5048ad5e4696e2a7552e5a9f8fcfa27b", "ad1cbcf25b073b0932127969cd6e72a0"
+modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_background": False, "show_arrow": False}]
+
+def act(action, entity):
+    return {"action": "perform-action", "perform_action": action, "target": {"entity_id": entity}}
+
+def status(cond, card):
+    return {"type": "conditional", "conditions": [cond], "card": card}
+
+badges = [
+    {"type": "entity", "entity": "person.koen_hausmans", "show_name": False, "show_icon": True, "show_entity_picture": True},
+    {"type": "entity", "entity": "weather.knmi_eindhoven", "show_state": True},
+    {"type": "entity", "entity": "sensor.outside_temperature", "show_state": True},
+    {"type": "entity", "entity": "sensor.lights_on_total", "icon": "mdi:lightbulb-group", "show_state": True,
+     "tap_action": {"action": "more-info", "entity": "light.all_lights"},
+     "visibility": [{"condition": "numeric_state", "entity": "sensor.lights_on_total", "above": 0}]},
+    {"type": "entity", "entity": "light.all_lights", "name": "All off", "icon": "mdi:lightbulb-off-outline",
+     "show_name": True, "show_state": False, "tap_action": act("light.turn_off", "light.all_lights"),
+     "visibility": [{"condition": "state", "entity": "light.all_lights", "state": "on"}]},
+]
+
+status_cards = [
+    status({"condition": "state", "entity": VAC, "state": "cleaning"},
+           {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "name": "Vacuum cleaning",
+            "icon": "mdi:robot-vacuum", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "vacuum"},
+            "sub_button": [{"entity": "sensor.roborock_qrevo_master_battery", "show_state": True, "show_background": False}]}),
+    status({"condition": "state", "entity": "sensor.p1s_print_status", "state": "running"},
+           {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
+            "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},
+            "sub_button": [{"entity": "sensor.p1s_remaining_time", "show_state": True, "show_background": False, "icon": "mdi:timer-sand"}]}),
+    status({"condition": "state", "entity": "input_boolean.washing_machine_running", "state": "on"},
+           {"type": B, "card_type": "button", "button_type": "state", "entity": "input_boolean.washing_machine_running",
+            "name": "Washing machine running", "icon": "mdi:washing-machine",
+            "sub_button": [{"entity": "sensor.washing_machine_power", "show_state": True, "show_background": False}]}),
+    status({"condition": "state", "entity": "binary_sensor.frontdoor_sensor_contact", "state": "on"},
+           {"type": B, "card_type": "button", "button_type": "state", "entity": "binary_sensor.frontdoor_sensor_contact",
+            "name": "Front door open", "icon": "mdi:door-open", "show_last_changed": True}),
+]
+
+climate = [
+    {"type": "heading", "heading": "Climate", "heading_style": "title"},
+    {"type": B, "card_type": "climate", "entity": "climate.living_room", "name": "Central heating", "icon": "mdi:radiator",
+     "min_temp": 17, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True, "card_layout": "large",
+     "show_attribute": True, "attribute": "current_temperature", "sub_button": modes},
+    {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
+     "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes},
+    {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
+     "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
+     "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
+                    sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
+                    sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
+]
+
+weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
+    "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    "cards": [{"type": B, "card_type": "separator", "name": "Rain radar", "icon": "mdi:radar"},
+              {"type": "iframe", "aspect_ratio": "100%",
+               "url": "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&size=2b&voor=1"},
+              {"type": B, "card_type": "separator", "name": "Forecast", "icon": "mdi:calendar-week"},
+              {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
+               "default_forecast": "hourly", "forecast_types": "hourly", "forecast": {"extra_attribute": "precipitation_probability"}},
+              {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
+               "default_forecast": "daily", "forecast_types": "daily", "forecast": {"extra_attribute": "precipitation_probability"}}]}
+
+home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "type": "sections", "max_columns": 2,
+        "badges": badges,
+        "sections": [{"type": "grid", "cards": [{"type": "heading", "heading": "Status", "heading_style": "title"}] + status_cards,
+                      "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
+                     {"type": "grid", "cards": climate},
+                     {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
+                     {"type": "grid", "cards": popups + [weather_popup]},
+                     {"type": "grid", "cards": [nav]}]}
+
+vacuum = {"title": "Vacuum", "path": "vacuum", "icon": "mdi:robot-vacuum", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "column_span": 2, "cards": [
+        {"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
+         "map_source": {"camera": "image.roborock_qrevo_master_appartement_custom",
+                        "crop": {"top": 215, "bottom": 175, "left": 190, "right": 205}},
+         "map_locked": True, "calibration_source": {"camera": True}},
+        {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "icon": "mdi:robot-vacuum",
+         "name": "Robot vacuum", "show_state": True, "show_last_changed": True, "tap_action": {"action": "more-info"},
+         "sub_button": [sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
+                        {"name": "Return to dock", "icon": "mdi:home", "show_background": False, "tap_action": act("vacuum.return_to_base", VAC)},
+                        {"name": "Pause", "icon": "mdi:pause", "show_background": False, "tap_action": act("vacuum.pause", VAC)},
+                        {"name": "Start", "icon": "mdi:play", "tap_action": act("vacuum.start", VAC)}]},
+        {"type": B, "card_type": "button", "button_type": "name", "name": "Clean kitchen", "icon": "mdi:play",
+         "tap_action": {"action": "perform-action", "perform_action": "button.press",
+                        "target": {"entity_id": "button.roborock_qrevo_master_kitchen_clean"}}}]}]}
+
+energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
+                               {"type": "energy-sources-table"}]},
+    {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-devices-graph"}, {"type": "energy-water-graph"}]}]}
+
+bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "cards": [{"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
+                               {"type": "custom:ha-bambulab-print_control-card", "printer": PRINTER_DEV}]},
+    {"type": "grid", "cards": [{"type": "custom:ha-bambulab-ams-card", "ams": AMS_DEV, "style": "vector"},
+                               {"type": "custom:ha-bambulab-ams-card", "ams": AMS_HT_DEV, "style": "vector"},
+                               {"type": B, "card_type": "button", "button_type": "switch", "entity": "switch.3d_printer_power_strip_1",
+                                "name": "P1S power", "icon": "mdi:power-plug", "sub_button": [sub("sensor.p1s_power")]}]}]}
+
+temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
+temperature = {"title": "Temperature", "path": "temperature", "icon": "mdi:thermometer", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "column_span": 2, "cards": [
+        {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
+         "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]},
+        {"type": "weather-forecast", "entity": "weather.knmi_eindhoven", "forecast_type": "daily", "show_current": True, "show_forecast": True}]}]}
+
+mapview = {"title": "Map", "path": "map", "icon": "mdi:map", "type": "panel",
+           "cards": [{"type": "map", "entities": [{"entity": "person.koen_hausmans"}], "hours_to_show": 24}]}
+
+dash = {"x-meta": {"title": "Home (Bubble)", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
+        "views": [home, vacuum, energy, bambu, temperature, mapview]}
+hdr = "# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble\n# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated by scripts/gen_home_dashboard.py; edit that, not this file.\n"
+(REPO / "dashboards/home-bubble.yaml").open("w").write(hdr + yaml.dump(dash, Dumper=type('D', (yaml.SafeDumper,), {'ignore_aliases': lambda *a: True}), sort_keys=False, allow_unicode=True, width=120))
