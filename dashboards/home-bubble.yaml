@@ -225,9 +225,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.living_room_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -252,9 +256,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.kitchen_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -279,9 +287,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.office_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -306,9 +318,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.bedroom_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -333,9 +349,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.hallway_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -356,9 +376,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.bathroom_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -379,9 +403,13 @@ views:
         show_state: true
         show_background: false
         icon: mdi:lightbulb-group-outline
+        tap_action:
+          action: more-info
+          entity: light.toilet_lights
       grid_options:
         columns: 6
-        rows: 1
+        rows: 2
+      card_layout: large-2-rows
   - type: grid
     cards:
     - type: custom:bubble-card
