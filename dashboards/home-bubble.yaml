@@ -216,22 +216,30 @@ views:
         navigation_path: '#living-room'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.living_room_temperature
-        show_state: true
-        show_background: false
-        show_icon: false
-      - entity: sensor.living_room_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.living_room_lights
+          action: navigate
+          navigation_path: '#living-room'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.living_room_temperature
+          show_state: true
+          show_background: false
+          show_icon: false
+        - entity: sensor.living_room_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.living_room_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -247,22 +255,30 @@ views:
         navigation_path: '#kitchen'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.kitchen_motion_3_temperature
-        show_state: true
-        show_background: false
-        show_icon: false
-      - entity: sensor.kitchen_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.kitchen_lights
+          action: navigate
+          navigation_path: '#kitchen'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.kitchen_motion_3_temperature
+          show_state: true
+          show_background: false
+          show_icon: false
+        - entity: sensor.kitchen_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.kitchen_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -278,22 +294,30 @@ views:
         navigation_path: '#office'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.office_sensor_temperature
-        show_state: true
-        show_background: false
-        show_icon: false
-      - entity: sensor.office_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.office_lights
+          action: navigate
+          navigation_path: '#office'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.office_sensor_temperature
+          show_state: true
+          show_background: false
+          show_icon: false
+        - entity: sensor.office_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.office_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -309,22 +333,30 @@ views:
         navigation_path: '#bedroom'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.bedroom_temperature_temperature
-        show_state: true
-        show_background: false
-        show_icon: false
-      - entity: sensor.bedroom_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.bedroom_lights
+          action: navigate
+          navigation_path: '#bedroom'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.bedroom_temperature_temperature
+          show_state: true
+          show_background: false
+          show_icon: false
+        - entity: sensor.bedroom_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.bedroom_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -340,22 +372,30 @@ views:
         navigation_path: '#hallway'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.frontdoor_sensor_temperature
-        show_state: true
-        show_background: false
-        show_icon: false
-      - entity: sensor.hallway_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.hallway_lights
+          action: navigate
+          navigation_path: '#hallway'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.frontdoor_sensor_temperature
+          show_state: true
+          show_background: false
+          show_icon: false
+        - entity: sensor.hallway_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.hallway_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -371,18 +411,26 @@ views:
         navigation_path: '#bathroom'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.bathroom_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.bathroom_lights
+          action: navigate
+          navigation_path: '#bathroom'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.bathroom_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.bathroom_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -398,18 +446,26 @@ views:
         navigation_path: '#toilet'
       hold_action:
         action: toggle
-      sub_button:
-      - entity: sensor.toilet_lights_on
-        show_state: true
-        show_background: false
-        icon: mdi:lightbulb-group-outline
+      button_action:
         tap_action:
-          action: more-info
-          entity: light.toilet_lights
+          action: navigate
+          navigation_path: '#toilet'
+        hold_action:
+          action: toggle
+      sub_button:
+        main: []
+        bottom:
+        - entity: sensor.toilet_lights_on
+          show_state: true
+          show_background: false
+          icon: mdi:lightbulb-group-outline
+          tap_action:
+            action: more-info
+            entity: light.toilet_lights
       grid_options:
         columns: 6
         rows: 2
-      card_layout: large-2-rows
+      card_layout: large
   - type: grid
     cards:
     - type: custom:bubble-card
