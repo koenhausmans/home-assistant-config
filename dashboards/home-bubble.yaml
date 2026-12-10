@@ -1351,21 +1351,25 @@ views:
         icon: mdi:radar
       - type: iframe
         aspect_ratio: 100%
-        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&size=3&voor=1
+        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&size=2b&voor=1
       - type: custom:bubble-card
         card_type: separator
         name: Forecast
         icon: mdi:calendar-week
-      - type: weather-forecast
+      - type: custom:weather-forecast-card
         entity: weather.knmi_eindhoven
-        forecast_type: hourly
         show_current: false
-        show_forecast: true
-      - type: weather-forecast
+        default_forecast: hourly
+        forecast_types: hourly
+        forecast:
+          extra_attribute: precipitation_probability
+      - type: custom:weather-forecast-card
         entity: weather.knmi_eindhoven
-        forecast_type: daily
         show_current: false
-        show_forecast: true
+        default_forecast: daily
+        forecast_types: daily
+        forecast:
+          extra_attribute: precipitation_probability
   - type: grid
     cards:
     - type: custom:bubble-card
