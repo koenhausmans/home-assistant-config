@@ -48,6 +48,17 @@ group:
         - light.toilet_ceiling
       hide_members: false
       all: false
+    - name: All lights
+      entities:
+        - light.living_room_lights
+        - light.kitchen_lights
+        - light.office_lights
+        - light.bedroom_lights
+        - light.hallway_lights
+        - light.bathroom_lights
+        - light.toilet_lights
+      hide_members: false
+      all: false
 
 template:
   sensor:
@@ -71,4 +82,7 @@ template:
       unit_of_measurement: "on"
     - name: Toilet lights on
       state: "{{ state_attr('light.toilet_lights', 'entity_id') | select('is_state', 'on') | list | count }}"
+      unit_of_measurement: "on"
+    - name: Lights on total
+      state: "{{ expand('light.all_lights') | selectattr('state', 'eq', 'on') | list | count }}"
       unit_of_measurement: "on"
