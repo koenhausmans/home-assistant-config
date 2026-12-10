@@ -1,5 +1,5 @@
-# ULM-style home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble
-# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml, themes/ulm-bubble.yaml.
+# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble
+# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated; edit freely.
 x-meta:
   title: Home (Bubble)
   icon: mdi:home-variant-outline
@@ -7,9 +7,9 @@ x-meta:
 views:
 - title: Home
   path: home
+  icon: mdi:home-variant-outline
   type: sections
   max_columns: 2
-  theme: ULM Bubble
   badges:
   - type: entity
     entity: person.koen_hausmans
@@ -22,7 +22,180 @@ views:
   - type: entity
     entity: sensor.outside_temperature
     show_state: true
+  - type: entity
+    entity: sensor.lights_on_total
+    icon: mdi:lightbulb-group
+    show_state: true
+    tap_action:
+      action: more-info
+      entity: light.all_lights
+    visibility:
+    - condition: numeric_state
+      entity: sensor.lights_on_total
+      above: 0
+  - type: entity
+    entity: light.all_lights
+    name: All off
+    icon: mdi:lightbulb-off-outline
+    show_name: true
+    show_state: false
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_off
+      target:
+        entity_id: light.all_lights
+    visibility:
+    - condition: state
+      entity: light.all_lights
+      state: 'on'
   sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Status
+      heading_style: title
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: vacuum.roborock_qrevo_master
+        state: cleaning
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: vacuum.roborock_qrevo_master
+        name: Vacuum cleaning
+        icon: mdi:robot-vacuum
+        show_state: true
+        tap_action:
+          action: navigate
+          navigation_path: vacuum
+        sub_button:
+        - entity: sensor.roborock_qrevo_master_battery
+          show_state: true
+          show_background: false
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.p1s_print_status
+        state: running
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.p1s_print_progress
+        name: Printing
+        icon: mdi:printer-3d-nozzle
+        show_state: true
+        tap_action:
+          action: navigate
+          navigation_path: bambu
+        sub_button:
+        - entity: sensor.p1s_remaining_time
+          show_state: true
+          show_background: false
+          icon: mdi:timer-sand
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_boolean.washing_machine_running
+        state: 'on'
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: input_boolean.washing_machine_running
+        name: Washing machine running
+        icon: mdi:washing-machine
+        sub_button:
+        - entity: sensor.washing_machine_power
+          show_state: true
+          show_background: false
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.frontdoor_sensor_contact
+        state: 'on'
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: binary_sensor.frontdoor_sensor_contact
+        name: Front door open
+        icon: mdi:door-open
+        show_last_changed: true
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: vacuum.roborock_qrevo_master
+        state: cleaning
+      - condition: state
+        entity: sensor.p1s_print_status
+        state: running
+      - condition: state
+        entity: input_boolean.washing_machine_running
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.frontdoor_sensor_contact
+        state: 'on'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Climate
+      heading_style: title
+    - type: custom:bubble-card
+      card_type: climate
+      entity: climate.living_room
+      name: Central heating
+      icon: mdi:radiator
+      min_temp: 17
+      max_temp: 23
+      step: 0.5
+      state_color: true
+      show_state: true
+      card_layout: large
+      show_attribute: true
+      attribute: current_temperature
+      sub_button:
+      - name: HVAC modes menu
+        select_attribute: hvac_modes
+        state_background: false
+        show_arrow: false
+    - type: custom:bubble-card
+      card_type: climate
+      entity: climate.living_room_airco
+      name: Air conditioning
+      icon: mdi:air-conditioner
+      show_state: true
+      card_layout: large
+      sub_button:
+      - name: HVAC modes menu
+        select_attribute: hvac_modes
+        state_background: false
+        show_arrow: false
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: weather.knmi_eindhoven
+      name: Weather today
+      card_layout: large-2-rows
+      show_state: true
+      show_attribute: true
+      attribute: temperature
+      sub_button:
+      - entity: sensor.knmi_max_temperature_today
+        show_state: true
+        show_background: false
+        icon: mdi:thermometer-chevron-up
+      - entity: sensor.knmi_min_temperature_today
+        show_state: true
+        show_background: false
+        icon: mdi:thermometer-chevron-down
+      - entity: sensor.knmi_precipitation_today
+        show_state: true
+        show_background: false
+        icon: mdi:weather-rainy
   - type: grid
     cards:
     - type: heading
@@ -54,8 +227,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -82,8 +254,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -110,8 +281,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -138,8 +308,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -166,8 +335,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -190,8 +358,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
     - type: custom:bubble-card
       card_type: button
       button_type: state
@@ -214,8 +381,7 @@ views:
         icon: mdi:lightbulb-group-outline
       grid_options:
         columns: 6
-        rows: 2
-      card_layout: large-2-rows
+        rows: 1
   - type: grid
     cards:
     - type: custom:bubble-card
@@ -402,7 +568,7 @@ views:
         show_state: true
         show_attribute: true
         attribute: current_temperature
-        sub_button: &id001
+        sub_button:
         - name: HVAC modes menu
           select_attribute: hvac_modes
           state_background: false
@@ -413,7 +579,16 @@ views:
         name: Air conditioning
         icon: mdi:air-conditioner
         show_state: true
-        sub_button: *id001
+        sub_button:
+        - name: HVAC modes menu
+          select_attribute: hvac_modes
+          state_background: false
+          show_arrow: false
+      - type: history-graph
+        title: Temperature (24 h)
+        hours_to_show: 24
+        entities:
+        - entity: sensor.living_room_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -492,6 +667,11 @@ views:
         entity: binary_sensor.kitchen_motion_3_occupancy
         show_state: true
         show_last_changed: true
+      - type: history-graph
+        title: Temperature (24 h)
+        hours_to_show: 24
+        entities:
+        - entity: sensor.kitchen_motion_3_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#office'
@@ -596,6 +776,11 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.office_night
+      - type: history-graph
+        title: Temperature (24 h)
+        hours_to_show: 24
+        entities:
+        - entity: sensor.office_sensor_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -680,6 +865,11 @@ views:
             perform_action: scene.turn_on
             target:
               entity_id: scene.bedroom_dimmed
+      - type: history-graph
+        title: Temperature (24 h)
+        hours_to_show: 24
+        entities:
+        - entity: sensor.bedroom_temperature_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -766,6 +956,11 @@ views:
         entity: binary_sensor.frontdoor_sensor_contact
         show_state: true
         show_last_changed: true
+      - type: history-graph
+        title: Temperature (24 h)
+        hours_to_show: 24
+        entities:
+        - entity: sensor.frontdoor_sensor_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bathroom'
@@ -867,3 +1062,167 @@ views:
       7_icon: mdi:toilet
       7_link: '#toilet'
       7_entity: light.toilet_lights
+- title: Vacuum
+  path: vacuum
+  icon: mdi:robot-vacuum
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:xiaomi-vacuum-map-card
+      vacuum_platform: Roborock
+      entity: vacuum.roborock_qrevo_master
+      map_source:
+        camera: image.roborock_qrevo_master_appartement_custom
+        crop:
+          top: 215
+          bottom: 175
+          left: 190
+          right: 205
+      map_locked: true
+      calibration_source:
+        camera: true
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: vacuum.roborock_qrevo_master
+      icon: mdi:robot-vacuum
+      name: Robot vacuum
+      show_state: true
+      show_last_changed: true
+      tap_action:
+        action: more-info
+      sub_button:
+      - entity: sensor.roborock_qrevo_master_battery
+        show_state: true
+        show_background: false
+        icon: mdi:battery
+      - name: Return to dock
+        icon: mdi:home
+        show_background: false
+        tap_action:
+          action: perform-action
+          perform_action: vacuum.return_to_base
+          target:
+            entity_id: vacuum.roborock_qrevo_master
+      - name: Pause
+        icon: mdi:pause
+        show_background: false
+        tap_action:
+          action: perform-action
+          perform_action: vacuum.pause
+          target:
+            entity_id: vacuum.roborock_qrevo_master
+      - name: Start
+        icon: mdi:play
+        tap_action:
+          action: perform-action
+          perform_action: vacuum.start
+          target:
+            entity_id: vacuum.roborock_qrevo_master
+    - type: custom:bubble-card
+      card_type: button
+      button_type: name
+      name: Clean kitchen
+      icon: mdi:play
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.roborock_qrevo_master_kitchen_clean
+- title: Energy
+  path: energy
+  icon: mdi:lightning-bolt
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: energy-date-selection
+    - type: energy-distribution
+      link_dashboard: true
+    - type: energy-sources-table
+  - type: grid
+    cards:
+    - type: energy-usage-graph
+    - type: energy-devices-graph
+    - type: energy-water-graph
+- title: Bambu P1S
+  path: bambu
+  icon: mdi:printer-3d
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: custom:ha-bambulab-print_status-card
+      printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
+      style: simple
+    - type: custom:ha-bambulab-print_control-card
+      printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
+  - type: grid
+    cards:
+    - type: custom:ha-bambulab-ams-card
+      ams: 5048ad5e4696e2a7552e5a9f8fcfa27b
+      style: vector
+    - type: custom:ha-bambulab-ams-card
+      ams: ad1cbcf25b073b0932127969cd6e72a0
+      style: vector
+    - type: custom:bubble-card
+      card_type: button
+      button_type: switch
+      entity: switch.3d_printer_power_strip_1
+      name: P1S power
+      icon: mdi:power-plug
+      sub_button:
+      - entity: sensor.p1s_power
+        show_state: true
+        show_background: false
+- title: Temperature
+  path: temperature
+  icon: mdi:thermometer
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:apexcharts-card
+      graph_span: 48h
+      header:
+        show: true
+        title: Temperature
+        show_states: true
+        colorize_states: true
+      apex_config:
+        legend:
+          show: false
+      series:
+      - entity: sensor.living_room_temperature
+        name: Living room
+      - entity: sensor.kitchen_motion_3_temperature
+        name: Kitchen
+      - entity: sensor.office_sensor_temperature
+        name: Office
+      - entity: sensor.bedroom_temperature_temperature
+        name: Bedroom
+      - entity: sensor.frontdoor_sensor_temperature
+        name: Hallway
+      - entity: sensor.outside_temperature
+        name: Outside
+    - type: weather-forecast
+      entity: weather.knmi_eindhoven
+      forecast_type: daily
+      show_current: true
+      show_forecast: true
+- title: Map
+  path: map
+  icon: mdi:map
+  type: panel
+  cards:
+  - type: map
+    entities:
+    - entity: person.koen_hausmans
+    hours_to_show: 24
