@@ -1,6 +1,6 @@
 # Home Assistant config
 
-My Home Assistant configuration: automation blueprints, dashboards, helpers and theme,
+My Home Assistant configuration: automation blueprints, dashboards and helpers,
 installed with [`scripts/ha_install.py`](#install-via-script).
 
 ## Blueprints
@@ -35,8 +35,6 @@ Scenes → Blueprints → Import Blueprint** and paste the **raw** URL.
 │   └── rooms.yaml                   # light group + "lights on" sensor per room
 ├── bubble-modules/
 │   └── ulm_icon.yaml                # shared Bubble Card icon style
-├── themes/
-│   └── ulm-bubble.yaml              # copied to /config/themes by hand
 └── blueprints/
     ├── lighting/
     │   ├── motion_light_multisensor.yaml
@@ -368,19 +366,7 @@ confirmation. Helpers removed from the repo are never deleted from Home Assistan
 Bubble Card modules in `bubble-modules/<id>.yaml` are written through
 [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which must be installed.
 
-### Dashboard theme
-
-Themes must be files on Home Assistant, so `themes/ulm-bubble.yaml` is installed by hand:
-
-1. Copy it to `/config/themes/ulm-bubble.yaml` (Samba, File editor or SSH add-on).
-2. Make sure `configuration.yaml` loads the folder, then restart once:
-   ```yaml
-   frontend:
-     themes: !include_dir_merge_named themes
-   ```
-3. After later changes, run the **Frontend: Reload themes** action.
-
-The `home-bubble` dashboard selects the theme itself; Bubble Card v3.4+ is required.
+The `home-bubble` dashboard uses Bubble Card's own styling (no theme) and needs Bubble Card v3.4+.
 
 ## Optional: update notifications
 

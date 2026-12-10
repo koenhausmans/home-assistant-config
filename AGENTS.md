@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Home Assistant config: automation blueprints, dashboards, helpers, Bubble Card modules and theme (YAML + README). No build, tests or CI. `scripts/ha_install.py` deploys everything except the theme through the HA API.
+Home Assistant config: automation blueprints, dashboards, helpers and Bubble Card modules (YAML + README). No build, tests or CI. `scripts/ha_install.py` deploys everything through the HA API.
 
 ## Invariants
 
