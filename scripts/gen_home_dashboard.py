@@ -120,7 +120,7 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
         "{% set out = namespace(cards=[]) %}{% for i in ns.items %}"
         "{% set out.cards = out.cards + [{'type': 'custom:bubble-card', 'card_type': 'button', 'button_type': 'state',"
         " 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules': ['default']}] %}"
-        "{% endfor %}{{ out.cards | to_json }}"))
+        "{% endfor %}{{ out.cards }}"))
     # line 1 "<title> (N)", line 2 "Name (level), ..."; renderTemplate renders Jinja server-side
     styles = ("${(() => {\n"
               f"  const r = renderTemplate({json.dumps(listing)});\n"
