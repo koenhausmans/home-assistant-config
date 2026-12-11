@@ -209,8 +209,9 @@ def find_blueprint_path(blueprints: dict[str, dict], source_url: str) -> str | N
 
 
 # --- helpers ---------------------------------------------------------------
-# helpers/*.yaml: {handler: {step: [{name: ..., <form fields>}]}}, e.g. group → light.
-# Entries are matched by domain + title. Helpers removed from the repo are never deleted.
+# helpers/*.yaml: {handler: {step: [{name: ..., <form fields>}]}}, e.g. group → light, for
+# config-flow helpers; {domain: [{name: ..., <fields>}]}, e.g. input_select, for collection
+# helpers. Matched by domain + name. Helpers removed from the repo are never deleted.
 
 
 def install_helpers(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -> list:
@@ -220,15 +221,24 @@ def install_helpers(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -
         name = file.relative_to(REPO)
         try:
             data = yaml.safe_load(file.read_text()) or {}
+            collections = {d: v for d, v in data.items() if isinstance(v, list)}
             items = [
                 (handler, step, item)
                 for handler, steps in data.items()
+                if handler not in collections
                 for step, step_items in steps.items()
                 for item in step_items
             ]
         except (AttributeError, yaml.YAMLError) as err:
             results.append((name, f"FAILED: {err}"))
             continue
+        for domain, domain_items in collections.items():
+            for item in domain_items:
+                label = f"{name} [{domain}] {item.get('name')}"
+                try:
+                    results.append((label, install_collection_helper(ha, domain, item, label, dry_run, yes)))
+                except (HAError, KeyError, TypeError) as err:
+                    results.append((label, f"FAILED: {err}"))
         for handler, step, item in items:
             label = f"{name} [{handler}.{step}] {item.get('name')}"
             try:
@@ -245,6 +255,24 @@ def install_helpers(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -
             except (HAError, KeyError, TypeError) as err:
                 results.append((label, f"FAILED: {err}"))
     return results
+
+
+def install_collection_helper(ha: HAClient, domain: str, item: dict, label: str, dry_run: bool, yes: bool) -> str:
+    current = next((h for h in ha.call(f"{domain}/list") if h.get("name") == item["name"]), None)
+    if current is None:
+        if not dry_run:
+            ha.call(f"{domain}/create", **item)
+        return "created"
+    live = {k: current.get(k) for k in item}
+    if live == item:
+        return "unchanged"
+    if not yes:
+        show_diff(live, item, label)
+        if dry_run or input(f"Update helper '{item['name']}'? [y/N]: ").strip().lower() not in ("y", "yes"):
+            return "skipped (differs from Home Assistant)"
+    if not dry_run:
+        ha.call(f"{domain}/update", **{f"{domain}_id": current["id"]}, **item)
+    return "updated"
 
 
 def finish_flow(ha: HAClient, path: str, flow_id: str, data: dict) -> None:

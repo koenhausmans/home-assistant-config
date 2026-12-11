@@ -1,0 +1,10 @@
+# Appliance helpers, created by scripts/ha_install.py (helpers target).
+# Washing machine cycle state, driven by the washing_machine_done_notifier blueprint.
+
+input_select:
+  - name: Washing machine
+    icon: mdi:washing-machine
+    options:
+      - Standby
+      - Running
+      - Done
