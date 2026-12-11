@@ -302,11 +302,11 @@ views:
       - room_status
       tap_action:
         action: navigate
-        navigation_path: vacuum
+        navigation_path: '#vacuum'
       button_action:
         tap_action:
           action: navigate
-          navigation_path: vacuum
+          navigation_path: '#vacuum'
       sub_button:
       - entity: sensor.roborock_qrevo_master_battery
         show_state: true
@@ -1508,6 +1508,74 @@ views:
           extra_attribute: precipitation_probability
     - type: custom:bubble-card
       card_type: pop-up
+      hash: '#vacuum'
+      name: Robot vacuum
+      icon: mdi:robot-vacuum
+      entity: vacuum.roborock_qrevo_master
+      button_type: state
+      show_state: true
+      modules:
+      - default
+      sub_button:
+        main:
+        - entity: sensor.roborock_qrevo_master_battery
+          show_state: true
+          show_background: false
+          icon: mdi:battery
+        - name: Return to dock
+          icon: mdi:home-import-outline
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.return_to_base
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state_not: docked
+        - name: Pause
+          icon: mdi:pause
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.pause
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - cleaning
+            - returning
+        - name: Start
+          icon: mdi:play
+          tap_action:
+            action: navigate
+            navigation_path: '#vacuum-start'
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - docked
+            - idle
+            - paused
+            - error
+        bottom: []
+      cards:
+      - type: custom:xiaomi-vacuum-map-card
+        vacuum_platform: Roborock
+        entity: vacuum.roborock_qrevo_master
+        map_source:
+          camera: image.roborock_qrevo_master_appartement_custom
+          crop:
+            top: 215
+            bottom: 175
+            left: 190
+            right: 205
+        map_locked: true
+        calibration_source:
+          camera: true
+    - type: custom:bubble-card
+      card_type: pop-up
       hash: '#vacuum-start'
       name: Start cleaning
       icon: mdi:robot-vacuum
@@ -1668,76 +1736,6 @@ views:
         card:
           type: vertical-stack
         card_param: cards
-- title: Vacuum
-  path: vacuum
-  icon: mdi:robot-vacuum
-  type: sections
-  max_columns: 2
-  sections:
-  - type: grid
-    column_span: 2
-    cards:
-    - type: custom:xiaomi-vacuum-map-card
-      vacuum_platform: Roborock
-      entity: vacuum.roborock_qrevo_master
-      map_source:
-        camera: image.roborock_qrevo_master_appartement_custom
-        crop:
-          top: 215
-          bottom: 175
-          left: 190
-          right: 205
-      map_locked: true
-      calibration_source:
-        camera: true
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: vacuum.roborock_qrevo_master
-      icon: mdi:robot-vacuum
-      name: Robot vacuum
-      show_state: true
-      show_last_changed: true
-      tap_action:
-        action: more-info
-      sub_button:
-      - entity: sensor.roborock_qrevo_master_battery
-        show_state: true
-        show_background: false
-        icon: mdi:battery
-      - name: Return to dock
-        icon: mdi:home
-        show_background: false
-        tap_action:
-          action: perform-action
-          perform_action: vacuum.return_to_base
-          target:
-            entity_id: vacuum.roborock_qrevo_master
-      - name: Pause
-        icon: mdi:pause
-        show_background: false
-        tap_action:
-          action: perform-action
-          perform_action: vacuum.pause
-          target:
-            entity_id: vacuum.roborock_qrevo_master
-      - name: Start
-        icon: mdi:play
-        tap_action:
-          action: perform-action
-          perform_action: vacuum.start
-          target:
-            entity_id: vacuum.roborock_qrevo_master
-    - type: custom:bubble-card
-      card_type: button
-      button_type: name
-      name: Clean kitchen
-      icon: mdi:play
-      tap_action:
-        action: perform-action
-        perform_action: button.press
-        target:
-          entity_id: button.roborock_qrevo_master_kitchen_clean
 - title: Energy
   path: energy
   icon: mdi:lightning-bolt

@@ -213,20 +213,32 @@ def clean(name, icon, area=None):
             "tap_action": action, "button_action": {"tap_action": action}}
 
 
+vacuum_controls = [
+    sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
+    {"name": "Return to dock", "icon": "mdi:home-import-outline", "tap_action": act("vacuum.return_to_base", VAC),
+     "visibility": [{"condition": "state", "entity": VAC, "state_not": "docked"}]},
+    {"name": "Pause", "icon": "mdi:pause", "tap_action": act("vacuum.pause", VAC),
+     "visibility": vac_state("cleaning", "returning")},
+    {"name": "Start", "icon": "mdi:play", "tap_action": {"action": "navigate", "navigation_path": "#vacuum-start"},
+     "visibility": vac_state("docked", "idle", "paused", "error")},
+]
+
 vacuum_cards = [
     {"type": "heading", "heading": "Vacuum", "heading_style": "title"},
     {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
      "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon", "room_status"],
-     "tap_action": {"action": "navigate", "navigation_path": "vacuum"},
-     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "vacuum"}},
-     "sub_button": [sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
-                    {"name": "Return to dock", "icon": "mdi:home-import-outline", "tap_action": act("vacuum.return_to_base", VAC),
-                     "visibility": [{"condition": "state", "entity": VAC, "state_not": "docked"}]},
-                    {"name": "Pause", "icon": "mdi:pause", "tap_action": act("vacuum.pause", VAC),
-                     "visibility": vac_state("cleaning", "returning")},
-                    {"name": "Start", "icon": "mdi:play", "tap_action": {"action": "navigate", "navigation_path": "#vacuum-start"},
-                     "visibility": vac_state("docked", "idle", "paused", "error")}]},
+     "tap_action": {"action": "navigate", "navigation_path": "#vacuum"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#vacuum"}},
+     "sub_button": vacuum_controls},
 ]
+
+vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
+    "entity": VAC, "button_type": "state", "show_state": True, "modules": ["default"],
+    "sub_button": {"main": vacuum_controls, "bottom": []},
+    "cards": [{"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
+               "map_source": {"camera": "image.roborock_qrevo_master_appartement_custom",
+                              "crop": {"top": 215, "bottom": 175, "left": 190, "right": 205}},
+               "map_locked": True, "calibration_source": {"camera": True}}]}
 
 vacuum_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum-start", "name": "Start cleaning", "icon": "mdi:robot-vacuum",
     "entity": VAC, "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
@@ -242,23 +254,7 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                      {"type": "grid", "cards": climate},
                      {"type": "grid", "cards": vacuum_cards},
                      {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
-                     {"type": "grid", "cards": popups + [weather_popup, vacuum_popup] + alert_popups}]}
-
-vacuum = {"title": "Vacuum", "path": "vacuum", "icon": "mdi:robot-vacuum", "type": "sections", "max_columns": 2, "sections": [
-    {"type": "grid", "column_span": 2, "cards": [
-        {"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
-         "map_source": {"camera": "image.roborock_qrevo_master_appartement_custom",
-                        "crop": {"top": 215, "bottom": 175, "left": 190, "right": 205}},
-         "map_locked": True, "calibration_source": {"camera": True}},
-        {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "icon": "mdi:robot-vacuum",
-         "name": "Robot vacuum", "show_state": True, "show_last_changed": True, "tap_action": {"action": "more-info"},
-         "sub_button": [sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
-                        {"name": "Return to dock", "icon": "mdi:home", "show_background": False, "tap_action": act("vacuum.return_to_base", VAC)},
-                        {"name": "Pause", "icon": "mdi:pause", "show_background": False, "tap_action": act("vacuum.pause", VAC)},
-                        {"name": "Start", "icon": "mdi:play", "tap_action": act("vacuum.start", VAC)}]},
-        {"type": B, "card_type": "button", "button_type": "name", "name": "Clean kitchen", "icon": "mdi:play",
-         "tap_action": {"action": "perform-action", "perform_action": "button.press",
-                        "target": {"entity_id": "button.roborock_qrevo_master_kitchen_clean"}}}]}]}
+                     {"type": "grid", "cards": popups + [weather_popup, vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
 energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
@@ -284,6 +280,6 @@ mapview = {"title": "Map", "path": "map", "icon": "mdi:map", "type": "panel",
            "cards": [{"type": "map", "entities": [{"entity": "person.koen_hausmans"}], "hours_to_show": 24}]}
 
 dash = {"x-meta": {"title": "Home (Bubble)", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
-        "views": [home, vacuum, energy, bambu, temperature, mapview]}
+        "views": [home, energy, bambu, temperature, mapview]}
 hdr = "# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble\n# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated by scripts/gen_home_dashboard.py; edit that, not this file.\n"
 (REPO / "dashboards/home-bubble.yaml").open("w").write(hdr + yaml.dump(dash, Dumper=type('D', (yaml.SafeDumper,), {'ignore_aliases': lambda *a: True}), sort_keys=False, allow_unicode=True, width=120))
