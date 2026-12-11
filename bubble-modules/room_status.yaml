@@ -1,6 +1,6 @@
 room_status:
   name: Room status
-  version: v1.2
+  version: v1.3
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
@@ -33,8 +33,20 @@ room_status:
       if (!tint) return '';
       const pct = Number(hass.states[progress[entity]]?.state);
       // busy with a known progress: fill only up to that percentage, like a progress bar
-      const fill = !alert && (busy[entity] || []).includes(state) && pct >= 0 && pct <= 100
+      const bar = !alert && (busy[entity] || []).includes(state) && pct >= 0 && pct <= 100;
+      const fill = bar
         ? `linear-gradient(to right, ${tint} ${pct}%, transparent ${pct}%)`
         : `linear-gradient(${tint}, ${tint})`;
-      return `.bubble-button-card-container { background-image: ${fill} !important; }`;
+      // a glow sweeping left to right over the filled part of the bar
+      const glow = bar ? `
+        .bubble-button-card-container::after {
+          content: ''; position: absolute; inset: 0 auto 0 0; width: ${pct}%;
+          border-radius: inherit; pointer-events: none;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) no-repeat;
+          background-size: 30% 100%;
+          animation: room-status-glow 2.5s linear infinite;
+        }
+        @keyframes room-status-glow { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+        @media (prefers-reduced-motion: reduce) { .bubble-button-card-container::after { animation: none; background: none; } }` : '';
+      return `.bubble-button-card-container { background-image: ${fill} !important; }${glow}`;
     })()}
