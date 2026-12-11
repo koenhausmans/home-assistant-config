@@ -8,6 +8,7 @@
 Usage: scripts/gen_home_dashboard.py, then scripts/ha_install.py dashboards home-bubble
 """
 
+import json
 import re
 
 import yaml
@@ -107,21 +108,37 @@ badges = [
 ALERT_TEMPLATES = {h["name"]: h["state"] for h in yaml.safe_load((REPO / "helpers/alerts.yaml").read_text())["template"]["sensor"]}
 
 
-def device_alert(count_sensor, helper_name, title, icon):
-    # reuse the helper's Jinja so the list always matches its count
+alert_popups = []
+
+
+def device_alert(count_sensor, helper_name, title, icon, hash_):
+    # reuse the helper's Jinja so the summary and list always match its count
     listing = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", "{{ ns.items | to_json }}")
     assert listing != ALERT_TEMPLATES[helper_name], f"{helper_name}: template must end in {{{{ ns.items | count }}}}"
+    # line 1 "<title> (N)", line 2 "Name (level), ..."; renderTemplate renders Jinja server-side
+    styles = ("${(() => {\n"
+              f"  const r = renderTemplate({json.dumps(listing)});\n"
+              "  let items = [];\n"
+              "  try { items = Array.isArray(r) ? r : JSON.parse(r || '[]'); } catch (e) {}\n"
+              f"  const name = card.querySelector('.bubble-name'), line = card.querySelector('.bubble-state');\n"
+              f"  if (name) name.innerText = `{title} (${{items.length}})`;\n"
+              "  if (line) line.innerText = items.map((i) => i.level ? `${i.name} (${i.level})` : i.name).join(', ');\n"
+              "  return '';\n"
+              "})()}\n")
+    alert_popups.append({"type": B, "card_type": "pop-up", "hash": hash_, "name": title, "icon": icon,
+                         "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+                         "cards": [{"type": "custom:auto-entities", "filter": {"template": listing}, "show_empty": False,
+                                    "card": {"type": "entities"}}]})
+    nav = {"action": "navigate", "navigation_path": hash_}
     return status({"condition": "numeric_state", "entity": count_sensor, "above": 0},
-                  {"type": "vertical-stack", "cards": [
-                      {"type": B, "card_type": "button", "button_type": "state", "entity": count_sensor, "name": title,
-                       "icon": icon, "show_state": True, "modules": ["default", "room_status"]},
-                      {"type": "custom:auto-entities", "filter": {"template": listing}, "show_empty": False,
-                       "card": {"type": "entities"}}]})
+                  {"type": B, "card_type": "button", "button_type": "state", "entity": count_sensor, "name": title,
+                   "icon": icon, "show_state": True, "modules": ["default", "room_status"], "styles": styles,
+                   "tap_action": nav, "button_action": {"tap_action": nav}})
 
 
 status_cards = [
-    device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline"),
-    device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect"),
+    device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline", "#low-batteries"),
+    device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect", "#disconnected-devices"),
     status({"condition": "state", "entity": "sensor.p1s_print_status", "state": "running"},
            {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
             "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},
@@ -216,7 +233,7 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                      {"type": "grid", "cards": climate},
                      {"type": "grid", "cards": vacuum_cards},
                      {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
-                     {"type": "grid", "cards": popups + [weather_popup, vacuum_popup]}]}
+                     {"type": "grid", "cards": popups + [weather_popup, vacuum_popup] + alert_popups}]}
 
 vacuum = {"title": "Vacuum", "path": "vacuum", "icon": "mdi:robot-vacuum", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [

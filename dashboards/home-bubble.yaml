@@ -60,60 +60,67 @@ views:
         entity: sensor.low_battery_count
         above: 0
       card:
-        type: vertical-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: state
-          entity: sensor.low_battery_count
-          name: Low batteries
-          icon: mdi:battery-alert-variant-outline
-          show_state: true
-          modules:
-          - default
-          - room_status
-        - type: custom:auto-entities
-          filter:
-            template: "{% set skip = label_devices('no_alerts') %} {% set app = integration_entities('mobile_app') %} {% set\
-              \ ns = namespace(items=[], devices=[]) %} {% for s in (states.sensor | list) + (states.binary_sensor | list)\n\
-              \     if s.attributes.device_class is defined and s.attributes.device_class == 'battery'\n     and s.entity_id\
-              \ not in app %}\n  {% set d = device_id(s.entity_id) %}\n  {% set low = s.state == 'on' if s.domain == 'binary_sensor'\n\
-              \     else (s.state | is_number and s.state | float <= 15) %}\n  {% if low and d and d not in skip and d not\
-              \ in ns.devices %}\n    {% set ns.devices = ns.devices + [d] %}\n    {% set ns.items = ns.items + [{'entity':\
-              \ s.entity_id,\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif %}\n\
-              {% endfor %} {{ ns.items | to_json }}"
-          show_empty: false
-          card:
-            type: entities
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.low_battery_count
+        name: Low batteries
+        icon: mdi:battery-alert-variant-outline
+        show_state: true
+        modules:
+        - default
+        - room_status
+        styles: "${(() => {\n  const r = renderTemplate(\"{% set skip = label_devices('no_alerts') %} {% set app = integration_entities('mobile_app')\
+          \ %} {% set ns = namespace(items=[], devices=[]) %} {% for s in (states.sensor | list) + (states.binary_sensor |\
+          \ list)\\n     if s.attributes.device_class is defined and s.attributes.device_class == 'battery'\\n     and s.entity_id\
+          \ not in app %}\\n  {% set d = device_id(s.entity_id) %}\\n  {% set low = s.state == 'on' if s.domain == 'binary_sensor'\\\
+          n     else (s.state | is_number and s.state | float <= 15) %}\\n  {% if low and d and d not in skip and d not in\
+          \ ns.devices %}\\n    {% set ns.devices = ns.devices + [d] %}\\n    {% set ns.items = ns.items + [{'entity': s.entity_id,\\\
+          n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name'),\\n         'level': 'low' if s.domain\
+          \ == 'binary_sensor' else (s.state | float | round) ~ '%'}] %}\\n  {% endif %}\\n{% endfor %} {{ ns.items | to_json\
+          \ }}\");\n  let items = [];\n  try { items = Array.isArray(r) ? r : JSON.parse(r || '[]'); } catch (e) {}\n  const\
+          \ name = card.querySelector('.bubble-name'), line = card.querySelector('.bubble-state');\n  if (name) name.innerText\
+          \ = `Low batteries (${items.length})`;\n  if (line) line.innerText = items.map((i) => i.level ? `${i.name} (${i.level})`\
+          \ : i.name).join(', ');\n  return '';\n})()}\n"
+        tap_action:
+          action: navigate
+          navigation_path: '#low-batteries'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#low-batteries'
     - type: conditional
       conditions:
       - condition: numeric_state
         entity: sensor.disconnected_device_count
         above: 0
       card:
-        type: vertical-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: state
-          entity: sensor.disconnected_device_count
-          name: Disconnected devices
-          icon: mdi:lan-disconnect
-          show_state: true
-          modules:
-          - default
-          - room_status
-        - type: custom:auto-entities
-          filter:
-            template: "{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[]) %} {% set loaded = states\
-              \ | map(attribute='entity_id') | list %} {% for d in loaded | map('device_id') | reject('none') | unique\n \
-              \    if d not in skip %}\n  {% set es = device_entities(d) | select('in', loaded) | list %}\n  {% if es and\
-              \ es | map('states') | reject('eq', 'unavailable') | list | count == 0 %}\n    {% set ns.items = ns.items +\
-              \ [{'entity': es[0],\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif\
-              \ %}\n{% endfor %} {{ ns.items | to_json }}"
-          show_empty: false
-          card:
-            type: entities
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.disconnected_device_count
+        name: Disconnected devices
+        icon: mdi:lan-disconnect
+        show_state: true
+        modules:
+        - default
+        - room_status
+        styles: "${(() => {\n  const r = renderTemplate(\"{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[])\
+          \ %} {% set loaded = states | map(attribute='entity_id') | list %} {% for d in loaded | map('device_id') | reject('none')\
+          \ | unique\\n     if d not in skip %}\\n  {% set es = device_entities(d) | select('in', loaded) | list %}\\n  {%\
+          \ if es and es | map('states') | reject('eq', 'unavailable') | list | count == 0 %}\\n    {% set ns.items = ns.items\
+          \ + [{'entity': es[0],\\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\\n  {% endif\
+          \ %}\\n{% endfor %} {{ ns.items | to_json }}\");\n  let items = [];\n  try { items = Array.isArray(r) ? r : JSON.parse(r\
+          \ || '[]'); } catch (e) {}\n  const name = card.querySelector('.bubble-name'), line = card.querySelector('.bubble-state');\n\
+          \  if (name) name.innerText = `Disconnected devices (${items.length})`;\n  if (line) line.innerText = items.map((i)\
+          \ => i.level ? `${i.name} (${i.level})` : i.name).join(', ');\n  return '';\n})()}\n"
+        tap_action:
+          action: navigate
+          navigation_path: '#disconnected-devices'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#disconnected-devices'
     - type: conditional
       conditions:
       - condition: state
@@ -1598,6 +1605,55 @@ views:
               perform_action: vacuum.start
               target:
                 entity_id: vacuum.roborock_qrevo_master
+    - type: custom:bubble-card
+      card_type: pop-up
+      hash: '#low-batteries'
+      name: Low batteries
+      icon: mdi:battery-alert-variant-outline
+      button_type: name
+      modules:
+      - default
+      sub_button:
+        main: []
+        bottom: []
+      cards:
+      - type: custom:auto-entities
+        filter:
+          template: "{% set skip = label_devices('no_alerts') %} {% set app = integration_entities('mobile_app') %} {% set\
+            \ ns = namespace(items=[], devices=[]) %} {% for s in (states.sensor | list) + (states.binary_sensor | list)\n\
+            \     if s.attributes.device_class is defined and s.attributes.device_class == 'battery'\n     and s.entity_id\
+            \ not in app %}\n  {% set d = device_id(s.entity_id) %}\n  {% set low = s.state == 'on' if s.domain == 'binary_sensor'\n\
+            \     else (s.state | is_number and s.state | float <= 15) %}\n  {% if low and d and d not in skip and d not in\
+            \ ns.devices %}\n    {% set ns.devices = ns.devices + [d] %}\n    {% set ns.items = ns.items + [{'entity': s.entity_id,\n\
+            \         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name'),\n         'level': 'low' if s.domain\
+            \ == 'binary_sensor' else (s.state | float | round) ~ '%'}] %}\n  {% endif %}\n{% endfor %} {{ ns.items | to_json\
+            \ }}"
+        show_empty: false
+        card:
+          type: entities
+    - type: custom:bubble-card
+      card_type: pop-up
+      hash: '#disconnected-devices'
+      name: Disconnected devices
+      icon: mdi:lan-disconnect
+      button_type: name
+      modules:
+      - default
+      sub_button:
+        main: []
+        bottom: []
+      cards:
+      - type: custom:auto-entities
+        filter:
+          template: "{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[]) %} {% set loaded = states\
+            \ | map(attribute='entity_id') | list %} {% for d in loaded | map('device_id') | reject('none') | unique\n   \
+            \  if d not in skip %}\n  {% set es = device_entities(d) | select('in', loaded) | list %}\n  {% if es and es |\
+            \ map('states') | reject('eq', 'unavailable') | list | count == 0 %}\n    {% set ns.items = ns.items + [{'entity':\
+            \ es[0],\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif %}\n{% endfor\
+            \ %} {{ ns.items | to_json }}"
+        show_empty: false
+        card:
+          type: entities
 - title: Vacuum
   path: vacuum
   icon: mdi:robot-vacuum

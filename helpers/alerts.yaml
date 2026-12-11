@@ -25,7 +25,8 @@ template:
           {% if low and d and d not in skip and d not in ns.devices %}
             {% set ns.devices = ns.devices + [d] %}
             {% set ns.items = ns.items + [{'entity': s.entity_id,
-                 'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}
+                 'name': device_attr(d, 'name_by_user') or device_attr(d, 'name'),
+                 'level': 'low' if s.domain == 'binary_sensor' else (s.state | float | round) ~ '%'}] %}
           {% endif %}
         {% endfor %}
         {{ ns.items | count }}
