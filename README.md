@@ -140,7 +140,9 @@ washing machine the idle mean is typically a couple of watts.
 
 The notification is **sticky** and carries an **Acknowledge** button, and **re-popups every
 20 minutes** (configurable) until you tap it. Tapping Acknowledge on the phone stops the
-loop and clears the card. If a new cycle starts while an alert is still looping, the loop is
+loop and clears the card. The cycle state lives in a dropdown helper
+(**Standby → Running → Done → Standby**), so a dashboard can show it; setting it back to
+Standby from a dashboard also acknowledges. If a new cycle starts while an alert is still looping, the loop is
 cancelled and re-armed automatically (`mode: restart`).
 
 - **The phone target must be a Home Assistant Companion app service** (e.g.
@@ -162,8 +164,12 @@ cancelled and re-armed automatically (`mode: restart`).
 ### Requirements
 
 - A power sensor for the appliance, ideally a **5-minute mean** statistics sensor.
-- One **`input_boolean`** helper (Settings → Devices & Services → Helpers → Toggle),
-  assigned to the cycle-in-progress input. It remembers a cycle is running.
+- One **`input_select`** helper (Settings → Devices & Services → Helpers → Dropdown) with
+  exactly the options `Standby`, `Running` and `Done`, assigned to the cycle state input.
+  `helpers/appliances.yaml` defines it for `scripts/ha_install.py`.
+
+> **Breaking (v0.3.0):** the `running_helper` (`input_boolean`) input was replaced by
+> `state_helper` (`input_select`). Re-select the helper in existing automations.
 - A Home Assistant **Companion app** notify service for the phone (the Acknowledge target).
   Find it under **Developer Tools → Actions** by typing `notify.mobile_app` — pick the
   entry for your phone (e.g. `notify.mobile_app_pixel`).

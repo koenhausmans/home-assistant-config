@@ -15,9 +15,11 @@ blueprint:
     the Home Assistant Companion app because only it emits the action event that
     stops the loop.
 
-    Requires one input_boolean helper (to remember a cycle is in progress) and a
-    Companion-app notify service. Set the running threshold comfortably above the
-    idle threshold.
+    Requires one input_select helper with the options Standby, Running and Done
+    (the cycle state, also usable on a dashboard) and a Companion-app notify
+    service. Setting the helper away from Done (e.g. from a dashboard button)
+    also acknowledges. Set the running threshold comfortably above the idle
+    threshold.
   domain: automation
   source_url: https://github.com/koenhausmans/home-assistant-config/blob/master/blueprints/appliances/washing_machine_done_notifier.yaml
   input:
@@ -70,15 +72,17 @@ blueprint:
       selector:
         duration: {}
 
-    running_helper:
-      name: "Cycle-in-progress helper (input_boolean)"
+    state_helper:
+      name: "Cycle state helper (input_select)"
       description: >
-        A toggle helper that remembers a cycle is running. Create one via
-        Settings → Devices & Services → Helpers → Toggle. It is turned ON when
-        the appliance starts and OFF once the "done" notification is sent.
+        A dropdown helper with exactly the options Standby, Running and Done.
+        Create one via Settings → Devices & Services → Helpers → Dropdown. It is
+        set to Running when the appliance starts, Done when it finishes, and back
+        to Standby when acknowledged. Setting it to Standby yourself (e.g. from a
+        dashboard) acknowledges the alert.
       selector:
         entity:
-          domain: input_boolean
+          domain: input_select
 
     notify_service:
       name: Phone notify service
@@ -164,9 +168,11 @@ action:
       - conditions:
           - "{{ trigger.id == 'running' }}"
         sequence:
-          - service: input_boolean.turn_on
+          - service: input_select.select_option
             target:
-              entity_id: !input running_helper
+              entity_id: !input state_helper
+            data:
+              option: Running
           - service: "{{ notify_service }}"
             data:
               message: clear_notification
@@ -177,13 +183,15 @@ action:
       - conditions:
           - "{{ trigger.id == 'done' }}"
           - condition: state
-            entity_id: !input running_helper
-            state: "on"
+            entity_id: !input state_helper
+            state: Running
         sequence:
-          # Consume the cycle so a later idle dip can't re-alarm.
-          - service: input_boolean.turn_off
+          # Leaving Running consumes the cycle so a later idle dip can't re-alarm.
+          - service: input_select.select_option
             target:
-              entity_id: !input running_helper
+              entity_id: !input state_helper
+            data:
+              option: Done
           - repeat:
               sequence:
                 # Actionable, sticky notification on the phone.
@@ -206,18 +214,32 @@ action:
                         data:
                           title: !input notify_title
                           message: !input notify_message
-                # Wait for the Acknowledge tap, else time out and re-send.
+                # Wait for the Acknowledge tap or the helper leaving Done, else
+                # time out and re-send.
                 - wait_for_trigger:
                     - platform: event
                       event_type: mobile_app_notification_action
                       event_data:
                         action: "{{ action_id }}"
+                    - platform: state
+                      entity_id: !input state_helper
+                      from: Done
                   timeout: !input repeat_interval
                   continue_on_timeout: true
               until:
                 - condition: template
                   value_template: "{{ wait.trigger is not none }}"
-          # Acknowledged → clear the card.
+          # Acknowledged → back to Standby (unless already moved on) and clear the card.
+          - if:
+              - condition: state
+                entity_id: !input state_helper
+                state: Done
+            then:
+              - service: input_select.select_option
+                target:
+                  entity_id: !input state_helper
+                data:
+                  option: Standby
           - service: "{{ notify_service }}"
             data:
               message: clear_notification
