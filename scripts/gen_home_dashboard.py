@@ -244,7 +244,7 @@ vacuum_cards = [
      "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon", "room_status"],
      "tap_action": {"action": "navigate", "navigation_path": "#vacuum"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#vacuum"}},
-     "sub_button": vacuum_controls},
+     "sub_button": vacuum_controls[1:]},
 ]
 
 vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
