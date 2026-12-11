@@ -115,6 +115,12 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
     # reuse the helper's Jinja so the summary and list always match its count
     listing = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", "{{ ns.items | to_json }}")
     assert listing != ALERT_TEMPLATES[helper_name], f"{helper_name}: template must end in {{{{ ns.items | count }}}}"
+    # one Bubble button per device, so the pop-up matches the rest of the dashboard
+    rows = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", (
+        "{% set out = namespace(cards=[]) %}{% for i in ns.items %}"
+        "{% set out.cards = out.cards + [{'type': 'custom:bubble-card', 'card_type': 'button', 'button_type': 'state',"
+        " 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules': ['default']}] %}"
+        "{% endfor %}{{ out.cards | to_json }}"))
     # line 1 "<title> (N)", line 2 "Name (level), ..."; renderTemplate renders Jinja server-side
     styles = ("${(() => {\n"
               f"  const r = renderTemplate({json.dumps(listing)});\n"
@@ -127,8 +133,8 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
               "})()}\n")
     alert_popups.append({"type": B, "card_type": "pop-up", "hash": hash_, "name": title, "icon": icon,
                          "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
-                         "cards": [{"type": "custom:auto-entities", "filter": {"template": listing}, "show_empty": False,
-                                    "card": {"type": "entities"}}]})
+                         "cards": [{"type": "custom:auto-entities", "filter": {"template": rows}, "show_empty": False,
+                                    "card": {"type": "vertical-stack"}, "card_param": "cards"}]})
     nav = {"action": "navigate", "navigation_path": hash_}
     return status({"condition": "numeric_state", "entity": count_sensor, "above": 0},
                   {"type": B, "card_type": "button", "button_type": "state", "entity": count_sensor, "name": title,

@@ -1626,11 +1626,14 @@ views:
             \     else (s.state | is_number and s.state | float <= 15) %}\n  {% if low and d and d not in skip and d not in\
             \ ns.devices %}\n    {% set ns.devices = ns.devices + [d] %}\n    {% set ns.items = ns.items + [{'entity': s.entity_id,\n\
             \         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name'),\n         'level': 'low' if s.domain\
-            \ == 'binary_sensor' else (s.state | float | round) ~ '%'}] %}\n  {% endif %}\n{% endfor %} {{ ns.items | to_json\
-            \ }}"
+            \ == 'binary_sensor' else (s.state | float | round) ~ '%'}] %}\n  {% endif %}\n{% endfor %} {% set out = namespace(cards=[])\
+            \ %}{% for i in ns.items %}{% set out.cards = out.cards + [{'type': 'custom:bubble-card', 'card_type': 'button',\
+            \ 'button_type': 'state', 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules': ['default']}] %}{%\
+            \ endfor %}{{ out.cards | to_json }}"
         show_empty: false
         card:
-          type: entities
+          type: vertical-stack
+        card_param: cards
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#disconnected-devices'
@@ -1650,10 +1653,13 @@ views:
             \  if d not in skip %}\n  {% set es = device_entities(d) | select('in', loaded) | list %}\n  {% if es and es |\
             \ map('states') | reject('eq', 'unavailable') | list | count == 0 %}\n    {% set ns.items = ns.items + [{'entity':\
             \ es[0],\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif %}\n{% endfor\
-            \ %} {{ ns.items | to_json }}"
+            \ %} {% set out = namespace(cards=[]) %}{% for i in ns.items %}{% set out.cards = out.cards + [{'type': 'custom:bubble-card',\
+            \ 'card_type': 'button', 'button_type': 'state', 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules':\
+            \ ['default']}] %}{% endfor %}{{ out.cards | to_json }}"
         show_empty: false
         card:
-          type: entities
+          type: vertical-stack
+        card_param: cards
 - title: Vacuum
   path: vacuum
   icon: mdi:robot-vacuum
