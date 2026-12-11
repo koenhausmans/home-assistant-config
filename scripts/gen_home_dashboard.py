@@ -173,7 +173,7 @@ def clean(name, icon, area=None):
 vacuum_cards = [
     {"type": "heading", "heading": "Vacuum", "heading_style": "title"},
     {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
-     "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon"],
+     "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon", "room_status"],
      "tap_action": {"action": "navigate", "navigation_path": "vacuum"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "vacuum"}},
      "sub_button": [sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),

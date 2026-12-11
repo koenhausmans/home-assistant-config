@@ -4,8 +4,9 @@ room_status:
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
-    active, else light yellow while the entity is on. Alerts are listed per
-    entity (the room's light group) below.
+    active, light blue while a device is busy (e.g. the vacuum cleaning), else
+    light yellow while the entity is on. Alerts and busy states are listed per
+    entity below.
   code: |
     ${(() => {
       const alerts = {
@@ -14,7 +15,12 @@ room_status:
         'light.office_lights': [['binary_sensor.p1s_print_error', 'on']],
         'input_select.washing_machine': [['input_select.washing_machine', 'Done']],
       };
+      const busy = {
+        'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],
+      };
       const alert = (alerts[entity] || []).some(([e, s]) => hass.states[e]?.state === s);
-      const tint = alert ? 'rgba(255, 152, 0, 0.28)' : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
+      const tint = alert ? 'rgba(255, 152, 0, 0.28)'
+        : (busy[entity] || []).includes(state) ? 'rgba(3, 169, 244, 0.10)'
+        : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
       return tint ? `.bubble-button-card-container { background-image: linear-gradient(${tint}, ${tint}) !important; }` : '';
     })()}

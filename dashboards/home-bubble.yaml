@@ -226,6 +226,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: vacuum
