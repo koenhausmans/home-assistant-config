@@ -104,7 +104,24 @@ badges = [
      "visibility": [{"condition": "state", "entity": "light.all_lights", "state": "on"}]},
 ]
 
+ALERT_TEMPLATES = {h["name"]: h["state"] for h in yaml.safe_load((REPO / "helpers/alerts.yaml").read_text())["template"]["sensor"]}
+
+
+def device_alert(count_sensor, helper_name, title, icon):
+    # reuse the helper's Jinja so the list always matches its count
+    listing = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", "{{ ns.items | to_json }}")
+    assert listing != ALERT_TEMPLATES[helper_name], f"{helper_name}: template must end in {{{{ ns.items | count }}}}"
+    return status({"condition": "numeric_state", "entity": count_sensor, "above": 0},
+                  {"type": "vertical-stack", "cards": [
+                      {"type": B, "card_type": "button", "button_type": "state", "entity": count_sensor, "name": title,
+                       "icon": icon, "show_state": True, "modules": ["default", "room_status"]},
+                      {"type": "custom:auto-entities", "filter": {"template": listing}, "show_empty": False,
+                       "card": {"type": "entities"}}]})
+
+
 status_cards = [
+    device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline"),
+    device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect"),
     status({"condition": "state", "entity": "sensor.p1s_print_status", "state": "running"},
            {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
             "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},

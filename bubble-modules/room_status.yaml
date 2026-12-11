@@ -1,6 +1,6 @@
 room_status:
   name: Room status
-  version: v1.0
+  version: v1.1
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
@@ -9,16 +9,20 @@ room_status:
     entity below.
   code: |
     ${(() => {
+      const is = (e, s) => () => hass.states[e]?.state === s;
+      const above0 = (e) => () => Number(hass.states[e]?.state) > 0;
       const alerts = {
-        'light.bathroom_lights': [['input_select.washing_machine', 'Done']],
-        'light.hallway_lights': [['binary_sensor.frontdoor_sensor_contact', 'on']],
-        'light.office_lights': [['binary_sensor.p1s_print_error', 'on']],
-        'input_select.washing_machine': [['input_select.washing_machine', 'Done']],
+        'light.bathroom_lights': [is('input_select.washing_machine', 'Done')],
+        'light.hallway_lights': [is('binary_sensor.frontdoor_sensor_contact', 'on')],
+        'light.office_lights': [is('binary_sensor.p1s_print_error', 'on')],
+        'input_select.washing_machine': [is('input_select.washing_machine', 'Done')],
+        'sensor.low_battery_count': [above0('sensor.low_battery_count')],
+        'sensor.disconnected_device_count': [above0('sensor.disconnected_device_count')],
       };
       const busy = {
         'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],
       };
-      const alert = (alerts[entity] || []).some(([e, s]) => hass.states[e]?.state === s);
+      const alert = (alerts[entity] || []).some((active) => active());
       const tint = alert ? 'rgba(255, 152, 0, 0.28)'
         : (busy[entity] || []).includes(state) ? 'rgba(3, 169, 244, 0.10)'
         : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
