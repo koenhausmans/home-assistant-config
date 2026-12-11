@@ -1317,8 +1317,25 @@ views:
         name: Rain radar
         icon: mdi:radar
       - type: iframe
+        aspect_ratio: 93.1%
+        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=3
+        visibility:
+        - condition: screen
+          media_query: '(min-width: 600px)'
+      - type: iframe
         aspect_ratio: 100%
-        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&size=2b&voor=1
+        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=2b
+        visibility:
+        - condition: screen
+          media_query: '(max-width: 599px)'
+      - type: custom:weather-radar-card
+        data_source: DWD
+        latitude: 51.44
+        longitude: 5.48
+        zoom_level: 9
+        height: 400px
+        show_progress_bar: true
+        show_color_bar: true
       - type: custom:bubble-card
         card_type: separator
         name: Forecast

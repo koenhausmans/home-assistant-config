@@ -138,11 +138,20 @@ climate = [
                     sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
 ]
 
+def buienradar():
+    # the gadget renders at fixed pixel sizes, so pick the one that fits the screen
+    url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
+    return [{"type": "iframe", "aspect_ratio": ratio, "url": url + size,
+             "visibility": [{"condition": "screen", "media_query": query}]}
+            for size, ratio, query in (("3", "93.1%", "(min-width: 600px)"), ("2b", "100%", "(max-width: 599px)"))]
+
+
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
     "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"], "sub_button": {"main": [], "bottom": []},
     "cards": [{"type": B, "card_type": "separator", "name": "Rain radar", "icon": "mdi:radar"},
-              {"type": "iframe", "aspect_ratio": "100%",
-               "url": "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&size=2b&voor=1"},
+              *buienradar(),
+              {"type": "custom:weather-radar-card", "data_source": "DWD", "latitude": 51.44, "longitude": 5.48,
+               "zoom_level": 9, "height": "400px", "show_progress_bar": True, "show_color_bar": True},
               {"type": B, "card_type": "separator", "name": "Forecast", "icon": "mdi:calendar-week"},
               {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
                "default_forecast": "hourly", "forecast_types": "hourly", "forecast": {"extra_attribute": "precipitation_probability"}},
