@@ -194,8 +194,6 @@ weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "
     "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"], "sub_button": {"main": [], "bottom": []},
     "cards": [{"type": B, "card_type": "separator", "name": "Rain radar", "icon": "mdi:radar"},
               *buienradar(),
-              {"type": "custom:weather-radar-card", "data_source": "DWD", "latitude": 51.44, "longitude": 5.48,
-               "zoom_level": 9, "height": "400px", "show_progress_bar": True, "show_color_bar": True},
               {"type": B, "card_type": "separator", "name": "Forecast", "icon": "mdi:calendar-week"},
               {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
                "default_forecast": "hourly", "forecast_types": "hourly", "forecast": {"extra_attribute": "precipitation_probability"}},

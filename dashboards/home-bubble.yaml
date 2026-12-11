@@ -1500,14 +1500,6 @@ views:
         visibility:
         - condition: screen
           media_query: '(max-width: 599px)'
-      - type: custom:weather-radar-card
-        data_source: DWD
-        latitude: 51.44
-        longitude: 5.48
-        zoom_level: 9
-        height: 400px
-        show_progress_bar: true
-        show_color_bar: true
       - type: custom:bubble-card
         card_type: separator
         name: Forecast
