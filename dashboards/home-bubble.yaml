@@ -1489,7 +1489,7 @@ views:
         name: Rain radar
         icon: mdi:radar
       - type: iframe
-        aspect_ratio: 93.1%
+        aspect_ratio: 105%
         url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=3
         visibility:
         - condition: screen
