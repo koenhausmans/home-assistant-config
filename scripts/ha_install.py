@@ -211,7 +211,7 @@ def find_blueprint_path(blueprints: dict[str, dict], source_url: str) -> str | N
 # --- helpers ---------------------------------------------------------------
 # helpers/*.yaml: {handler: {step: [{name: ..., <form fields>}]}}, e.g. group → light, for
 # config-flow helpers; {domain: [{name: ..., <fields>}]}, e.g. input_select, for collection
-# helpers. Matched by domain + name. Helpers removed from the repo are never deleted.
+# helpers and labels. Matched by domain + name. Helpers removed from the repo are never deleted.
 
 
 def install_helpers(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -> list:
@@ -258,10 +258,12 @@ def install_helpers(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -
 
 
 def install_collection_helper(ha: HAClient, domain: str, item: dict, label: str, dry_run: bool, yes: bool) -> str:
-    current = next((h for h in ha.call(f"{domain}/list") if h.get("name") == item["name"]), None)
+    # labels live in a registry, not a helper collection, but share the list/create/update shape
+    api = "config/label_registry" if domain == "label" else domain
+    current = next((h for h in ha.call(f"{api}/list") if h.get("name") == item["name"]), None)
     if current is None:
         if not dry_run:
-            ha.call(f"{domain}/create", **item)
+            ha.call(f"{api}/create", **item)
         return "created"
     live = {k: current.get(k) for k in item}
     if live == item:
@@ -271,7 +273,8 @@ def install_collection_helper(ha: HAClient, domain: str, item: dict, label: str,
         if dry_run or input(f"Update helper '{item['name']}'? [y/N]: ").strip().lower() not in ("y", "yes"):
             return "skipped (differs from Home Assistant)"
     if not dry_run:
-        ha.call(f"{domain}/update", **{f"{domain}_id": current["id"]}, **item)
+        id_key = f"{domain}_id"
+        ha.call(f"{api}/update", **{id_key: current.get(id_key, current.get("id"))}, **item)
     return "updated"
 
 
