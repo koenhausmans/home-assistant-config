@@ -312,6 +312,26 @@ views:
         show_state: true
         show_background: false
         icon: mdi:battery
+      - entity: sensor.roborock_qrevo_master_cleaning_progress
+        show_state: true
+        show_background: false
+        icon: mdi:progress-clock
+        visibility:
+        - condition: state
+          entity: vacuum.roborock_qrevo_master
+          state:
+          - cleaning
+          - returning
+      - entity: sensor.roborock_qrevo_master_current_room
+        show_state: true
+        show_background: false
+        icon: mdi:map-marker-outline
+        visibility:
+        - condition: state
+          entity: vacuum.roborock_qrevo_master
+          state:
+          - cleaning
+          - returning
       - name: Return to dock
         icon: mdi:home-import-outline
         tap_action:
@@ -1522,6 +1542,26 @@ views:
           show_state: true
           show_background: false
           icon: mdi:battery
+        - entity: sensor.roborock_qrevo_master_cleaning_progress
+          show_state: true
+          show_background: false
+          icon: mdi:progress-clock
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - cleaning
+            - returning
+        - entity: sensor.roborock_qrevo_master_current_room
+          show_state: true
+          show_background: false
+          icon: mdi:map-marker-outline
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - cleaning
+            - returning
         - name: Return to dock
           icon: mdi:home-import-outline
           tap_action:

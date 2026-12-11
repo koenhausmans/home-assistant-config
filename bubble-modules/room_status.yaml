@@ -1,10 +1,11 @@
 room_status:
   name: Room status
-  version: v1.1
+  version: v1.2
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
-    active, light blue while a device is busy (e.g. the vacuum cleaning), else
+    active, light blue while a device is busy (filled up to its progress sensor
+    when it has one, e.g. the vacuum cleaning), else
     light yellow while the entity is on. Alerts and busy states are listed per
     entity below.
   code: |
@@ -22,9 +23,18 @@ room_status:
       const busy = {
         'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],
       };
+      const progress = {
+        'vacuum.roborock_qrevo_master': 'sensor.roborock_qrevo_master_cleaning_progress',
+      };
       const alert = (alerts[entity] || []).some((active) => active());
       const tint = alert ? 'rgba(255, 152, 0, 0.28)'
         : (busy[entity] || []).includes(state) ? 'rgba(3, 169, 244, 0.10)'
         : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
-      return tint ? `.bubble-button-card-container { background-image: linear-gradient(${tint}, ${tint}) !important; }` : '';
+      if (!tint) return '';
+      const pct = Number(hass.states[progress[entity]]?.state);
+      // busy with a known progress: fill only up to that percentage, like a progress bar
+      const fill = !alert && (busy[entity] || []).includes(state) && pct >= 0 && pct <= 100
+        ? `linear-gradient(to right, ${tint} ${pct}%, transparent ${pct}%)`
+        : `linear-gradient(${tint}, ${tint})`;
+      return `.bubble-button-card-container { background-image: ${fill} !important; }`;
     })()}

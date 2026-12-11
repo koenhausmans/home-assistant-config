@@ -215,6 +215,8 @@ def clean(name, icon, area=None):
 
 vacuum_controls = [
     sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
+    sub("sensor.roborock_qrevo_master_cleaning_progress", "mdi:progress-clock", visibility=vac_state("cleaning", "returning")),
+    sub("sensor.roborock_qrevo_master_current_room", "mdi:map-marker-outline", visibility=vac_state("cleaning", "returning")),
     {"name": "Return to dock", "icon": "mdi:home-import-outline", "tap_action": act("vacuum.return_to_base", VAC),
      "visibility": [{"condition": "state", "entity": VAC, "state_not": "docked"}]},
     {"name": "Pause", "icon": "mdi:pause", "tap_action": act("vacuum.pause", VAC),
