@@ -133,6 +133,9 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
               "})()}\n")
     alert_popups.append({"type": B, "card_type": "pop-up", "hash": hash_, "name": title, "icon": icon,
                          "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+                         "styles": ("${(() => { const n = card.querySelector('.bubble-name');"
+                                    f" if (n) n.innerText = `{title} (${{hass.states['{count_sensor}']?.state ?? 0}})`;"
+                                    " return ''; })()}\n"),
                          "cards": [{"type": "custom:auto-entities", "filter": {"template": rows}, "show_empty": False,
                                     "card": {"type": "vertical-stack"}, "card_param": "cards"}]})
     nav = {"action": "navigate", "navigation_path": hash_}

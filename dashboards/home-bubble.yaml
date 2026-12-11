@@ -1616,6 +1616,10 @@ views:
       sub_button:
         main: []
         bottom: []
+      styles: '${(() => { const n = card.querySelector(''.bubble-name''); if (n) n.innerText = `Low batteries (${hass.states[''sensor.low_battery_count'']?.state
+        ?? 0})`; return ''''; })()}
+
+        '
       cards:
       - type: custom:auto-entities
         filter:
@@ -1645,6 +1649,10 @@ views:
       sub_button:
         main: []
         bottom: []
+      styles: '${(() => { const n = card.querySelector(''.bubble-name''); if (n) n.innerText = `Disconnected devices (${hass.states[''sensor.disconnected_device_count'']?.state
+        ?? 0})`; return ''''; })()}
+
+        '
       cards:
       - type: custom:auto-entities
         filter:
