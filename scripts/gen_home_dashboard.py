@@ -175,7 +175,7 @@ climate = [
     {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
      "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
-     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "weather"}}, "tap_action": {"action": "navigate", "navigation_path": "weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
      "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
                     sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
@@ -187,24 +187,13 @@ def buienradar():
     # iframe card ignores aspect_ratio and takes its height from grid rows (56 px + 8 px gap each), so
     # pick enough rows to fit the map without a scrollbar: 6 rows = 376 px, 9 rows = 568 px
     url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
-    return [{"type": "iframe", "url": url + size, "hide_background": True, "grid_options": {"columns": "full", "rows": rows},
+    # browsers paint an iframe opaque white when its color scheme differs from the page's (dark mode);
+    # the gadget page is light, so give its frame the light scheme to keep the strip below transparent
+    return [{"type": "iframe", "url": url + size, "hide_background": True,
+             "card_mod": {"style": "ha-card { color-scheme: light; }"}, "grid_options": {"columns": "full", "rows": rows},
              "visibility": [{"condition": "screen", "media_query": query}]}
             for size, rows, query in (("3", 9, "(min-width: 600px)"), ("2b", 6, "(max-width: 599px)"))]
 
-
-weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
-    "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"],
-    # browsers paint an iframe opaque white when its color scheme differs from the page's (dark mode).
-    # Bubble keeps pop-up styles off the inner cards, so set the Buienradar page's light scheme on the
-    # wrapper and let it inherit; the frame then stays transparent below the map
-    "styles": ".bubble-pop-up-container { color-scheme: light; }\n", "sub_button": {"main": [], "bottom": []},
-    "cards": [{"type": B, "card_type": "separator", "name": "Rain radar", "icon": "mdi:radar"},
-              *buienradar(),
-              {"type": B, "card_type": "separator", "name": "Forecast", "icon": "mdi:calendar-week"},
-              {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
-               "default_forecast": "hourly", "forecast_types": "hourly", "forecast": {"extra_attribute": "precipitation_probability"}},
-              {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
-               "default_forecast": "daily", "forecast_types": "daily", "forecast": {"extra_attribute": "precipitation_probability"}}]}
 
 def vac_state(*states):
     return [{"condition": "state", "entity": VAC, "state": list(states)}]
@@ -260,7 +249,7 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                      {"type": "grid", "cards": climate},
                      {"type": "grid", "cards": vacuum_cards},
                      {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
-                     {"type": "grid", "cards": popups + [weather_popup, vacuum_map_popup, vacuum_popup] + alert_popups}]}
+                     {"type": "grid", "cards": popups + [vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
 energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
@@ -276,16 +265,22 @@ bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type"
                                 "name": "P1S power", "icon": "mdi:power-plug", "sub_button": [sub("sensor.p1s_power")]}]}]}
 
 temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
-temperature = {"title": "Temperature", "path": "temperature", "icon": "mdi:thermometer", "type": "sections", "max_columns": 2, "sections": [
+forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
+            "forecast": {"extra_attribute": "precipitation_probability"}}
+weather = {"title": "Weather", "path": "weather", "icon": "mdi:weather-partly-cloudy", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "cards": [{"type": "heading", "heading": "Rain radar", "heading_style": "title"}, *buienradar()]},
+    {"type": "grid", "cards": [{"type": "heading", "heading": "Forecast", "heading_style": "title"},
+                               forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
+                               forecast | {"default_forecast": "daily", "forecast_types": "daily"}]},
     {"type": "grid", "column_span": 2, "cards": [
+        {"type": "heading", "heading": "Temperature", "heading_style": "title"},
         {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
-         "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]},
-        {"type": "weather-forecast", "entity": "weather.knmi_eindhoven", "forecast_type": "daily", "show_current": True, "show_forecast": True}]}]}
+         "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}]}
 
 mapview = {"title": "Map", "path": "map", "icon": "mdi:map", "type": "panel",
            "cards": [{"type": "map", "entities": [{"entity": "person.koen_hausmans"}], "hours_to_show": 24}]}
 
 dash = {"x-meta": {"title": "Home (Bubble)", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
-        "views": [home, energy, bambu, temperature, mapview]}
+        "views": [home, energy, bambu, weather, mapview]}
 hdr = "# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble\n# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated by scripts/gen_home_dashboard.py; edit that, not this file.\n"
 (REPO / "dashboards/home-bubble.yaml").open("w").write(hdr + yaml.dump(dash, Dumper=type('D', (yaml.SafeDumper,), {'ignore_aliases': lambda *a: True}), sort_keys=False, allow_unicode=True, width=120))

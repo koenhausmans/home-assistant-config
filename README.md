@@ -381,7 +381,9 @@ unavailable). The `home-bubble` Status section lists them. To exempt a device, g
 Bubble Card modules in `bubble-modules/<id>.yaml` are written through
 [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which must be installed.
 
-The `home-bubble` dashboard uses Bubble Card's own styling (no theme) and needs Bubble Card v3.4+.
+The `home-bubble` dashboard uses Bubble Card's own styling (no theme) and needs Bubble Card v3.4+,
+auto-entities, Weather Forecast Card, xiaomi-vacuum-map-card, apexcharts-card and card-mod (only to
+keep the Buienradar frame transparent in dark mode).
 
 ## Optional: update notifications
 

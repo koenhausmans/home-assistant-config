@@ -262,10 +262,10 @@ views:
       button_action:
         tap_action:
           action: navigate
-          navigation_path: '#weather'
+          navigation_path: weather
       tap_action:
         action: navigate
-        navigation_path: '#weather'
+        navigation_path: weather
       card_layout: large-2-rows
       show_state: true
       show_attribute: true
@@ -1472,63 +1472,6 @@ views:
         - ulm_icon
     - type: custom:bubble-card
       card_type: pop-up
-      hash: '#weather'
-      name: Weather
-      icon: mdi:weather-partly-cloudy
-      entity: weather.knmi_eindhoven
-      button_type: state
-      show_state: true
-      modules:
-      - default
-      styles: '.bubble-pop-up-container { color-scheme: light; }
-
-        '
-      sub_button:
-        main: []
-        bottom: []
-      cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Rain radar
-        icon: mdi:radar
-      - type: iframe
-        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=3
-        hide_background: true
-        grid_options:
-          columns: full
-          rows: 9
-        visibility:
-        - condition: screen
-          media_query: '(min-width: 600px)'
-      - type: iframe
-        url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=2b
-        hide_background: true
-        grid_options:
-          columns: full
-          rows: 6
-        visibility:
-        - condition: screen
-          media_query: '(max-width: 599px)'
-      - type: custom:bubble-card
-        card_type: separator
-        name: Forecast
-        icon: mdi:calendar-week
-      - type: custom:weather-forecast-card
-        entity: weather.knmi_eindhoven
-        show_current: false
-        default_forecast: hourly
-        forecast_types: hourly
-        forecast:
-          extra_attribute: precipitation_probability
-      - type: custom:weather-forecast-card
-        entity: weather.knmi_eindhoven
-        show_current: false
-        default_forecast: daily
-        forecast_types: daily
-        forecast:
-          extra_attribute: precipitation_probability
-    - type: custom:bubble-card
-      card_type: pop-up
       hash: '#vacuum'
       name: Robot vacuum
       icon: mdi:robot-vacuum
@@ -1826,15 +1769,64 @@ views:
       - entity: sensor.p1s_power
         show_state: true
         show_background: false
-- title: Temperature
-  path: temperature
-  icon: mdi:thermometer
+- title: Weather
+  path: weather
+  icon: mdi:weather-partly-cloudy
   type: sections
   max_columns: 2
   sections:
   - type: grid
+    cards:
+    - type: heading
+      heading: Rain radar
+      heading_style: title
+    - type: iframe
+      url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=3
+      hide_background: true
+      card_mod:
+        style: 'ha-card { color-scheme: light; }'
+      grid_options:
+        columns: full
+        rows: 9
+      visibility:
+      - condition: screen
+        media_query: '(min-width: 600px)'
+    - type: iframe
+      url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=2b
+      hide_background: true
+      card_mod:
+        style: 'ha-card { color-scheme: light; }'
+      grid_options:
+        columns: full
+        rows: 6
+      visibility:
+      - condition: screen
+        media_query: '(max-width: 599px)'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Forecast
+      heading_style: title
+    - type: custom:weather-forecast-card
+      entity: weather.knmi_eindhoven
+      show_current: false
+      forecast:
+        extra_attribute: precipitation_probability
+      default_forecast: hourly
+      forecast_types: hourly
+    - type: custom:weather-forecast-card
+      entity: weather.knmi_eindhoven
+      show_current: false
+      forecast:
+        extra_attribute: precipitation_probability
+      default_forecast: daily
+      forecast_types: daily
+  - type: grid
     column_span: 2
     cards:
+    - type: heading
+      heading: Temperature
+      heading_style: title
     - type: custom:apexcharts-card
       graph_span: 48h
       header:
@@ -1858,11 +1850,6 @@ views:
         name: Hallway
       - entity: sensor.outside_temperature
         name: Outside
-    - type: weather-forecast
-      entity: weather.knmi_eindhoven
-      forecast_type: daily
-      show_current: true
-      show_forecast: true
 - title: Map
   path: map
   icon: mdi:map
