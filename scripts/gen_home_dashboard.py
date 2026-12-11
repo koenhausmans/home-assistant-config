@@ -104,10 +104,6 @@ badges = [
 ]
 
 status_cards = [
-    status({"condition": "state", "entity": VAC, "state": "cleaning"},
-           {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "name": "Vacuum cleaning",
-            "icon": "mdi:robot-vacuum", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "vacuum"},
-            "sub_button": [{"entity": "sensor.roborock_qrevo_master_battery", "show_state": True, "show_background": False}]}),
     status({"condition": "state", "entity": "sensor.p1s_print_status", "state": "running"},
            {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
             "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},
@@ -156,13 +152,47 @@ weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "
               {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
                "default_forecast": "daily", "forecast_types": "daily", "forecast": {"extra_attribute": "precipitation_probability"}}]}
 
+def vac_state(*states):
+    return [{"condition": "state", "entity": VAC, "state": list(states)}]
+
+
+def clean(name, icon, area=None):
+    action = ({"action": "perform-action", "perform_action": "vacuum.clean_area", "target": {"entity_id": VAC},
+               "data": {"cleaning_area_id": [area]}} if area else act("vacuum.start", VAC))
+    return {"type": B, "card_type": "button", "button_type": "name", "name": name, "icon": icon,
+            "tap_action": action, "button_action": {"tap_action": action}}
+
+
+vacuum_cards = [
+    {"type": "heading", "heading": "Vacuum", "heading_style": "title"},
+    {"type": B, "card_type": "button", "button_type": "state", "entity": VAC, "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
+     "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon"],
+     "tap_action": {"action": "navigate", "navigation_path": "vacuum"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "vacuum"}},
+     "sub_button": [sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
+                    {"name": "Return to dock", "icon": "mdi:home-import-outline", "tap_action": act("vacuum.return_to_base", VAC),
+                     "visibility": [{"condition": "state", "entity": VAC, "state_not": "docked"}]},
+                    {"name": "Pause", "icon": "mdi:pause", "tap_action": act("vacuum.pause", VAC),
+                     "visibility": vac_state("cleaning", "returning")},
+                    {"name": "Start", "icon": "mdi:play", "tap_action": {"action": "navigate", "navigation_path": "#vacuum-start"},
+                     "visibility": vac_state("docked", "idle", "paused", "error")}]},
+]
+
+vacuum_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum-start", "name": "Start cleaning", "icon": "mdi:robot-vacuum",
+    "entity": VAC, "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    "cards": [{"type": "horizontal-stack", "cards": [clean("Kitchen", "mdi:fridge-outline", "kitchen"),
+                                                     clean("Living room", "mdi:sofa-outline", "living_room")]},
+              {"type": "horizontal-stack", "cards": [clean("Office", "mdi:desk", "office"),
+                                                     clean("All", "mdi:home-outline")]}]}
+
 home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "type": "sections", "max_columns": 2,
         "badges": badges,
         "sections": [{"type": "grid", "cards": [{"type": "heading", "heading": "Status", "heading_style": "title"}] + status_cards,
                       "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
                      {"type": "grid", "cards": climate},
+                     {"type": "grid", "cards": vacuum_cards},
                      {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
-                     {"type": "grid", "cards": popups + [weather_popup]}]}
+                     {"type": "grid", "cards": popups + [weather_popup, vacuum_popup]}]}
 
 vacuum = {"title": "Vacuum", "path": "vacuum", "icon": "mdi:robot-vacuum", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [

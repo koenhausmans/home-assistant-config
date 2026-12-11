@@ -57,26 +57,6 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: vacuum.roborock_qrevo_master
-        state: cleaning
-      card:
-        type: custom:bubble-card
-        card_type: button
-        button_type: state
-        entity: vacuum.roborock_qrevo_master
-        name: Vacuum cleaning
-        icon: mdi:robot-vacuum
-        show_state: true
-        tap_action:
-          action: navigate
-          navigation_path: vacuum
-        sub_button:
-        - entity: sensor.roborock_qrevo_master_battery
-          show_state: true
-          show_background: false
-    - type: conditional
-      conditions:
-      - condition: state
         entity: sensor.p1s_print_status
         state: running
       card:
@@ -127,9 +107,6 @@ views:
     visibility:
     - condition: or
       conditions:
-      - condition: state
-        entity: vacuum.roborock_qrevo_master
-        state: cleaning
       - condition: state
         entity: sensor.p1s_print_status
         state: running
@@ -204,6 +181,71 @@ views:
         show_state: true
         show_background: false
         icon: mdi:weather-rainy
+  - type: grid
+    cards:
+    - type: heading
+      heading: Vacuum
+      heading_style: title
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: vacuum.roborock_qrevo_master
+      name: Robot vacuum
+      icon: mdi:robot-vacuum
+      show_state: true
+      show_last_changed: true
+      modules:
+      - default
+      - ulm_icon
+      tap_action:
+        action: navigate
+        navigation_path: vacuum
+      button_action:
+        tap_action:
+          action: navigate
+          navigation_path: vacuum
+      sub_button:
+      - entity: sensor.roborock_qrevo_master_battery
+        show_state: true
+        show_background: false
+        icon: mdi:battery
+      - name: Return to dock
+        icon: mdi:home-import-outline
+        tap_action:
+          action: perform-action
+          perform_action: vacuum.return_to_base
+          target:
+            entity_id: vacuum.roborock_qrevo_master
+        visibility:
+        - condition: state
+          entity: vacuum.roborock_qrevo_master
+          state_not: docked
+      - name: Pause
+        icon: mdi:pause
+        tap_action:
+          action: perform-action
+          perform_action: vacuum.pause
+          target:
+            entity_id: vacuum.roborock_qrevo_master
+        visibility:
+        - condition: state
+          entity: vacuum.roborock_qrevo_master
+          state:
+          - cleaning
+          - returning
+      - name: Start
+        icon: mdi:play
+        tap_action:
+          action: navigate
+          navigation_path: '#vacuum-start'
+        visibility:
+        - condition: state
+          entity: vacuum.roborock_qrevo_master
+          state:
+          - docked
+          - idle
+          - paused
+          - error
   - type: grid
     cards:
     - type: heading
@@ -1354,6 +1396,105 @@ views:
         forecast_types: daily
         forecast:
           extra_attribute: precipitation_probability
+    - type: custom:bubble-card
+      card_type: pop-up
+      hash: '#vacuum-start'
+      name: Start cleaning
+      icon: mdi:robot-vacuum
+      entity: vacuum.roborock_qrevo_master
+      button_type: name
+      modules:
+      - default
+      sub_button:
+        main: []
+        bottom: []
+      cards:
+      - type: horizontal-stack
+        cards:
+        - type: custom:bubble-card
+          card_type: button
+          button_type: name
+          name: Kitchen
+          icon: mdi:fridge-outline
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.clean_area
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+            data:
+              cleaning_area_id:
+              - kitchen
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: vacuum.clean_area
+              target:
+                entity_id: vacuum.roborock_qrevo_master
+              data:
+                cleaning_area_id:
+                - kitchen
+        - type: custom:bubble-card
+          card_type: button
+          button_type: name
+          name: Living room
+          icon: mdi:sofa-outline
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.clean_area
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+            data:
+              cleaning_area_id:
+              - living_room
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: vacuum.clean_area
+              target:
+                entity_id: vacuum.roborock_qrevo_master
+              data:
+                cleaning_area_id:
+                - living_room
+      - type: horizontal-stack
+        cards:
+        - type: custom:bubble-card
+          card_type: button
+          button_type: name
+          name: Office
+          icon: mdi:desk
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.clean_area
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+            data:
+              cleaning_area_id:
+              - office
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: vacuum.clean_area
+              target:
+                entity_id: vacuum.roborock_qrevo_master
+              data:
+                cleaning_area_id:
+                - office
+        - type: custom:bubble-card
+          card_type: button
+          button_type: name
+          name: All
+          icon: mdi:home-outline
+          tap_action:
+            action: perform-action
+            perform_action: vacuum.start
+            target:
+              entity_id: vacuum.roborock_qrevo_master
+          button_action:
+            tap_action:
+              action: perform-action
+              perform_action: vacuum.start
+              target:
+                entity_id: vacuum.roborock_qrevo_master
 - title: Vacuum
   path: vacuum
   icon: mdi:robot-vacuum
