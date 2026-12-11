@@ -1623,6 +1623,7 @@ views:
       button_type: name
       modules:
       - default
+      close_on_click: true
       sub_button:
         main: []
         bottom: []

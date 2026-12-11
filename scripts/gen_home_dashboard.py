@@ -243,7 +243,7 @@ vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name":
                "map_locked": True, "calibration_source": {"camera": True}}]}
 
 vacuum_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum-start", "name": "Start cleaning", "icon": "mdi:robot-vacuum",
-    "entity": VAC, "button_type": "name", "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    "entity": VAC, "button_type": "name", "modules": ["default"], "close_on_click": True, "sub_button": {"main": [], "bottom": []},
     "cards": [{"type": "horizontal-stack", "cards": [clean("Kitchen", "mdi:fridge-outline", "kitchen"),
                                                      clean("Living room", "mdi:sofa-outline", "living_room")]},
               {"type": "horizontal-stack", "cards": [clean("Office", "mdi:desk", "office"),
