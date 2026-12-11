@@ -1,0 +1,47 @@
+# Device health alerts for the dashboard's Status section.
+# Label a device "No alerts" in the HA UI to exempt it from both counts.
+# Both templates end in `{{ ns.items | count }}`; scripts/gen_home_dashboard.py reuses
+# them for the card lists by swapping that line, so keep it as the last line.
+
+label:
+  - name: No alerts
+    icon: mdi:bell-off-outline
+
+template:
+  sensor:
+    # Devices with a battery at or below 15% or a battery-low flag on, once per device.
+    # Companion-app devices (phones, tablets, watches) are skipped.
+    - name: Low battery count
+      state: >-
+        {% set skip = label_devices('no_alerts') %}
+        {% set app = integration_entities('mobile_app') %}
+        {% set ns = namespace(items=[], devices=[]) %}
+        {% for s in (states.sensor | list) + (states.binary_sensor | list)
+             if s.attributes.device_class is defined and s.attributes.device_class == 'battery'
+             and s.entity_id not in app %}
+          {% set d = device_id(s.entity_id) %}
+          {% set low = s.state == 'on' if s.domain == 'binary_sensor'
+             else (s.state | is_number and s.state | float <= 15) %}
+          {% if low and d and d not in skip and d not in ns.devices %}
+            {% set ns.devices = ns.devices + [d] %}
+            {% set ns.items = ns.items + [{'entity': s.entity_id,
+                 'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.items | count }}
+
+    # Devices whose enabled entities are all unavailable.
+    - name: Disconnected device count
+      state: >-
+        {% set skip = label_devices('no_alerts') %}
+        {% set ns = namespace(items=[]) %}
+        {% set loaded = states | map(attribute='entity_id') | list %}
+        {% for d in loaded | map('device_id') | reject('none') | unique
+             if d not in skip %}
+          {% set es = device_entities(d) | select('in', loaded) | list %}
+          {% if es and es | map('states') | reject('eq', 'unavailable') | list | count == 0 %}
+            {% set ns.items = ns.items + [{'entity': es[0],
+                 'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.items | count }}

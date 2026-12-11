@@ -370,6 +370,14 @@ Helpers in `helpers/*.yaml` are UI helpers created through their config flow
 integration and name; a changed helper goes through its options flow after a diff and
 confirmation. Helpers removed from the repo are never deleted from Home Assistant.
 
+Collection helpers (`input_select:`, `input_boolean:`, ...) and labels (`label:`) are a
+plain list per domain in the same files, created over the WebSocket API.
+
+`helpers/alerts.yaml` counts devices with a low battery (≤ 15% or a battery-low flag;
+Companion-app devices skipped) and devices that are disconnected (all entities
+unavailable). The `home-bubble` Status section lists them. To exempt a device, give it the
+**No alerts** label in Home Assistant (device page → Labels).
+
 Bubble Card modules in `bubble-modules/<id>.yaml` are written through
 [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which must be installed.
 
