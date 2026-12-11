@@ -1,6 +1,6 @@
 room_status:
   name: Room status
-  version: v1.3
+  version: v1.5
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
@@ -41,12 +41,13 @@ room_status:
       const glow = bar ? `
         .bubble-button-card-container::after {
           content: ''; position: absolute; inset: 0 auto 0 0; width: ${pct}%;
-          border-radius: inherit; pointer-events: none;
+          pointer-events: none;
           background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) no-repeat;
-          background-size: 30% 100%;
+          background-size: 50% 100%;
           animation: room-status-glow 2.5s linear infinite;
         }
-        @keyframes room-status-glow { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+        /* 1.5 s sweep, then 1 s pause off to the right */
+        @keyframes room-status-glow { 0% { background-position: -100% 0; } 60%, 100% { background-position: 200% 0; } }
         @media (prefers-reduced-motion: reduce) { .bubble-button-card-container::after { animation: none; background: none; } }` : '';
       return `.bubble-button-card-container { background-image: ${fill} !important; }${glow}`;
     })()}
