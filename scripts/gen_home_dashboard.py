@@ -183,12 +183,13 @@ climate = [
 ]
 
 def buienradar():
-    # the gadget fills the frame width but has a fixed height (330 or 512 px): keep the frame at
-    # least that tall for the pop-up widths each screen size gets, or it shows a scrollbar
+    # the gadget fills the frame width but has a fixed height (330 or 512 px). In a sections view the
+    # iframe card ignores aspect_ratio and takes its height from grid rows (56 px + 8 px gap each), so
+    # pick enough rows to fit the map without a scrollbar: 6 rows = 376 px, 9 rows = 568 px
     url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
-    return [{"type": "iframe", "aspect_ratio": ratio, "url": url + size,
+    return [{"type": "iframe", "url": url + size, "grid_options": {"columns": "full", "rows": rows},
              "visibility": [{"condition": "screen", "media_query": query}]}
-            for size, ratio, query in (("3", "105%", "(min-width: 600px)"), ("2b", "100%", "(max-width: 599px)"))]
+            for size, rows, query in (("3", 9, "(min-width: 600px)"), ("2b", 6, "(max-width: 599px)"))]
 
 
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
