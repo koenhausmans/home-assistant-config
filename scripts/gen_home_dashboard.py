@@ -187,13 +187,17 @@ def buienradar():
     # iframe card ignores aspect_ratio and takes its height from grid rows (56 px + 8 px gap each), so
     # pick enough rows to fit the map without a scrollbar: 6 rows = 376 px, 9 rows = 568 px
     url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
-    return [{"type": "iframe", "url": url + size, "grid_options": {"columns": "full", "rows": rows},
+    return [{"type": "iframe", "url": url + size, "hide_background": True, "grid_options": {"columns": "full", "rows": rows},
              "visibility": [{"condition": "screen", "media_query": query}]}
             for size, rows, query in (("3", 9, "(min-width: 600px)"), ("2b", 6, "(max-width: 599px)"))]
 
 
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
-    "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "modules": ["default"],
+    # browsers paint an iframe opaque white when its color scheme differs from the page's (dark mode).
+    # Bubble keeps pop-up styles off the inner cards, so set the Buienradar page's light scheme on the
+    # wrapper and let it inherit; the frame then stays transparent below the map
+    "styles": ".bubble-pop-up-container { color-scheme: light; }\n", "sub_button": {"main": [], "bottom": []},
     "cards": [{"type": B, "card_type": "separator", "name": "Rain radar", "icon": "mdi:radar"},
               *buienradar(),
               {"type": B, "card_type": "separator", "name": "Forecast", "icon": "mdi:calendar-week"},

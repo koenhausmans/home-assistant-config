@@ -1480,6 +1480,9 @@ views:
       show_state: true
       modules:
       - default
+      styles: '.bubble-pop-up-container { color-scheme: light; }
+
+        '
       sub_button:
         main: []
         bottom: []
@@ -1490,6 +1493,7 @@ views:
         icon: mdi:radar
       - type: iframe
         url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=3
+        hide_background: true
         grid_options:
           columns: full
           rows: 9
@@ -1498,6 +1502,7 @@ views:
           media_query: '(min-width: 600px)'
       - type: iframe
         url: https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size=2b
+        hide_background: true
         grid_options:
           columns: full
           rows: 6
