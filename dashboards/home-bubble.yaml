@@ -78,19 +78,45 @@ views:
     - type: conditional
       conditions:
       - condition: state
-        entity: input_boolean.washing_machine_running
-        state: 'on'
+        entity: input_select.washing_machine
+        state: Running
       card:
         type: custom:bubble-card
         card_type: button
-        button_type: state
-        entity: input_boolean.washing_machine_running
+        button_type: name
+        entity: input_select.washing_machine
         name: Washing machine running
         icon: mdi:washing-machine
         sub_button:
         - entity: sensor.washing_machine_power
           show_state: true
           show_background: false
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.washing_machine
+        state: Done
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: input_select.washing_machine
+        name: Washing machine done
+        icon: mdi:washing-machine-alert
+        modules:
+        - default
+        - room_status
+        sub_button:
+        - name: Emptied
+          icon: mdi:check
+          show_name: true
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.washing_machine
+            data:
+              option: Standby
     - type: conditional
       conditions:
       - condition: state
@@ -111,8 +137,11 @@ views:
         entity: sensor.p1s_print_status
         state: running
       - condition: state
-        entity: input_boolean.washing_machine_running
-        state: 'on'
+        entity: input_select.washing_machine
+        state: Running
+      - condition: state
+        entity: input_select.washing_machine
+        state: Done
       - condition: state
         entity: binary_sensor.frontdoor_sensor_contact
         state: 'on'
@@ -261,6 +290,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#living-room'
@@ -303,6 +333,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#kitchen'
@@ -345,6 +376,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#office'
@@ -387,6 +419,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#bedroom'
@@ -429,6 +462,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#hallway'
@@ -471,6 +505,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#bathroom'
@@ -509,6 +544,7 @@ views:
       modules:
       - default
       - ulm_icon
+      - room_status
       tap_action:
         action: navigate
         navigation_path: '#toilet'

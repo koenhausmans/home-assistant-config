@@ -58,7 +58,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
     room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
-        "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon"],
+        "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon", "room_status"],
         "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
         "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
         "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n"})
@@ -82,6 +82,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
 
 B = "custom:bubble-card"
 VAC = "vacuum.roborock_qrevo_master"
+WASHER = "input_select.washing_machine"
 PRINTER_DEV, AMS_DEV, AMS_HT_DEV = "3e33c4e522ff2944ddc80ed8bcea3fd7", "5048ad5e4696e2a7552e5a9f8fcfa27b", "ad1cbcf25b073b0932127969cd6e72a0"
 modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_background": False, "show_arrow": False}]
 
@@ -108,10 +109,16 @@ status_cards = [
            {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
             "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},
             "sub_button": [{"entity": "sensor.p1s_remaining_time", "show_state": True, "show_background": False, "icon": "mdi:timer-sand"}]}),
-    status({"condition": "state", "entity": "input_boolean.washing_machine_running", "state": "on"},
-           {"type": B, "card_type": "button", "button_type": "state", "entity": "input_boolean.washing_machine_running",
+    status({"condition": "state", "entity": WASHER, "state": "Running"},
+           {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
             "name": "Washing machine running", "icon": "mdi:washing-machine",
             "sub_button": [{"entity": "sensor.washing_machine_power", "show_state": True, "show_background": False}]}),
+    status({"condition": "state", "entity": WASHER, "state": "Done"},
+           {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
+            "name": "Washing machine done", "icon": "mdi:washing-machine-alert", "modules": ["default", "room_status"],
+            "sub_button": [{"name": "Emptied", "icon": "mdi:check", "show_name": True,
+                            "tap_action": {"action": "perform-action", "perform_action": "input_select.select_option",
+                                           "target": {"entity_id": WASHER}, "data": {"option": "Standby"}}}]}),
     status({"condition": "state", "entity": "binary_sensor.frontdoor_sensor_contact", "state": "on"},
            {"type": B, "card_type": "button", "button_type": "state", "entity": "binary_sensor.frontdoor_sensor_contact",
             "name": "Front door open", "icon": "mdi:door-open", "show_last_changed": True}),

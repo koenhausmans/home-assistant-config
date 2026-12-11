@@ -1,0 +1,20 @@
+room_status:
+  name: Room status
+  version: v1.0
+  creator: koenhausmans
+  description: |
+    Tints the card background: orange while one of the card entity's alerts is
+    active, else light yellow while the entity is on. Alerts are listed per
+    entity (the room's light group) below.
+  code: |
+    ${(() => {
+      const alerts = {
+        'light.bathroom_lights': [['input_select.washing_machine', 'Done']],
+        'light.hallway_lights': [['binary_sensor.frontdoor_sensor_contact', 'on']],
+        'light.office_lights': [['binary_sensor.p1s_print_error', 'on']],
+        'input_select.washing_machine': [['input_select.washing_machine', 'Done']],
+      };
+      const alert = (alerts[entity] || []).some(([e, s]) => hass.states[e]?.state === s);
+      const tint = alert ? 'rgba(255, 152, 0, 0.28)' : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
+      return tint ? `.bubble-button-card-container { background-image: linear-gradient(${tint}, ${tint}) !important; }` : '';
+    })()}
