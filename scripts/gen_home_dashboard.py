@@ -53,8 +53,8 @@ def scenes(prefix, room):
                         "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
 
-room_cards, popups, nav = [], [], {"type": "custom:bubble-card", "card_type": "horizontal-buttons-stack", "auto_order": True}
-for i, (name, slug, prefix, icon, temp, hum, motion, lights) in enumerate(ROOMS, 1):
+room_cards, popups = [], []
+for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
     room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
@@ -79,8 +79,6 @@ for i, (name, slug, prefix, icon, temp, hum, motion, lights) in enumerate(ROOMS,
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
         "sub_button": {"main": head, "bottom": []}, "cards": cards})
-    nav |= {f"{i}_name": name, f"{i}_icon": icon, f"{i}_link": hash_, f"{i}_entity": group}
-    if motion: nav[f"{i}_pir_sensor"] = motion
 
 B = "custom:bubble-card"
 VAC = "vacuum.roborock_qrevo_master"
@@ -164,8 +162,7 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                       "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
                      {"type": "grid", "cards": climate},
                      {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
-                     {"type": "grid", "cards": popups + [weather_popup]},
-                     {"type": "grid", "cards": [nav]}]}
+                     {"type": "grid", "cards": popups + [weather_popup]}]}
 
 vacuum = {"title": "Vacuum", "path": "vacuum", "icon": "mdi:robot-vacuum", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [

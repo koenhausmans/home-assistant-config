@@ -1354,41 +1354,6 @@ views:
         forecast_types: daily
         forecast:
           extra_attribute: precipitation_probability
-  - type: grid
-    cards:
-    - type: custom:bubble-card
-      card_type: horizontal-buttons-stack
-      auto_order: true
-      1_name: Living room
-      1_icon: mdi:sofa-outline
-      1_link: '#living-room'
-      1_entity: light.living_room_lights
-      2_name: Kitchen
-      2_icon: mdi:fridge-outline
-      2_link: '#kitchen'
-      2_entity: light.kitchen_lights
-      2_pir_sensor: binary_sensor.kitchen_motion_3_occupancy
-      3_name: Office
-      3_icon: mdi:desk
-      3_link: '#office'
-      3_entity: light.office_lights
-      4_name: Bedroom
-      4_icon: mdi:bed-outline
-      4_link: '#bedroom'
-      4_entity: light.bedroom_lights
-      5_name: Hallway
-      5_icon: mdi:door
-      5_link: '#hallway'
-      5_entity: light.hallway_lights
-      5_pir_sensor: binary_sensor.hallway_motion_occupancy_2
-      6_name: Bathroom
-      6_icon: mdi:shower
-      6_link: '#bathroom'
-      6_entity: light.bathroom_lights
-      7_name: Toilet
-      7_icon: mdi:toilet
-      7_link: '#toilet'
-      7_entity: light.toilet_lights
 - title: Vacuum
   path: vacuum
   icon: mdi:robot-vacuum
