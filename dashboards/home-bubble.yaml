@@ -447,6 +447,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#living-room'
@@ -490,6 +491,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#kitchen'
@@ -533,6 +535,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#office'
@@ -576,6 +579,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#bedroom'
@@ -619,6 +623,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#hallway'
@@ -662,6 +667,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#bathroom'
@@ -701,6 +707,7 @@ views:
       - default
       - ulm_icon
       - room_status
+      - room_bg_icon
       tap_action:
         action: navigate
         navigation_path: '#toilet'

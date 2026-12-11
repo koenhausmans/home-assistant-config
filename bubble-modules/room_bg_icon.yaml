@@ -1,0 +1,29 @@
+room_bg_icon:
+  name: Room background icon
+  version: v1.0
+  creator: koenhausmans
+  description: |
+    Repeats the card's current icon as a large, faint watermark in the bottom right
+    corner, partly clipped by the card edge.
+  code: |
+    ${(() => {
+      const box = card.querySelector('.bubble-button-card-container');
+      const src = card.querySelector('.bubble-icon');
+      if (!box || !src) return '';
+      let bg = box.querySelector(':scope > .room-bg-icon');
+      if (!bg) {
+        bg = document.createElement('ha-icon');
+        bg.className = 'room-bg-icon';
+        box.prepend(bg);
+      }
+      const icon = src.icon || src.getAttribute('icon');
+      if (icon && bg.icon !== icon) bg.icon = icon;
+      return '';
+    })()}
+    .room-bg-icon {
+      position: absolute; right: -18px; bottom: -22px;
+      --mdc-icon-size: 96px;
+      color: var(--primary-text-color); opacity: 0.07;
+      pointer-events: none;
+    }
+    .bubble-button-card-container { overflow: hidden; }

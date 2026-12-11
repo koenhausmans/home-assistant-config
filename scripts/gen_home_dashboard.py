@@ -59,7 +59,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
     room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
-        "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon", "room_status"],
+        "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon", "room_status", "room_bg_icon"],
         "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
         "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
         "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n"})
