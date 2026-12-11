@@ -90,6 +90,13 @@ modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_ba
 def act(action, entity):
     return {"action": "perform-action", "perform_action": action, "target": {"entity_id": entity}}
 
+PRINT = "sensor.p1s_print_status"
+
+def print_button(action, icon, *states, **tap):
+    press = {"action": "perform-action", "perform_action": "button.press", "target": {"entity_id": f"button.p1s_{action}_printing"}} | tap
+    return {"entity": f"button.p1s_{action}_printing", "icon": icon, "show_state": False, "show_background": True,
+            "tap_action": press, "visibility": [{"condition": "state", "entity": PRINT, "state": list(states)}]}
+
 def status(cond, card):
     return {"type": "conditional", "conditions": [cond], "card": card}
 
@@ -148,10 +155,23 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
 status_cards = [
     device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline", "#low-batteries"),
     device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect", "#disconnected-devices"),
-    status({"condition": "state", "entity": "sensor.p1s_print_status", "state": "running"},
-           {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.p1s_print_progress", "name": "Printing",
-            "icon": "mdi:printer-3d-nozzle", "show_state": True, "tap_action": {"action": "navigate", "navigation_path": "bambu"},
-            "sub_button": [{"entity": "sensor.p1s_remaining_time", "show_state": True, "show_background": False, "icon": "mdi:timer-sand"}]}),
+    status({"condition": "state", "entity": PRINT, "state": ["running", "pause"]},
+           {"type": B, "card_type": "button", "button_type": "name", "entity": PRINT, "name": "Printing",
+            "icon": "mdi:printer-3d-nozzle", "show_state": True, "modules": ["default", "room_status"],
+            "tap_action": {"action": "navigate", "navigation_path": "bambu"},
+            "button_action": {"tap_action": {"action": "navigate", "navigation_path": "bambu"}},
+            # file name as the title, progress as the state line
+            "styles": ("${(() => { const n = card.querySelector('.bubble-name'), l = card.querySelector('.bubble-state');"
+                       " const task = hass.states['sensor.p1s_task_name']?.state;"
+                       " if (n) n.innerText = task && !['unknown', 'unavailable', ''].includes(task) ? task : 'Printing';"
+                       " if (l) l.innerText = `${hass.states['sensor.p1s_print_progress']?.state ?? 0}%`"
+                       " + (state === 'pause' ? ' · paused' : '');"
+                       " return ''; })()}\n"),
+            "sub_button": [
+                sub("sensor.p1s_remaining_time", "mdi:timer-sand"),
+                print_button("pause", "mdi:pause", "running"),
+                print_button("resume", "mdi:play", "pause"),
+                print_button("stop", "mdi:stop", "running", "pause", confirmation={"text": "Stop the print? It can't be resumed."})]}),
     status({"condition": "state", "entity": WASHER, "state": "Running"},
            {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
             "name": "Washing machine running", "icon": "mdi:washing-machine",

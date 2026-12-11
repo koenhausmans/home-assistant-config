@@ -1,6 +1,6 @@
 room_status:
   name: Room status
-  version: v1.8
+  version: v1.9
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
@@ -22,9 +22,11 @@ room_status:
       };
       const busy = {
         'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],
+        'sensor.p1s_print_status': ['running', 'pause'],
       };
       const progress = {
         'vacuum.roborock_qrevo_master': 'sensor.roborock_qrevo_master_cleaning_progress',
+        'sensor.p1s_print_status': 'sensor.p1s_print_progress',
       };
       const alert = (alerts[entity] || []).some((active) => active());
       const tint = alert ? 'rgba(255, 152, 0, 0.28)'

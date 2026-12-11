@@ -125,23 +125,83 @@ views:
       conditions:
       - condition: state
         entity: sensor.p1s_print_status
-        state: running
+        state:
+        - running
+        - pause
       card:
         type: custom:bubble-card
         card_type: button
-        button_type: state
-        entity: sensor.p1s_print_progress
+        button_type: name
+        entity: sensor.p1s_print_status
         name: Printing
         icon: mdi:printer-3d-nozzle
         show_state: true
+        modules:
+        - default
+        - room_status
         tap_action:
           action: navigate
           navigation_path: bambu
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: bambu
+        styles: '${(() => { const n = card.querySelector(''.bubble-name''), l = card.querySelector(''.bubble-state''); const
+          task = hass.states[''sensor.p1s_task_name'']?.state; if (n) n.innerText = task && ![''unknown'', ''unavailable'',
+          ''''].includes(task) ? task : ''Printing''; if (l) l.innerText = `${hass.states[''sensor.p1s_print_progress'']?.state
+          ?? 0}%` + (state === ''pause'' ? '' · paused'' : ''''); return ''''; })()}
+
+          '
         sub_button:
         - entity: sensor.p1s_remaining_time
           show_state: true
           show_background: false
           icon: mdi:timer-sand
+        - entity: button.p1s_pause_printing
+          icon: mdi:pause
+          show_state: false
+          show_background: true
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.p1s_pause_printing
+          visibility:
+          - condition: state
+            entity: sensor.p1s_print_status
+            state:
+            - running
+        - entity: button.p1s_resume_printing
+          icon: mdi:play
+          show_state: false
+          show_background: true
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.p1s_resume_printing
+          visibility:
+          - condition: state
+            entity: sensor.p1s_print_status
+            state:
+            - pause
+        - entity: button.p1s_stop_printing
+          icon: mdi:stop
+          show_state: false
+          show_background: true
+          tap_action:
+            action: perform-action
+            perform_action: button.press
+            target:
+              entity_id: button.p1s_stop_printing
+            confirmation:
+              text: Stop the print? It can't be resumed.
+          visibility:
+          - condition: state
+            entity: sensor.p1s_print_status
+            state:
+            - running
+            - pause
     - type: conditional
       conditions:
       - condition: state
@@ -208,7 +268,9 @@ views:
         above: 0
       - condition: state
         entity: sensor.p1s_print_status
-        state: running
+        state:
+        - running
+        - pause
       - condition: state
         entity: input_select.washing_machine
         state: Running
