@@ -357,7 +357,7 @@ views:
       name: Robot vacuum
       icon: mdi:robot-vacuum
       show_state: true
-      show_last_changed: true
+      show_last_changed: false
       modules:
       - default
       - ulm_icon
