@@ -227,8 +227,6 @@ def clean(name, icon, area=None):
 
 
 vacuum_controls = [
-    sub("sensor.roborock_qrevo_master_battery", "mdi:battery"),
-    sub("sensor.roborock_qrevo_master_cleaning_progress", "mdi:progress-clock", visibility=vac_state("cleaning", "returning")),
     sub("sensor.roborock_qrevo_master_current_room", "mdi:map-marker-outline", visibility=vac_state("cleaning", "returning")),
     {"name": "Return to dock", "icon": "mdi:home-import-outline", "tap_action": act("vacuum.return_to_base", VAC),
      "visibility": [{"condition": "state", "entity": VAC, "state_not": "docked"}]},
@@ -247,13 +245,32 @@ vacuum_cards = [
      # progress in the state line while cleaning, instead of a sub-button
      "styles": ("${['cleaning', 'returning'].includes(state) ? `.bubble-state::after { content: '\\\\00a0· ${"
                 "hass.states['sensor.roborock_qrevo_master_cleaning_progress']?.state ?? 0}%'; }` : ''}\n"),
-     "sub_button": [b for b in vacuum_controls[1:] if b.get("entity") != "sensor.roborock_qrevo_master_cleaning_progress"]},
+     "sub_button": vacuum_controls},
+]
+
+def vac_tile(entity, name, icon, *states):
+    t = {"type": B, "card_type": "button", "button_type": "state", "entity": entity, "name": name,
+         "show_state": True, "show_last_changed": False, "modules": ["default", "ulm_icon"],
+         "tap_action": {"action": "more-info"}, "button_action": {"tap_action": {"action": "more-info"}}}
+    if icon: t["icon"] = icon
+    return t | {"visibility": vac_state(*states)} if states else t
+
+vacuum_info = [
+    vac_tile("sensor.roborock_qrevo_master_battery", "Battery", None),
+    vac_tile("sensor.roborock_qrevo_master_current_room", "Room", "mdi:map-marker-outline", "cleaning", "returning"),
+    vac_tile("sensor.roborock_qrevo_master_cleaning_progress", "Progress", "mdi:progress-clock", "cleaning", "returning"),
+    vac_tile("sensor.roborock_qrevo_master_cleaning_area", "Cleaned area", "mdi:texture-box"),
+    vac_tile("sensor.roborock_qrevo_master_cleaning_time", "Cleaning time", "mdi:timer-outline") | {
+        # Bubble keeps rewriting the state text, so overlay the minutes instead of setting it
+        "styles": (".bubble-state { visibility: hidden; position: relative; }\n"
+                   ".bubble-state::after { visibility: visible; position: absolute; left: 0; content: '${Math.round(state / 60)} min'; }\n")},
 ]
 
 vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
     "entity": VAC, "button_type": "state", "show_state": True, "modules": ["default"],
-    "sub_button": {"main": vacuum_controls, "bottom": []},
-    "cards": [{"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
+    "sub_button": {"main": vacuum_controls[1:], "bottom": []},
+    "cards": [{"type": "grid", "columns": 3, "square": False, "cards": vacuum_info},
+              {"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
                "map_source": {"camera": "image.roborock_qrevo_master_appartement_custom",
                               "crop": {"top": 215, "bottom": 175, "left": 190, "right": 205}},
                "map_locked": True, "calibration_source": {"camera": True}}]}

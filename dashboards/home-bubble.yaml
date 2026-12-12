@@ -1495,30 +1495,6 @@ views:
       - default
       sub_button:
         main:
-        - entity: sensor.roborock_qrevo_master_battery
-          show_state: true
-          show_background: false
-          icon: mdi:battery
-        - entity: sensor.roborock_qrevo_master_cleaning_progress
-          show_state: true
-          show_background: false
-          icon: mdi:progress-clock
-          visibility:
-          - condition: state
-            entity: vacuum.roborock_qrevo_master
-            state:
-            - cleaning
-            - returning
-        - entity: sensor.roborock_qrevo_master_current_room
-          show_state: true
-          show_background: false
-          icon: mdi:map-marker-outline
-          visibility:
-          - condition: state
-            entity: vacuum.roborock_qrevo_master
-            state:
-            - cleaning
-            - returning
         - name: Return to dock
           icon: mdi:home-import-outline
           tap_action:
@@ -1558,6 +1534,107 @@ views:
             - error
         bottom: []
       cards:
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:bubble-card
+          card_type: button
+          button_type: state
+          entity: sensor.roborock_qrevo_master_battery
+          name: Battery
+          show_state: true
+          show_last_changed: false
+          modules:
+          - default
+          - ulm_icon
+          tap_action:
+            action: more-info
+          button_action:
+            tap_action:
+              action: more-info
+        - type: custom:bubble-card
+          card_type: button
+          button_type: state
+          entity: sensor.roborock_qrevo_master_current_room
+          name: Room
+          show_state: true
+          show_last_changed: false
+          modules:
+          - default
+          - ulm_icon
+          tap_action:
+            action: more-info
+          button_action:
+            tap_action:
+              action: more-info
+          icon: mdi:map-marker-outline
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - cleaning
+            - returning
+        - type: custom:bubble-card
+          card_type: button
+          button_type: state
+          entity: sensor.roborock_qrevo_master_cleaning_progress
+          name: Progress
+          show_state: true
+          show_last_changed: false
+          modules:
+          - default
+          - ulm_icon
+          tap_action:
+            action: more-info
+          button_action:
+            tap_action:
+              action: more-info
+          icon: mdi:progress-clock
+          visibility:
+          - condition: state
+            entity: vacuum.roborock_qrevo_master
+            state:
+            - cleaning
+            - returning
+        - type: custom:bubble-card
+          card_type: button
+          button_type: state
+          entity: sensor.roborock_qrevo_master_cleaning_area
+          name: Cleaned area
+          show_state: true
+          show_last_changed: false
+          modules:
+          - default
+          - ulm_icon
+          tap_action:
+            action: more-info
+          button_action:
+            tap_action:
+              action: more-info
+          icon: mdi:texture-box
+        - type: custom:bubble-card
+          card_type: button
+          button_type: state
+          entity: sensor.roborock_qrevo_master_cleaning_time
+          name: Cleaning time
+          show_state: true
+          show_last_changed: false
+          modules:
+          - default
+          - ulm_icon
+          tap_action:
+            action: more-info
+          button_action:
+            tap_action:
+              action: more-info
+          icon: mdi:timer-outline
+          styles: '.bubble-state { visibility: hidden; position: relative; }
+
+            .bubble-state::after { visibility: visible; position: absolute; left: 0; content: ''${Math.round(state / 60)}
+            min''; }
+
+            '
       - type: custom:xiaomi-vacuum-map-card
         vacuum_platform: Roborock
         entity: vacuum.roborock_qrevo_master
