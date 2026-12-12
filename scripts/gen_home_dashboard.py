@@ -179,7 +179,7 @@ status_cards = [
     status({"condition": "state", "entity": WASHER, "state": "Done"},
            {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
             "name": "Washing machine done", "icon": "mdi:washing-machine-alert", "modules": ["default", "room_status"],
-            "sub_button": [{"name": "Emptied", "icon": "mdi:check", "show_name": True,
+            "sub_button": [{"name": "Emptied", "icon": "mdi:check", "show_name": True, "sub_button_type": "default",
                             "tap_action": {"action": "perform-action", "perform_action": "input_select.select_option",
                                            "target": {"entity_id": WASHER}, "data": {"option": "Standby"}}}]}),
     status({"condition": "state", "entity": "binary_sensor.frontdoor_sensor_contact", "state": "on"},
