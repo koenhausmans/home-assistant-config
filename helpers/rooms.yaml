@@ -41,10 +41,6 @@ group:
       entities:
         - light.bathroom_mirror
         - light.bathroom_spots
-      hide_members: false
-      all: false
-    - name: Toilet lights
-      entities:
         - light.toilet_ceiling
       hide_members: false
       all: false
@@ -56,7 +52,6 @@ group:
         - light.bedroom_lights
         - light.hallway_lights
         - light.bathroom_lights
-        - light.toilet_lights
       hide_members: false
       all: false
 
@@ -79,9 +74,6 @@ template:
       unit_of_measurement: "on"
     - name: Bathroom lights on
       state: "{{ state_attr('light.bathroom_lights', 'entity_id') | select('is_state', 'on') | list | count }}"
-      unit_of_measurement: "on"
-    - name: Toilet lights on
-      state: "{{ state_attr('light.toilet_lights', 'entity_id') | select('is_state', 'on') | list | count }}"
       unit_of_measurement: "on"
     - name: Lights on total
       state: "{{ expand('light.all_lights') | selectattr('state', 'eq', 'on') | list | count }}"

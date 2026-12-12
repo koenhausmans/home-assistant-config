@@ -704,48 +704,6 @@ views:
         .bubble-sub-button { pointer-events: none; }
 
         '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.toilet_lights
-      name: Toilet
-      icon: mdi:toilet
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#toilet'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#toilet'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.toilet_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.toilet_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
   - type: grid
     cards:
     - type: custom:bubble-card
@@ -1521,30 +1479,12 @@ views:
         modules:
         - default
         - ulm_icon
-    - type: custom:bubble-card
-      card_type: pop-up
-      hash: '#toilet'
-      name: Toilet
-      icon: mdi:toilet
-      entity: light.toilet_lights
-      button_type: switch
-      show_header: true
-      modules:
-      - default
-      sub_button:
-        main: []
-        bottom: []
-      cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
       - type: custom:bubble-card
         card_type: button
         button_type: slider
         entity: light.toilet_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
+        name: Toilet
+        icon: mdi:toilet
         show_state: true
         modules:
         - default

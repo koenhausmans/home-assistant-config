@@ -34,8 +34,8 @@ ROOMS = [  # (name, slug, scene prefix, icon, temp, humidity, motion, lights)
  ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature",None,"binary_sensor.hallway_motion_occupancy_2",
   [("light.hallway_ceiling","Ceiling","mdi:ceiling-light-outline")]),
  ("Bathroom","bathroom","bathroom","mdi:shower","",None,None,
-  [("light.bathroom_mirror","Mirror","mdi:mirror"),("light.bathroom_spots","Spots","mdi:light-recessed")]),
- ("Toilet","toilet","toilet","mdi:toilet","",None,None,[("light.toilet_ceiling","Ceiling","mdi:ceiling-light-outline")]),
+  [("light.bathroom_mirror","Mirror","mdi:mirror"),("light.bathroom_spots","Spots","mdi:light-recessed"),
+   ("light.toilet_ceiling","Toilet","mdi:toilet")]),
 ]
 
 def sub(entity, icon=None, **kw):
