@@ -269,7 +269,7 @@ vacuum_info = [
 vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name": "Robot vacuum", "icon": "mdi:robot-vacuum",
     "entity": VAC, "button_type": "state", "show_state": True, "modules": ["default"],
     "sub_button": {"main": vacuum_controls[1:], "bottom": []},
-    "cards": [{"type": "grid", "columns": 3, "square": False, "cards": vacuum_info},
+    "cards": [{"type": "grid", "columns": 2, "square": False, "cards": vacuum_info},
               {"type": "custom:xiaomi-vacuum-map-card", "vacuum_platform": "Roborock", "entity": VAC,
                "map_source": {"camera": "image.roborock_qrevo_master_appartement_custom",
                               "crop": {"top": 215, "bottom": 175, "left": 190, "right": 205}},

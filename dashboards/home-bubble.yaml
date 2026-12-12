@@ -1535,7 +1535,7 @@ views:
         bottom: []
       cards:
       - type: grid
-        columns: 3
+        columns: 2
         square: false
         cards:
         - type: custom:bubble-card
