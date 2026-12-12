@@ -62,7 +62,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon", "room_status", "room_bg_icon"],
         "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
         "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
-        "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n"})
+        "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n.bubble-sub-button { pointer-events: none; }\n"})
     head = [sub(e, None, show_icon=True) for e in (temp, hum) if e]
     cards = [{"type": "custom:bubble-card", "card_type": "separator", "name": "Lights", "icon": "mdi:lightbulb-outline"}]
     cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "slider", "entity": e, "name": n,

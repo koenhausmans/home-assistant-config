@@ -475,6 +475,8 @@ views:
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
 
+        .bubble-sub-button { pointer-events: none; }
+
         '
     - type: custom:bubble-card
       card_type: button
@@ -518,6 +520,8 @@ views:
         rows: 2
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
+
+        .bubble-sub-button { pointer-events: none; }
 
         '
     - type: custom:bubble-card
@@ -563,6 +567,8 @@ views:
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
 
+        .bubble-sub-button { pointer-events: none; }
+
         '
     - type: custom:bubble-card
       card_type: button
@@ -606,6 +612,8 @@ views:
         rows: 2
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
+
+        .bubble-sub-button { pointer-events: none; }
 
         '
     - type: custom:bubble-card
@@ -651,6 +659,8 @@ views:
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
 
+        .bubble-sub-button { pointer-events: none; }
+
         '
     - type: custom:bubble-card
       card_type: button
@@ -691,6 +701,8 @@ views:
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
 
+        .bubble-sub-button { pointer-events: none; }
+
         '
     - type: custom:bubble-card
       card_type: button
@@ -730,6 +742,8 @@ views:
         rows: 2
       card_layout: large
       styles: '.bubble-content-container { align-self: center; }
+
+        .bubble-sub-button { pointer-events: none; }
 
         '
   - type: grid
