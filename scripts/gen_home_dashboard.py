@@ -244,7 +244,10 @@ vacuum_cards = [
      "show_state": True, "show_last_changed": True, "modules": ["default", "ulm_icon", "room_status"],
      "tap_action": {"action": "navigate", "navigation_path": "#vacuum"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#vacuum"}},
-     "sub_button": vacuum_controls[1:]},
+     # progress in the state line while cleaning, instead of a sub-button
+     "styles": ("${['cleaning', 'returning'].includes(state) ? `.bubble-state::after { content: '\\\\00a0· ${"
+                "hass.states['sensor.roborock_qrevo_master_cleaning_progress']?.state ?? 0}%'; }` : ''}\n"),
+     "sub_button": [b for b in vacuum_controls[1:] if b.get("entity") != "sensor.roborock_qrevo_master_cleaning_progress"]},
 ]
 
 vacuum_map_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum", "name": "Robot vacuum", "icon": "mdi:robot-vacuum",

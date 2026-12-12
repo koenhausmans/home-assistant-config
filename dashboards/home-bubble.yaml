@@ -369,17 +369,11 @@ views:
         tap_action:
           action: navigate
           navigation_path: '#vacuum'
+      styles: '${[''cleaning'', ''returning''].includes(state) ? `.bubble-state::after { content: ''\\00a0· ${hass.states[''sensor.roborock_qrevo_master_cleaning_progress'']?.state
+        ?? 0}%''; }` : ''''}
+
+        '
       sub_button:
-      - entity: sensor.roborock_qrevo_master_cleaning_progress
-        show_state: true
-        show_background: false
-        icon: mdi:progress-clock
-        visibility:
-        - condition: state
-          entity: vacuum.roborock_qrevo_master
-          state:
-          - cleaning
-          - returning
       - entity: sensor.roborock_qrevo_master_current_room
         show_state: true
         show_background: false
