@@ -807,6 +807,20 @@ views:
         - ulm_icon
       - type: custom:bubble-card
         card_type: separator
+        name: Devices
+        icon: mdi:power-plug-outline
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.living_room_subwoofer
+        name: Subwoofer
+        icon: mdi:speaker
+        show_state: true
+        modules:
+        - default
+        - ulm_icon
+      - type: custom:bubble-card
+        card_type: separator
         name: Scenes
         icon: mdi:palette-outline
       - type: horizontal-stack

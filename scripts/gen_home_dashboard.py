@@ -55,6 +55,8 @@ def scenes(prefix, room):
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
 
 room_cards, popups = [], []
+DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:speaker")]}
+
 for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
@@ -67,6 +69,10 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     cards = [{"type": "custom:bubble-card", "card_type": "separator", "name": "Lights", "icon": "mdi:lightbulb-outline"}]
     cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "slider", "entity": e, "name": n,
                "icon": ic, "show_state": True, "modules": ["default", "ulm_icon"]} for e, n, ic in lights]
+    if slug in DEVICES:
+        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Devices", "icon": "mdi:power-plug-outline"}]
+        cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "switch", "entity": e, "name": n,
+                   "icon": ic, "show_state": True, "modules": ["default", "ulm_icon"]} for e, n, ic in DEVICES[slug]]
     sc = scenes(prefix, name)
     if sc:
         cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
