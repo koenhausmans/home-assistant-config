@@ -2088,12 +2088,3 @@ views:
         name: Hallway
       - entity: sensor.outside_temperature
         name: Outside
-- title: Map
-  path: map
-  icon: mdi:map
-  type: panel
-  cards:
-  - type: map
-    entities:
-    - entity: person.koen_hausmans
-    hours_to_show: 24
