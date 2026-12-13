@@ -100,7 +100,9 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
@@ -145,7 +147,9 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
@@ -190,7 +194,9 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
@@ -235,7 +241,9 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
@@ -280,7 +288,9 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
@@ -321,14 +331,16 @@ views:
         grid_options:
           rows: 2
         card_layout: large
-        styles: '.bubble-content-container { align-self: center; }
+        styles: ':host { margin: 0 !important; --row-height: 45px; }
+
+          .bubble-content-container { align-self: center; }
 
           .bubble-sub-button { pointer-events: none; }
 
           '
       layout:
         grid-template-columns: repeat(2, 1fr)
-        grid-gap: 8px
+        grid-gap: 6px
         margin: '0'
         padding: '0'
         mediaquery:
