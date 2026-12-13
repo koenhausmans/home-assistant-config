@@ -50,6 +50,291 @@ views:
       state: 'on'
   sections:
   - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Rooms
+      heading_style: title
+    - type: custom:layout-card
+      layout_type: custom:grid-layout
+      grid_options:
+        columns: full
+      cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.living_room_lights
+        name: Living room
+        icon: mdi:sofa-outline
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#living-room'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#living-room'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.living_room_temperature
+            show_state: true
+            show_background: false
+            icon: mdi:thermometer
+          - entity: sensor.living_room_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.living_room_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.kitchen_lights
+        name: Kitchen
+        icon: mdi:fridge-outline
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#kitchen'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#kitchen'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.kitchen_motion_3_temperature
+            show_state: true
+            show_background: false
+            icon: mdi:thermometer
+          - entity: sensor.kitchen_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.kitchen_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.office_lights
+        name: Office
+        icon: mdi:desk
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#office'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#office'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.office_sensor_temperature
+            show_state: true
+            show_background: false
+            icon: mdi:thermometer
+          - entity: sensor.office_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.office_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.bedroom_lights
+        name: Bedroom
+        icon: mdi:bed-outline
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#bedroom'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#bedroom'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.bedroom_temperature_temperature
+            show_state: true
+            show_background: false
+            icon: mdi:thermometer
+          - entity: sensor.bedroom_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.bedroom_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.hallway_lights
+        name: Hallway
+        icon: mdi:door
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#hallway'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#hallway'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.frontdoor_sensor_temperature
+            show_state: true
+            show_background: false
+            icon: mdi:thermometer
+          - entity: sensor.hallway_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.hallway_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.bathroom_lights
+        name: Bathroom
+        icon: mdi:shower
+        show_state: false
+        modules:
+        - default
+        - ulm_icon
+        - room_status
+        - room_bg_icon
+        tap_action:
+          action: navigate
+          navigation_path: '#bathroom'
+        hold_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#bathroom'
+          hold_action:
+            action: toggle
+        sub_button:
+          main: []
+          bottom:
+          - entity: sensor.bathroom_lights_on
+            show_state: true
+            show_background: false
+            icon: mdi:lightbulb-group-outline
+            tap_action:
+              action: more-info
+              entity: light.bathroom_lights
+        grid_options:
+          rows: 2
+        card_layout: large
+        styles: '.bubble-content-container { align-self: center; }
+
+          .bubble-sub-button { pointer-events: none; }
+
+          '
+      layout:
+        grid-template-columns: repeat(2, 1fr)
+        grid-gap: 8px
+        margin: '0'
+        padding: '0'
+        mediaquery:
+          '(min-width: 768px)':
+            grid-template-columns: repeat(3, 1fr)
+  - type: grid
     cards:
     - type: heading
       heading: Status
@@ -471,283 +756,6 @@ views:
           - idle
           - paused
           - error
-  - type: grid
-    cards:
-    - type: heading
-      heading: Rooms
-      heading_style: title
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.living_room_lights
-      name: Living room
-      icon: mdi:sofa-outline
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#living-room'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#living-room'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.living_room_temperature
-          show_state: true
-          show_background: false
-          icon: mdi:thermometer
-        - entity: sensor.living_room_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.living_room_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.kitchen_lights
-      name: Kitchen
-      icon: mdi:fridge-outline
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#kitchen'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#kitchen'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.kitchen_motion_3_temperature
-          show_state: true
-          show_background: false
-          icon: mdi:thermometer
-        - entity: sensor.kitchen_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.kitchen_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.office_lights
-      name: Office
-      icon: mdi:desk
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#office'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#office'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.office_sensor_temperature
-          show_state: true
-          show_background: false
-          icon: mdi:thermometer
-        - entity: sensor.office_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.office_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.bedroom_lights
-      name: Bedroom
-      icon: mdi:bed-outline
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#bedroom'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#bedroom'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.bedroom_temperature_temperature
-          show_state: true
-          show_background: false
-          icon: mdi:thermometer
-        - entity: sensor.bedroom_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.bedroom_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.hallway_lights
-      name: Hallway
-      icon: mdi:door
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#hallway'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#hallway'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.frontdoor_sensor_temperature
-          show_state: true
-          show_background: false
-          icon: mdi:thermometer
-        - entity: sensor.hallway_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.hallway_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: light.bathroom_lights
-      name: Bathroom
-      icon: mdi:shower
-      show_state: false
-      modules:
-      - default
-      - ulm_icon
-      - room_status
-      - room_bg_icon
-      tap_action:
-        action: navigate
-        navigation_path: '#bathroom'
-      hold_action:
-        action: toggle
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: '#bathroom'
-        hold_action:
-          action: toggle
-      sub_button:
-        main: []
-        bottom:
-        - entity: sensor.bathroom_lights_on
-          show_state: true
-          show_background: false
-          icon: mdi:lightbulb-group-outline
-          tap_action:
-            action: more-info
-            entity: light.bathroom_lights
-      grid_options:
-        columns: 6
-        rows: 2
-      card_layout: large
-      styles: '.bubble-content-container { align-self: center; }
-
-        .bubble-sub-button { pointer-events: none; }
-
-        '
   - type: grid
     cards:
     - type: custom:bubble-card

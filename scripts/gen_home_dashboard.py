@@ -64,7 +64,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         "name": name, "icon": icon, "show_state": False, "modules": ["default", "ulm_icon", "room_status", "room_bg_icon"],
         "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
         "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
-        "sub_button": {"main": [], "bottom": subs}, "grid_options": {"columns": 6, "rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n.bubble-sub-button { pointer-events: none; }\n"})
+        "sub_button": {"main": [], "bottom": subs}, "grid_options": {"rows": 2}, "card_layout": "large", "styles": ".bubble-content-container { align-self: center; }\n.bubble-sub-button { pointer-events: none; }\n"})
     head = [sub(e, None, show_icon=True) for e in (temp, hum) if e]
     cards = [{"type": "custom:bubble-card", "card_type": "separator", "name": "Lights", "icon": "mdi:lightbulb-outline"}]
     cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "slider", "entity": e, "name": n,
@@ -301,11 +301,16 @@ vacuum_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum-start", "name
 
 home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "type": "sections", "max_columns": 2,
         "badges": badges,
-        "sections": [{"type": "grid", "cards": [{"type": "heading", "heading": "Status", "heading_style": "title"}] + status_cards,
+        "sections": [{"type": "grid", "column_span": 2, "cards": [
+                         {"type": "heading", "heading": "Rooms", "heading_style": "title"},
+                         # layout-card: 2 rooms per row on phone, 3 from 768px
+                         {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"}, "cards": room_cards,
+                          "layout": {"grid-template-columns": "repeat(2, 1fr)", "grid-gap": "8px", "margin": "0", "padding": "0",
+                                     "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(3, 1fr)"}}}}]},
+                     {"type": "grid", "cards": [{"type": "heading", "heading": "Status", "heading_style": "title"}] + status_cards,
                       "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
                      {"type": "grid", "cards": climate},
                      {"type": "grid", "cards": vacuum_cards},
-                     {"type": "grid", "cards": [{"type": "heading", "heading": "Rooms", "heading_style": "title"}] + room_cards},
                      {"type": "grid", "cards": popups + [vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
 energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
