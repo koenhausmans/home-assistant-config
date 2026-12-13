@@ -14,6 +14,7 @@ views:
   - type: entity
     entity: person.koen_hausmans
     show_name: false
+    show_state: false
     show_icon: true
     show_entity_picture: true
   - type: entity

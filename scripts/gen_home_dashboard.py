@@ -107,7 +107,7 @@ def status(cond, card):
     return {"type": "conditional", "conditions": [cond], "card": card}
 
 badges = [
-    {"type": "entity", "entity": "person.koen_hausmans", "show_name": False, "show_icon": True, "show_entity_picture": True},
+    {"type": "entity", "entity": "person.koen_hausmans", "show_name": False, "show_state": False, "show_icon": True, "show_entity_picture": True},
     {"type": "entity", "entity": "weather.knmi_eindhoven", "show_state": True},
     {"type": "entity", "entity": "sensor.outside_temperature", "show_state": True},
     {"type": "entity", "entity": "sensor.lights_on_total", "icon": "mdi:lightbulb-group", "show_state": True,
