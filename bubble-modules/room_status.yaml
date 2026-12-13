@@ -1,6 +1,6 @@
 room_status:
   name: Room status
-  version: v1.9
+  version: v1.10
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
@@ -19,6 +19,7 @@ room_status:
         'input_select.washing_machine': [is('input_select.washing_machine', 'Done')],
         'sensor.low_battery_count': [above0('sensor.low_battery_count')],
         'sensor.disconnected_device_count': [above0('sensor.disconnected_device_count')],
+        'binary_sensor.knmi_warning': [is('binary_sensor.knmi_warning', 'on')],
       };
       const busy = {
         'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],

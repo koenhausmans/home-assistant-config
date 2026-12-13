@@ -152,7 +152,15 @@ def device_alert(count_sensor, helper_name, title, icon, hash_):
                    "tap_action": nav, "button_action": {"tap_action": nav}})
 
 
+WARNING = "binary_sensor.knmi_warning"
+knmi_warning = status({"condition": "state", "entity": WARNING, "state": "on"},
+    {"type": B, "card_type": "button", "button_type": "state", "entity": WARNING, "name": "Weather warning",
+     "icon": "mdi:alert-outline", "show_state": False, "show_attribute": True, "attribute": "title",
+     "modules": ["default", "room_status"], "tap_action": {"action": "navigate", "navigation_path": "weather"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "weather"}}})
+
 status_cards = [
+    knmi_warning,
     device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline", "#low-batteries"),
     device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect", "#disconnected-devices"),
     status({"condition": "state", "entity": PRINT, "state": ["running", "pause"]},
@@ -305,11 +313,29 @@ bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type"
                                 "name": "P1S power", "icon": "mdi:power-plug", "sub_button": [sub("sensor.p1s_power")]}]}]}
 
 temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
+# Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
+# 0 = dry, else 10^((v-109)/32) mm/h
+rain_graph = {"type": "custom:apexcharts-card", "graph_span": "2h", "grid_options": {"columns": "full", "rows": 4}, "span": {"start": "minute"}, "update_interval": "5min",
+    "header": {"show": True, "title": "Rain next 2 hours"}, "yaxis": [{"min": 0, "decimals": 1}],
+    "apex_config": {"chart": {"height": 200}, "legend": {"show": False}, "tooltip": {"x": {"format": "HH:mm"}},
+                    "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},
+    "series": [{"entity": "sun.sun", "name": "Rain", "unit": "mm/h", "type": "column", "color": "#2196f3",
+                "data_generator": """
+const r = await fetch('https://gpsgadget.buienradar.nl/data/raintext?lat=51.44&lon=5.48&c=' + Date.now());
+const now = new Date();
+return (await r.text()).trim().split(/\\r?\\n/).map((l) => {
+  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);
+  const d = new Date(now); d.setHours(h, m, 0, 0);
+  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
+  return [d.getTime(), Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];
+});"""}]}
+
 forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
             "forecast": {"extra_attribute": "precipitation_probability"}}
 weather = {"title": "Weather", "path": "weather", "icon": "mdi:weather-partly-cloudy", "type": "sections", "max_columns": 2, "sections": [
-    {"type": "grid", "cards": [{"type": "heading", "heading": "Rain radar", "heading_style": "title"}, *buienradar()]},
-    {"type": "grid", "cards": [{"type": "heading", "heading": "Forecast", "heading_style": "title"},
+    {"type": "grid", "cards": [{"type": "heading", "heading": "Rain radar", "heading_style": "title"}, *buienradar(), rain_graph]},
+    {"type": "grid", "cards": [{"type": "heading", "heading": "Forecast", "heading_style": "title"}, knmi_warning,
+                               {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
                                forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
                                forecast | {"default_forecast": "daily", "forecast_types": "daily"}]},
     {"type": "grid", "column_span": 2, "cards": [
