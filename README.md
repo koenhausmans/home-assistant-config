@@ -29,9 +29,9 @@ Scenes → Blueprints → Import Blueprint** and paste the **raw** URL.
 ├── README.md
 ├── scripts/
 │   ├── ha_install.py                # install into Home Assistant (uv)
-│   └── gen_home_dashboard.py        # generates dashboards/home-bubble.yaml
+│   └── gen_home_dashboard.py        # generates dashboards/home-dashboard.yaml
 ├── dashboards/
-│   └── home-bubble.yaml             # ULM-style Bubble Card dashboard
+│   └── home-dashboard.yaml          # ULM-style Bubble Card dashboard
 ├── helpers/
 │   └── rooms.yaml                   # light group + "lights on" sensor per room
 ├── bubble-modules/
@@ -350,7 +350,7 @@ in your local checkout straight into Home Assistant, in that order. It needs
 ```bash
 scripts/ha_install.py                   # everything
 scripts/ha_install.py blueprints        # only blueprints (also: helpers, modules, dashboards)
-scripts/ha_install.py dashboards home-bubble.yaml
+scripts/ha_install.py dashboards home-dashboard.yaml
 scripts/ha_install.py --dry-run         # show what would change
 scripts/ha_install.py --reconfigure     # enter URL / token again
 ```
@@ -375,13 +375,13 @@ plain list per domain in the same files, created over the WebSocket API.
 
 `helpers/alerts.yaml` counts devices with a low battery (≤ 15% or a battery-low flag;
 Companion-app devices skipped) and devices that are disconnected (all entities
-unavailable). The `home-bubble` Status section lists them. To exempt a device, give it the
+unavailable). The `home-dashboard` Status section lists them. To exempt a device, give it the
 **No alerts** label in Home Assistant (device page → Labels).
 
 Bubble Card modules in `bubble-modules/<id>.yaml` are written through
 [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which must be installed.
 
-The `home-bubble` dashboard uses Bubble Card's own styling (no theme) and needs Bubble Card v3.4+,
+The `home-dashboard` dashboard uses Bubble Card's own styling (no theme) and needs Bubble Card v3.4+,
 auto-entities, Weather Forecast Card, xiaomi-vacuum-map-card, apexcharts-card and card-mod (only to
 keep the Buienradar frame transparent in dark mode).
 

@@ -3,9 +3,9 @@
 # requires-python = ">=3.11"
 # dependencies = ["websockets>=12", "pyyaml>=6"]
 # ///
-"""Generate dashboards/home-bubble.yaml. Scene buttons come from live scene entities.
+"""Generate dashboards/home-dashboard.yaml. Scene buttons come from live scene entities.
 
-Usage: scripts/gen_home_dashboard.py, then scripts/ha_install.py dashboards home-bubble
+Usage: scripts/gen_home_dashboard.py, then scripts/ha_install.py dashboards home-dashboard
 """
 
 import json
@@ -107,7 +107,8 @@ def status(cond, card):
     return {"type": "conditional", "conditions": [cond], "card": card}
 
 badges = [
-    {"type": "entity", "entity": "weather.knmi_eindhoven", "show_state": True},
+    {"type": "entity", "entity": "weather.knmi_eindhoven", "show_state": True,
+     "tap_action": {"action": "navigate", "navigation_path": "#weather"}},
     {"type": "entity", "entity": "sensor.outside_temperature", "show_state": True},
     {"type": "entity", "entity": "sensor.lights_on_total", "icon": "mdi:lightbulb-group", "show_state": True,
      "tap_action": {"action": "more-info", "entity": "light.all_lights"},
@@ -161,8 +162,8 @@ WARNING = "binary_sensor.knmi_warning"
 knmi_warning = status({"condition": "state", "entity": WARNING, "state": "on"},
     {"type": B, "card_type": "button", "button_type": "state", "entity": WARNING, "name": "Weather warning",
      "icon": "mdi:alert-outline", "show_state": False, "show_attribute": True, "attribute": "title",
-     "modules": ["default", "room_status"], "tap_action": {"action": "navigate", "navigation_path": "weather"},
-     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "weather"}}})
+     "modules": ["default", "room_status"], "tap_action": {"action": "navigate", "navigation_path": "#weather"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}})
 
 status_cards = [
     knmi_warning,
@@ -211,7 +212,7 @@ climate = [
     {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
      "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
-     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "weather"}}, "tap_action": {"action": "navigate", "navigation_path": "weather"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
      "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
                     sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
@@ -219,16 +220,15 @@ climate = [
 ]
 
 def buienradar():
-    # the gadget fills the frame width but has a fixed height (330 or 512 px). In a sections view the
-    # iframe card ignores aspect_ratio and takes its height from grid rows (56 px + 8 px gap each), so
-    # pick enough rows to fit the map without a scrollbar: 6 rows = 376 px, 9 rows = 568 px
+    # the gadget fills the frame width but has a fixed height (330 or 512 px); the iframe card sizes by
+    # aspect ratio (inline padding-top), so override that with a fixed height to fit without a scrollbar
     url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
     # browsers paint an iframe opaque white when its color scheme differs from the page's (dark mode);
     # the gadget page is light, so give its frame the light scheme to keep the strip below transparent
     return [{"type": "iframe", "url": url + size, "hide_background": True,
-             "card_mod": {"style": "ha-card { color-scheme: light; }"}, "grid_options": {"columns": "full", "rows": rows},
+             "card_mod": {"style": f"ha-card {{ color-scheme: light; }}\n#root {{ padding-top: 0 !important; height: {px}px; }}\n"},
              "visibility": [{"condition": "screen", "media_query": query}]}
-            for size, rows, query in (("3", 9, "(min-width: 600px)"), ("2b", 6, "(max-width: 599px)"))]
+            for size, px, query in (("3", 520, "(min-width: 600px)"), ("2b", 340, "(max-width: 599px)"))]
 
 
 def vac_state(*states):
@@ -345,18 +345,24 @@ return (await r.text()).trim().split(/\\r?\\n/).map((l) => {
 
 forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
             "forecast": {"extra_attribute": "precipitation_probability"}}
-weather = {"title": "Weather", "path": "weather", "icon": "mdi:weather-partly-cloudy", "type": "sections", "max_columns": 2, "sections": [
-    {"type": "grid", "cards": [{"type": "heading", "heading": "Rain radar", "heading_style": "title"}, *buienradar(), rain_graph]},
-    {"type": "grid", "cards": [{"type": "heading", "heading": "Forecast", "heading_style": "title"}, knmi_warning,
-                               {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
-                               forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
-                               forecast | {"default_forecast": "daily", "forecast_types": "daily"}]},
-    {"type": "grid", "column_span": 2, "cards": [
-        {"type": "heading", "heading": "Temperature", "heading_style": "title"},
-        {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
-         "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}]}
+def sep(name, icon):
+    return {"type": B, "card_type": "separator", "name": name, "icon": icon}
 
-dash = {"x-meta": {"title": "Home (Bubble)", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
-        "views": [home, energy, bambu, weather]}
-hdr = "# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-bubble\n# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated by scripts/gen_home_dashboard.py; edit that, not this file.\n"
-(REPO / "dashboards/home-bubble.yaml").open("w").write(hdr + yaml.dump(dash, Dumper=type('D', (yaml.SafeDumper,), {'ignore_aliases': lambda *a: True}), sort_keys=False, allow_unicode=True, width=120))
+weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
+    "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "show_attribute": True, "attribute": "temperature",
+    "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    "cards": [knmi_warning,
+              sep("Forecast", "mdi:calendar-outline"),
+              {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
+              forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
+              forecast | {"default_forecast": "daily", "forecast_types": "daily"},
+              sep("Rain radar", "mdi:radar"), *buienradar(), rain_graph,
+              sep("Temperature", "mdi:thermometer"),
+              {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
+               "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}
+home["sections"][-1]["cards"].append(weather_popup)
+
+dash = {"x-meta": {"title": "Home", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
+        "views": [home, energy, bambu]}
+hdr = "# Home dashboard on Bubble Card. Deploy: scripts/ha_install.py dashboards home-dashboard\n# Needs: helpers/rooms.yaml, bubble-modules/ulm_icon.yaml. Generated by scripts/gen_home_dashboard.py; edit that, not this file.\n"
+(REPO / "dashboards/home-dashboard.yaml").open("w").write(hdr + yaml.dump(dash, Dumper=type('D', (yaml.SafeDumper,), {'ignore_aliases': lambda *a: True}), sort_keys=False, allow_unicode=True, width=120))
