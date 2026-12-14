@@ -236,17 +236,22 @@ def buienradar():
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
 # 0 = dry, else 10^((v-109)/32) mm/h
 def rain_chart(compact):
-    chart = {"height": 80, "sparkline": {"enabled": True}} if compact else {"height": 200}
+    # rain intensity classes (mm/h) as bands, so an all-dry forecast still shows a scale instead of an empty box
+    bands = [{"y": lo, "y2": hi, "fillColor": c, "opacity": 0.12, "borderColor": "transparent",
+              "label": {"text": t, "position": "left", "textAnchor": "start", "borderWidth": 0,
+                        "style": {"background": "transparent", "color": "var(--secondary-text-color)"}}}
+             for lo, hi, c, t in ((0.1, 1, "#90caf9", "Light"), (1, 2.5, "#2196f3", "Moderate"), (2.5, 10, "#0d47a1", "Heavy"))]
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
         "grid_options": {"columns": "full"} | ({} if compact else {"rows": 4}),
         "header": {"show": True, "title": "Rain next 2 hours"} | (
             {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
-        "yaxis": [{"min": 0, "decimals": 1}],
+        "yaxis": [{"min": 0, "max": "~3", "decimals": 1, "apex_config": {"tickAmount": 3}}],
         # Bubble Card's button background and radius, so the chart matches the cards around it
         "card_mod": {"style": "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px);"
                               " background: var(--bubble-main-background-color, var(--secondary-background-color)); }\n"},
-        "apex_config": {"chart": chart, "legend": {"show": False}, "tooltip": {"x": {"format": "HH:mm"}},
-                        "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},
+        "apex_config": {"chart": {"height": 150 if compact else 220}, "legend": {"show": False},
+                        "annotations": {"yaxis": bands}, "tooltip": {"x": {"format": "HH:mm"}},
+                        "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
         "series": [{"entity": "sun.sun", "name": "Rain", "unit": "mm/h", "type": "column", "color": "#2196f3",
                     "data_generator": """
 const r = await fetch('https://gpsgadget.buienradar.nl/data/raintext?lat=51.44&lon=5.48&c=' + Date.now());

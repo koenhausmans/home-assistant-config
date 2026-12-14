@@ -706,7 +706,10 @@ views:
             navigation_path: '#weather'
       yaxis:
       - min: 0
+        max: ~3
         decimals: 1
+        apex_config:
+          tickAmount: 3
       card_mod:
         style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background: var(--bubble-main-background-color,
           var(--secondary-background-color)); }
@@ -714,15 +717,55 @@ views:
           '
       apex_config:
         chart:
-          height: 80
-          sparkline:
-            enabled: true
+          height: 150
         legend:
           show: false
+        annotations:
+          yaxis:
+          - y: 0.1
+            y2: 1
+            fillColor: '#90caf9'
+            opacity: 0.12
+            borderColor: transparent
+            label:
+              text: Light
+              position: left
+              textAnchor: start
+              borderWidth: 0
+              style:
+                background: transparent
+                color: var(--secondary-text-color)
+          - y: 1
+            y2: 2.5
+            fillColor: '#2196f3'
+            opacity: 0.12
+            borderColor: transparent
+            label:
+              text: Moderate
+              position: left
+              textAnchor: start
+              borderWidth: 0
+              style:
+                background: transparent
+                color: var(--secondary-text-color)
+          - y: 2.5
+            y2: 10
+            fillColor: '#0d47a1'
+            opacity: 0.12
+            borderColor: transparent
+            label:
+              text: Heavy
+              position: left
+              textAnchor: start
+              borderWidth: 0
+              style:
+                background: transparent
+                color: var(--secondary-text-color)
         tooltip:
           x:
             format: HH:mm
         xaxis:
+          tickAmount: 4
           labels:
             datetimeUTC: false
             format: HH:mm
@@ -2062,7 +2105,10 @@ views:
           title: Rain next 2 hours
         yaxis:
         - min: 0
+          max: ~3
           decimals: 1
+          apex_config:
+            tickAmount: 3
         card_mod:
           style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
             var(--bubble-main-background-color, var(--secondary-background-color)); }
@@ -2070,13 +2116,55 @@ views:
             '
         apex_config:
           chart:
-            height: 200
+            height: 220
           legend:
             show: false
+          annotations:
+            yaxis:
+            - y: 0.1
+              y2: 1
+              fillColor: '#90caf9'
+              opacity: 0.12
+              borderColor: transparent
+              label:
+                text: Light
+                position: left
+                textAnchor: start
+                borderWidth: 0
+                style:
+                  background: transparent
+                  color: var(--secondary-text-color)
+            - y: 1
+              y2: 2.5
+              fillColor: '#2196f3'
+              opacity: 0.12
+              borderColor: transparent
+              label:
+                text: Moderate
+                position: left
+                textAnchor: start
+                borderWidth: 0
+                style:
+                  background: transparent
+                  color: var(--secondary-text-color)
+            - y: 2.5
+              y2: 10
+              fillColor: '#0d47a1'
+              opacity: 0.12
+              borderColor: transparent
+              label:
+                text: Heavy
+                position: left
+                textAnchor: start
+                borderWidth: 0
+                style:
+                  background: transparent
+                  color: var(--secondary-text-color)
           tooltip:
             x:
               format: HH:mm
           xaxis:
+            tickAmount: 4
             labels:
               datetimeUTC: false
               format: HH:mm
