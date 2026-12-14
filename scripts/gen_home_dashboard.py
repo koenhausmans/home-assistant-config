@@ -231,6 +231,34 @@ def buienradar():
             for size, px, query in (("3", 520, "(min-width: 600px)"), ("2b", 340, "(max-width: 599px)"))]
 
 
+# Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
+# 0 = dry, else 10^((v-109)/32) mm/h
+def rain_chart(compact):
+    chart = {"height": 80, "sparkline": {"enabled": True}} if compact else {"height": 200}
+    return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
+        "grid_options": {"columns": "full"} | ({} if compact else {"rows": 4}),
+        "header": {"show": True, "title": "Rain next 2 hours"} | (
+            {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
+        "yaxis": [{"min": 0, "decimals": 1}],
+        # Bubble Card's button background and radius, so the chart matches the cards around it
+        "card_mod": {"style": "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px);"
+                              " background: var(--bubble-main-background-color, var(--secondary-background-color)); }\n"},
+        "apex_config": {"chart": chart, "legend": {"show": False}, "tooltip": {"x": {"format": "HH:mm"}},
+                        "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},
+        "series": [{"entity": "sun.sun", "name": "Rain", "unit": "mm/h", "type": "column", "color": "#2196f3",
+                    "data_generator": """
+const r = await fetch('https://gpsgadget.buienradar.nl/data/raintext?lat=51.44&lon=5.48&c=' + Date.now());
+const now = new Date();
+return (await r.text()).trim().split(/\\r?\\n/).map((l) => {
+  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);
+  const d = new Date(now); d.setHours(h, m, 0, 0);
+  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
+  return [d.getTime(), Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];
+});"""}]}
+
+climate.append(rain_chart(True))
+
+
 def vac_state(*states):
     return [{"condition": "state", "entity": VAC, "state": list(states)}]
 
@@ -326,23 +354,6 @@ bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type"
                                 "name": "P1S power", "icon": "mdi:power-plug", "sub_button": [sub("sensor.p1s_power")]}]}]}
 
 temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
-# Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
-# 0 = dry, else 10^((v-109)/32) mm/h
-rain_graph = {"type": "custom:apexcharts-card", "graph_span": "2h", "grid_options": {"columns": "full", "rows": 4}, "span": {"start": "minute"}, "update_interval": "5min",
-    "header": {"show": True, "title": "Rain next 2 hours"}, "yaxis": [{"min": 0, "decimals": 1}],
-    "apex_config": {"chart": {"height": 200}, "legend": {"show": False}, "tooltip": {"x": {"format": "HH:mm"}},
-                    "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},
-    "series": [{"entity": "sun.sun", "name": "Rain", "unit": "mm/h", "type": "column", "color": "#2196f3",
-                "data_generator": """
-const r = await fetch('https://gpsgadget.buienradar.nl/data/raintext?lat=51.44&lon=5.48&c=' + Date.now());
-const now = new Date();
-return (await r.text()).trim().split(/\\r?\\n/).map((l) => {
-  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);
-  const d = new Date(now); d.setHours(h, m, 0, 0);
-  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
-  return [d.getTime(), Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];
-});"""}]}
-
 forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
             "forecast": {"extra_attribute": "precipitation_probability"}}
 def sep(name, icon):
@@ -356,7 +367,7 @@ weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "
               {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
               forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
               forecast | {"default_forecast": "daily", "forecast_types": "daily"},
-              sep("Rain radar", "mdi:radar"), *buienradar(), rain_graph,
+              sep("Rain radar", "mdi:radar"), *buienradar(), rain_chart(False),
               sep("Temperature", "mdi:thermometer"),
               {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
                "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}
