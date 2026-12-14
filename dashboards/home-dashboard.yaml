@@ -721,44 +721,6 @@ views:
           height: 150
         legend:
           show: false
-        annotations:
-          yaxis:
-          - y: 0.1
-            y2: 1
-            fillColor: transparent
-            borderColor: transparent
-            label:
-              text: Light
-              position: left
-              textAnchor: start
-              borderWidth: 0
-              style:
-                background: transparent
-                color: var(--secondary-text-color)
-          - y: 1
-            y2: 2.5
-            fillColor: transparent
-            borderColor: transparent
-            label:
-              text: Moderate
-              position: left
-              textAnchor: start
-              borderWidth: 0
-              style:
-                background: transparent
-                color: var(--secondary-text-color)
-          - y: 2.5
-            y2: 10
-            fillColor: transparent
-            borderColor: transparent
-            label:
-              text: Heavy
-              position: left
-              textAnchor: start
-              borderWidth: 0
-              style:
-                background: transparent
-                color: var(--secondary-text-color)
         tooltip:
           x:
             format: HH:mm
@@ -2117,44 +2079,6 @@ views:
             height: 220
           legend:
             show: false
-          annotations:
-            yaxis:
-            - y: 0.1
-              y2: 1
-              fillColor: transparent
-              borderColor: transparent
-              label:
-                text: Light
-                position: left
-                textAnchor: start
-                borderWidth: 0
-                style:
-                  background: transparent
-                  color: var(--secondary-text-color)
-            - y: 1
-              y2: 2.5
-              fillColor: transparent
-              borderColor: transparent
-              label:
-                text: Moderate
-                position: left
-                textAnchor: start
-                borderWidth: 0
-                style:
-                  background: transparent
-                  color: var(--secondary-text-color)
-            - y: 2.5
-              y2: 10
-              fillColor: transparent
-              borderColor: transparent
-              label:
-                text: Heavy
-                position: left
-                textAnchor: start
-                borderWidth: 0
-                style:
-                  background: transparent
-                  color: var(--secondary-text-color)
           tooltip:
             x:
               format: HH:mm
