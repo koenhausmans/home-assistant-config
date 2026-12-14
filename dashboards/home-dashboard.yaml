@@ -906,6 +906,26 @@ views:
         - default
         - ulm_icon
       - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.christmas_lights_1
+        name: Christmas lights 1
+        icon: mdi:string-lights
+        show_state: true
+        modules:
+        - default
+        - ulm_icon
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.christmas_lights_2
+        name: Christmas lights 2
+        icon: mdi:string-lights
+        show_state: true
+        modules:
+        - default
+        - ulm_icon
+      - type: custom:bubble-card
         card_type: separator
         name: Scenes
         icon: mdi:palette-outline

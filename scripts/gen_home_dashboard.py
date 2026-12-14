@@ -55,7 +55,9 @@ def scenes(prefix, room):
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
 
 room_cards, popups = [], []
-DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:speaker")]}
+DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:speaker"),
+                           ("switch.christmas_lights_1", "Christmas lights 1", "mdi:string-lights"),
+                           ("switch.christmas_lights_2", "Christmas lights 2", "mdi:string-lights")]}
 
 for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
