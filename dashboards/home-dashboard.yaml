@@ -697,6 +697,7 @@ views:
       update_interval: 5min
       grid_options:
         columns: full
+        rows: auto
       header:
         show: true
         title: Rain next 2 hours
@@ -724,8 +725,7 @@ views:
           yaxis:
           - y: 0.1
             y2: 1
-            fillColor: '#90caf9'
-            opacity: 0.12
+            fillColor: transparent
             borderColor: transparent
             label:
               text: Light
@@ -737,8 +737,7 @@ views:
                 color: var(--secondary-text-color)
           - y: 1
             y2: 2.5
-            fillColor: '#2196f3'
-            opacity: 0.12
+            fillColor: transparent
             borderColor: transparent
             label:
               text: Moderate
@@ -750,8 +749,7 @@ views:
                 color: var(--secondary-text-color)
           - y: 2.5
             y2: 10
-            fillColor: '#0d47a1'
-            opacity: 0.12
+            fillColor: transparent
             borderColor: transparent
             label:
               text: Heavy
@@ -2099,7 +2097,7 @@ views:
         update_interval: 5min
         grid_options:
           columns: full
-          rows: 4
+          rows: auto
         header:
           show: true
           title: Rain next 2 hours
@@ -2123,8 +2121,7 @@ views:
             yaxis:
             - y: 0.1
               y2: 1
-              fillColor: '#90caf9'
-              opacity: 0.12
+              fillColor: transparent
               borderColor: transparent
               label:
                 text: Light
@@ -2136,8 +2133,7 @@ views:
                   color: var(--secondary-text-color)
             - y: 1
               y2: 2.5
-              fillColor: '#2196f3'
-              opacity: 0.12
+              fillColor: transparent
               borderColor: transparent
               label:
                 text: Moderate
@@ -2149,8 +2145,7 @@ views:
                   color: var(--secondary-text-color)
             - y: 2.5
               y2: 10
-              fillColor: '#0d47a1'
-              opacity: 0.12
+              fillColor: transparent
               borderColor: transparent
               label:
                 text: Heavy

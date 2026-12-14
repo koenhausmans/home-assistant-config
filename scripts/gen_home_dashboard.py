@@ -236,13 +236,13 @@ def buienradar():
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
 # 0 = dry, else 10^((v-109)/32) mm/h
 def rain_chart(compact):
-    # rain intensity classes (mm/h) as bands, so an all-dry forecast still shows a scale instead of an empty box
-    bands = [{"y": lo, "y2": hi, "fillColor": c, "opacity": 0.12, "borderColor": "transparent",
+    # rain intensity classes (mm/h) as labelled bands, so an all-dry forecast still shows a scale instead of an empty box
+    bands = [{"y": lo, "y2": hi, "fillColor": "transparent", "borderColor": "transparent",
               "label": {"text": t, "position": "left", "textAnchor": "start", "borderWidth": 0,
                         "style": {"background": "transparent", "color": "var(--secondary-text-color)"}}}
-             for lo, hi, c, t in ((0.1, 1, "#90caf9", "Light"), (1, 2.5, "#2196f3", "Moderate"), (2.5, 10, "#0d47a1", "Heavy"))]
+             for lo, hi, t in ((0.1, 1, "Light"), (1, 2.5, "Moderate"), (2.5, 10, "Heavy"))]
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
-        "grid_options": {"columns": "full"} | ({} if compact else {"rows": 4}),
+        "grid_options": {"columns": "full", "rows": "auto"},  # fixed rows leave blank space under the chart
         "header": {"show": True, "title": "Rain next 2 hours"} | (
             {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
         "yaxis": [{"min": 0, "max": "~3", "decimals": 1, "apex_config": {"tickAmount": 3}}],
