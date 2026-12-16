@@ -2038,6 +2038,33 @@ views:
               extra_attribute: precipitation_probability
             default_forecast: daily
             forecast_types: daily
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature
+            icon: mdi:thermometer
+          - type: custom:apexcharts-card
+            graph_span: 48h
+            header:
+              show: true
+              title: Temperature
+              show_states: true
+              colorize_states: true
+            apex_config:
+              legend:
+                show: false
+            series:
+            - entity: sensor.living_room_temperature
+              name: Living room
+            - entity: sensor.kitchen_motion_3_temperature
+              name: Kitchen
+            - entity: sensor.office_sensor_temperature
+              name: Office
+            - entity: sensor.bedroom_temperature_temperature
+              name: Bedroom
+            - entity: sensor.frontdoor_sensor_temperature
+              name: Hallway
+            - entity: sensor.outside_temperature
+              name: Outside
         - type: vertical-stack
           cards:
           - type: custom:bubble-card
@@ -2092,33 +2119,6 @@ views:
                 \  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);\n  const d = new Date(now); d.setHours(h,\
                 \ m, 0, 0);\n  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight\n  return [d.getTime(),\
                 \ Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];\n});"
-          - type: custom:bubble-card
-            card_type: separator
-            name: Temperature
-            icon: mdi:thermometer
-          - type: custom:apexcharts-card
-            graph_span: 48h
-            header:
-              show: true
-              title: Temperature
-              show_states: true
-              colorize_states: true
-            apex_config:
-              legend:
-                show: false
-            series:
-            - entity: sensor.living_room_temperature
-              name: Living room
-            - entity: sensor.kitchen_motion_3_temperature
-              name: Kitchen
-            - entity: sensor.office_sensor_temperature
-              name: Office
-            - entity: sensor.bedroom_temperature_temperature
-              name: Bedroom
-            - entity: sensor.frontdoor_sensor_temperature
-              name: Hallway
-            - entity: sensor.outside_temperature
-              name: Outside
 - title: Energy
   path: energy
   icon: mdi:lightning-bolt

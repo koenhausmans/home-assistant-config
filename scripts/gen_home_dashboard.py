@@ -367,13 +367,12 @@ weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "
                              sep("Forecast", "mdi:calendar-outline"),
                              {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
                              forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
-                             forecast | {"default_forecast": "daily", "forecast_types": "daily"}]},
-                         {"type": "vertical-stack", "cards": [
-                             sep("Rain radar", "mdi:radar"), radar, rain_chart(False),
+                             forecast | {"default_forecast": "daily", "forecast_types": "daily"},
                              sep("Temperature", "mdi:thermometer"),
                              {"type": "custom:apexcharts-card", "graph_span": "48h",
                               "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
-                              "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}]}]}
+                              "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]},
+                         {"type": "vertical-stack", "cards": [sep("Rain radar", "mdi:radar"), radar, rain_chart(False)]}]}]}
 home["sections"][-1]["cards"].append(weather_popup)
 
 dash = {"x-meta": {"title": "Home", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
