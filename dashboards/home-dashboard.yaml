@@ -969,7 +969,13 @@ views:
               card_type: button
               button_type: name
               name: Bright
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -989,7 +995,13 @@ views:
               card_type: button
               button_type: name
               name: Bright warm
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1011,7 +1023,13 @@ views:
               card_type: button
               button_type: name
               name: Concentrate
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1031,7 +1049,13 @@ views:
               card_type: button
               button_type: name
               name: Dimmed
-              icon: mdi:palette-outline
+              icon: mdi:weather-night
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(121,134,203) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1053,7 +1077,13 @@ views:
               card_type: button
               button_type: name
               name: Palm beach
-              icon: mdi:palette-outline
+              icon: mdi:palette
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(92,2,255) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(92,2,255) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1073,7 +1103,13 @@ views:
               card_type: button
               button_type: name
               name: Relax
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1095,7 +1131,13 @@ views:
               card_type: button
               button_type: name
               name: Soho
-              icon: mdi:palette-outline
+              icon: mdi:palette
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(135,27,255) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(135,27,255) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1115,7 +1157,13 @@ views:
               card_type: button
               button_type: name
               name: Tokyo
-              icon: mdi:palette-outline
+              icon: mdi:palette
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,132,84) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,132,84) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1287,7 +1335,13 @@ views:
               card_type: button
               button_type: name
               name: 'On'
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1453,7 +1507,13 @@ views:
               card_type: button
               button_type: name
               name: Bright
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1473,7 +1533,13 @@ views:
               card_type: button
               button_type: name
               name: Colors
-              icon: mdi:palette-outline
+              icon: mdi:palette
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,9,164) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,9,164) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1495,7 +1561,13 @@ views:
               card_type: button
               button_type: name
               name: Concentrate
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1515,7 +1587,13 @@ views:
               card_type: button
               button_type: name
               name: Night
-              icon: mdi:palette-outline
+              icon: mdi:palette
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(164,10,255) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(164,10,255) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1671,7 +1749,13 @@ views:
               card_type: button
               button_type: name
               name: Day
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1691,7 +1775,13 @@ views:
               card_type: button
               button_type: name
               name: Day bright
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1713,7 +1803,13 @@ views:
               card_type: button
               button_type: name
               name: Dimmed
-              icon: mdi:palette-outline
+              icon: mdi:weather-night
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(121,134,203) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1871,7 +1967,13 @@ views:
               card_type: button
               button_type: name
               name: Bright
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1891,7 +1993,13 @@ views:
               card_type: button
               button_type: name
               name: Day
-              icon: mdi:palette-outline
+              icon: mdi:white-balance-sunny
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(255,193,7) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on
@@ -1913,7 +2021,13 @@ views:
               card_type: button
               button_type: name
               name: Night
-              icon: mdi:palette-outline
+              icon: mdi:weather-night
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+                var(--secondary-background-color))) !important; }
+
+                .bubble-icon { color: rgb(121,134,203) !important; }
+
+                '
               tap_action:
                 action: perform-action
                 perform_action: scene.turn_on

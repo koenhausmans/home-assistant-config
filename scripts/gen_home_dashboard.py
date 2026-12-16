@@ -16,7 +16,10 @@ import yaml
 from ha_install import REPO, HAClient, get_config
 
 with HAClient(get_config(False)) as ha:
-    names = {s["entity_id"]: s["attributes"].get("friendly_name", "") for s in ha.call("get_states")}
+    states = ha.call("get_states")
+    names = {s["entity_id"]: s["attributes"].get("friendly_name", "") for s in states}
+    scene_lights = {s["entity_id"]: ha.rest("GET", f"config/scene/config/{s['attributes']['id']}").get("entities", {})
+                    for s in states if s["entity_id"].startswith("scene.") and "id" in s["attributes"]}
 
 ROOMS = [  # (name, slug, scene prefix, icon, temp, humidity, motion, lights)
  ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature","sensor.living_room_humidity",None,
@@ -43,13 +46,26 @@ def sub(entity, icon=None, **kw):
     if icon: b["icon"] = icon
     return b | kw
 
+def scene_hint(e):
+    """Icon and tint: the most saturated colour light, else dark/light by average brightness."""
+    on = [l for l in scene_lights.get(e, {}).values() if l.get("state") == "on"]
+    colored = [l for l in on if l.get("color_mode") in ("xy", "hs", "rgb") and (l.get("hs_color") or [0, 0])[1] > 20]
+    if colored:
+        return "mdi:palette", "rgb({},{},{})".format(*max(colored, key=lambda l: l["hs_color"][1])["rgb_color"])
+    if on and sum(l.get("brightness") or 0 for l in on) / len(on) < 102:
+        return "mdi:weather-night", "rgb(121,134,203)"
+    return "mdi:white-balance-sunny", "rgb(255,193,7)"
+
 def scenes(prefix, room):
     out = []
     for e in sorted(names):
         if e.startswith(f"scene.{prefix}_") and not e.endswith("_off"):
+            icon, tint = scene_hint(e)
             label = re.sub(rf"^{re.escape(prefix)}\s*-?\s*", "", names[e], flags=re.I).strip() or names[e]
             out.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "name",
-                        "name": label.capitalize(), "icon": "mdi:palette-outline",
+                        "name": label.capitalize(), "icon": icon,
+                        "styles": f".bubble-button-card-container {{ background: color-mix(in srgb, {tint} 22%, var(--bubble-main-background-color, var(--secondary-background-color))) !important; }}\n"
+                                  f".bubble-icon {{ color: {tint} !important; }}\n",
                         "tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
                         "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
