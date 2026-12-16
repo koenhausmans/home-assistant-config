@@ -223,14 +223,8 @@ climate = [
 
 # the zoommap gadget has fixed sizes (330x330, 550x512) that never fit the pop-up width;
 # this animated image scales with the card instead
-RADAR = ("https://image.buienradar.nl/2.0/image/animation/RadarMapRainNL"
-         "?height=512&width=500&renderBackground=True&renderBranding=False&renderText=True")
-# zoom 30% around Eindhoven (56%/63% of the image); that crops the timestamp in the top-left corner,
-# so lay an unscaled copy of the same GIF on top, clipped to that corner (same URL keeps the frames in sync)
-radar = {"type": "picture-elements", "image": RADAR,
-         "card_mod": {"style": "ha-card { overflow: hidden; }\nhui-image { transform: scale(1.3); transform-origin: 56% 63%; }\n"},
-         "elements": [{"type": "image", "image": RADAR, "tap_action": {"action": "none"},
-                       "style": {"left": "50%", "top": "50%", "width": "100%", "clip-path": "inset(0 74% 90% 0)"}}]}
+radar = {"type": "picture", "image": "https://image.buienradar.nl/2.0/image/animation/RadarMapRainNL"
+         "?height=512&width=500&renderBackground=True&renderBranding=False&renderText=True"}
 
 
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
