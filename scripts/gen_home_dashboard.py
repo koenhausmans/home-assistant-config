@@ -221,16 +221,10 @@ climate = [
                     sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
 ]
 
-def buienradar():
-    # the gadget fills the frame width but has a fixed height (330 or 512 px); the iframe card sizes by
-    # aspect ratio (inline padding-top), so override that with a fixed height to fit without a scrollbar
-    url = "https://gadgets.buienradar.nl/gadget/zoommap/?lat=51.44&lng=5.48&overname=2&zoom=11&naam=Eindhoven&voor=1&size="
-    # browsers paint an iframe opaque white when its color scheme differs from the page's (dark mode);
-    # the gadget page is light, so give its frame the light scheme to keep the strip below transparent
-    return [{"type": "iframe", "url": url + size, "hide_background": True,
-             "card_mod": {"style": f"ha-card {{ color-scheme: light; }}\n#root {{ padding-top: 0 !important; height: {px}px; }}\n"},
-             "visibility": [{"condition": "screen", "media_query": query}]}
-            for size, px, query in (("3", 520, "(min-width: 600px)"), ("2b", 340, "(max-width: 599px)"))]
+# the zoommap gadget has fixed sizes (330x330, 550x512) that never fit the pop-up width;
+# this animated image scales with the card instead
+radar = {"type": "picture", "image": "https://image.buienradar.nl/2.0/image/animation/RadarMapRainNL"
+         "?height=512&width=500&renderBackground=True&renderBranding=False&renderText=True"}
 
 
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
@@ -363,16 +357,23 @@ def sep(name, icon):
 
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
     "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "show_attribute": True, "attribute": "temperature",
-    "modules": ["default"], "sub_button": {"main": [], "bottom": []},
-    "cards": [knmi_warning,
-              sep("Forecast", "mdi:calendar-outline"),
-              {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
-              forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
-              forecast | {"default_forecast": "daily", "forecast_types": "daily"},
-              sep("Rain radar", "mdi:radar"), *buienradar(), rain_chart(False),
-              sep("Temperature", "mdi:thermometer"),
-              {"type": "custom:apexcharts-card", "graph_span": "48h", "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
-               "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}
+    "modules": ["default"], "sub_button": {"main": [], "bottom": []}, "width_desktop": "1080px",
+    # two columns on desktop (radar on the right), one on phones
+    "cards": [{"type": "custom:layout-card", "layout_type": "custom:grid-layout",
+               "layout": {"grid-template-columns": "1fr", "grid-gap": "12px", "margin": "0", "padding": "0",
+                          "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}},
+               "cards": [{"type": "vertical-stack", "cards": [
+                             knmi_warning,
+                             sep("Forecast", "mdi:calendar-outline"),
+                             {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
+                             forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
+                             forecast | {"default_forecast": "daily", "forecast_types": "daily"}]},
+                         {"type": "vertical-stack", "cards": [
+                             sep("Rain radar", "mdi:radar"), radar, rain_chart(False),
+                             sep("Temperature", "mdi:thermometer"),
+                             {"type": "custom:apexcharts-card", "graph_span": "48h",
+                              "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
+                              "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]}]}]}
 home["sections"][-1]["cards"].append(weather_popup)
 
 dash = {"x-meta": {"title": "Home", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},
