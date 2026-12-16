@@ -59,6 +59,11 @@ DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:sp
                            ("switch.christmas_lights_1", "Christmas lights 1", "mdi:string-lights"),
                            ("switch.christmas_lights_2", "Christmas lights 2", "mdi:string-lights")]}
 
+# Bubble Card's button background and radius, so charts match the cards around them
+BUBBLE_STYLE = {"style": "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px);"
+                         " background: var(--bubble-main-background-color, var(--secondary-background-color)); }\n"}
+
+
 def two_cols(left, right):
     # pop-up body: twice as wide with two columns on desktop, one column on phones (right below left)
     col = {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "layout": {"margin": "0", "padding": "0"}}
@@ -96,7 +101,17 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     if sc:
         right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
     if temp:
-        right += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
+        right += [{"type": "custom:apexcharts-card", "graph_span": "24h", "card_mod": BUBBLE_STYLE,
+                   "header": {"show": True, "title": "Temperature (24 h)", "show_states": True, "colorize_states": True},
+                   "experimental": {"color_threshold": True},
+                   "apex_config": {"legend": {"show": False}, "grid": {"show": False}, "chart": {"height": 180},
+                                   "tooltip": {"x": {"format": "HH:mm"}},
+                                   "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
+                   "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
+                   "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
+                               "group_by": {"func": "avg", "duration": "30min"},
+                               "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
+                                                   {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
         "sub_button": {"main": head, "bottom": []}, **(two_cols(cards, right) if right else {"cards": cards})})
@@ -247,9 +262,7 @@ def rain_chart(compact):
         "header": {"show": True, "title": "Rain next 2 hours"} | (
             {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
         "yaxis": [{"min": 0, "max": "~3", "decimals": 1, "apex_config": {"tickAmount": 3}}],
-        # Bubble Card's button background and radius, so the chart matches the cards around it
-        "card_mod": {"style": "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px);"
-                              " background: var(--bubble-main-background-color, var(--secondary-background-color)); }\n"},
+        "card_mod": BUBBLE_STYLE,
         "apex_config": {"chart": {"height": 150 if compact else 220}, "legend": {"show": False},
                         "tooltip": {"x": {"format": "HH:mm"}},
                         "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},

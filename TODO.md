@@ -55,9 +55,13 @@ Dashboard:
 - [X] Add bambu printer live feed on home page when the printer is running.
 - [X] Remove the map tab
 - [X] Move the weather information towards a popup instead of a tab.
-- [ ] Is it possible to make the bambu tab look more like the other bambu dashboard? At least use bubble cards if possible for the rounded corners?
-- [ ] Is there a mini bubble card possible to visually shows the rani forecast for the next 2 hours?
+- [X] Is it possible to make the bambu tab look more like the other bambu dashboard? At least use bubble cards if possible for the rounded corners?
+- [X] Is there a mini bubble card possible to visually shows the rani forecast for the next 2 hours?
 - [X] Rename this dashboard to Home and place it at the top of the sidebar. Can you make it the default page on both my laptop as well as my phoneS?
+- [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
+- [ ] Reduce the spacing in between the different lights / scenes in the popup.
+- [ ] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
+- [ ] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a scuces
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------
