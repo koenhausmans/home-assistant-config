@@ -970,7 +970,7 @@ views:
               button_type: name
               name: Bright
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 49%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -996,7 +996,7 @@ views:
               button_type: name
               name: Bright warm
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 44%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1024,7 +1024,7 @@ views:
               button_type: name
               name: Concentrate
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 60%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1050,7 +1050,7 @@ views:
               button_type: name
               name: Dimmed
               icon: mdi:weather-night
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 16%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(121,134,203) !important; }
@@ -1078,7 +1078,7 @@ views:
               button_type: name
               name: Palm beach
               icon: mdi:palette
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(92,2,255) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(92,2,255) 19%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(92,2,255) !important; }
@@ -1103,8 +1103,8 @@ views:
               card_type: button
               button_type: name
               name: Relax
-              icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              icon: mdi:weather-sunset
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 29%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1132,7 +1132,7 @@ views:
               button_type: name
               name: Soho
               icon: mdi:palette
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(135,27,255) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(135,27,255) 15%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(135,27,255) !important; }
@@ -1158,7 +1158,7 @@ views:
               button_type: name
               name: Tokyo
               icon: mdi:palette
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,132,84) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,132,84) 18%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,132,84) !important; }
@@ -1336,7 +1336,7 @@ views:
               button_type: name
               name: 'On'
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 43%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1507,8 +1507,8 @@ views:
               card_type: button
               button_type: name
               name: Bright
-              icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              icon: mdi:weather-sunset
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 30%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1534,7 +1534,7 @@ views:
               button_type: name
               name: Colors
               icon: mdi:palette
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,9,164) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,9,164) 24%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,9,164) !important; }
@@ -1562,7 +1562,7 @@ views:
               button_type: name
               name: Concentrate
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 54%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1588,7 +1588,7 @@ views:
               button_type: name
               name: Night
               icon: mdi:palette
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(164,10,255) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(164,10,255) 44%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(164,10,255) !important; }
@@ -1750,7 +1750,7 @@ views:
               button_type: name
               name: Day
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 44%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1775,8 +1775,8 @@ views:
               card_type: button
               button_type: name
               name: Day bright
-              icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              icon: mdi:weather-sunset
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 33%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1804,7 +1804,7 @@ views:
               button_type: name
               name: Dimmed
               icon: mdi:weather-night
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 14%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(121,134,203) !important; }
@@ -1968,7 +1968,7 @@ views:
               button_type: name
               name: Bright
               icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 60%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -1993,8 +1993,8 @@ views:
               card_type: button
               button_type: name
               name: Day
-              icon: mdi:white-balance-sunny
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 22%, var(--bubble-main-background-color,
+              icon: mdi:weather-sunset
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(255,193,7) 25%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(255,193,7) !important; }
@@ -2022,7 +2022,7 @@ views:
               button_type: name
               name: Night
               icon: mdi:weather-night
-              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 22%, var(--bubble-main-background-color,
+              styles: '.bubble-button-card-container { background: color-mix(in srgb, rgb(121,134,203) 5%, var(--bubble-main-background-color,
                 var(--secondary-background-color))) !important; }
 
                 .bubble-icon { color: rgb(121,134,203) !important; }
