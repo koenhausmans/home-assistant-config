@@ -64,7 +64,10 @@ def two_cols(left, right):
     return [{"type": "custom:layout-card", "layout_type": "custom:grid-layout",
              "layout": {"grid-template-columns": "1fr", "grid-gap": "12px", "margin": "0", "padding": "0",
                         "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}},
-             "cards": [{"type": "vertical-stack", "cards": left}, {"type": "vertical-stack", "cards": right}]}]
+             # grid-layout columns instead of vertical-stack: its fixed gap spaced the buttons too far apart
+             "cards": [{"type": "custom:layout-card", "layout_type": "custom:grid-layout", "cards": col,
+                        "layout": {"grid-template-columns": "1fr", "grid-gap": "4px", "margin": "0", "padding": "0"}}
+                       for col in (left, right)]}]
 
 
 for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
