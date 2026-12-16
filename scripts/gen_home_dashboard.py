@@ -59,6 +59,14 @@ DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:sp
                            ("switch.christmas_lights_1", "Christmas lights 1", "mdi:string-lights"),
                            ("switch.christmas_lights_2", "Christmas lights 2", "mdi:string-lights")]}
 
+def two_cols(left, right):
+    # pop-up body: two columns on desktop, one on phones (right column below the left)
+    return [{"type": "custom:layout-card", "layout_type": "custom:grid-layout",
+             "layout": {"grid-template-columns": "1fr", "grid-gap": "12px", "margin": "0", "padding": "0",
+                        "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}},
+             "cards": [{"type": "vertical-stack", "cards": left}, {"type": "vertical-stack", "cards": right}]}]
+
+
 for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
@@ -75,19 +83,19 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Devices", "icon": "mdi:power-plug-outline"}]
         cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "switch", "entity": e, "name": n,
                    "icon": ic, "show_state": True, "modules": ["default", "ulm_icon"]} for e, n, ic in DEVICES[slug]]
-    sc = scenes(prefix, name)
-    if sc:
-        cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
     presence = [e for e in (motion, "binary_sensor.frontdoor_sensor_contact" if slug == "hallway" else None) if e]
     if presence:
         cards += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Presence", "icon": "mdi:motion-sensor"}]
         cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": e,
                    "show_state": True, "show_last_changed": True} for e in presence]
+    right, sc = [], scenes(prefix, name)
+    if sc:
+        right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
     if temp:
-        cards += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
+        right += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
-        "sub_button": {"main": head, "bottom": []}, "cards": cards})
+        "sub_button": {"main": head, "bottom": []}, **({"width_desktop": "1080px", "cards": two_cols(cards, right)} if right else {"cards": cards})})
 
 B = "custom:bubble-card"
 VAC = "vacuum.roborock_qrevo_master"
@@ -358,21 +366,17 @@ def sep(name, icon):
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
     "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "show_attribute": True, "attribute": "temperature",
     "modules": ["default"], "sub_button": {"main": [], "bottom": []}, "width_desktop": "1080px",
-    # two columns on desktop (radar on the right), one on phones
-    "cards": [{"type": "custom:layout-card", "layout_type": "custom:grid-layout",
-               "layout": {"grid-template-columns": "1fr", "grid-gap": "12px", "margin": "0", "padding": "0",
-                          "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}},
-               "cards": [{"type": "vertical-stack", "cards": [
-                             knmi_warning,
-                             sep("Forecast", "mdi:calendar-outline"),
-                             {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
-                             forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
-                             forecast | {"default_forecast": "daily", "forecast_types": "daily"},
-                             sep("Temperature", "mdi:thermometer"),
-                             {"type": "custom:apexcharts-card", "graph_span": "48h",
-                              "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
-                              "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}]},
-                         {"type": "vertical-stack", "cards": [sep("Rain radar", "mdi:radar"), radar, rain_chart(False)]}]}]}
+    "cards": two_cols(
+        [knmi_warning,
+         sep("Forecast", "mdi:calendar-outline"),
+         {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},
+         forecast | {"default_forecast": "hourly", "forecast_types": "hourly"},
+         forecast | {"default_forecast": "daily", "forecast_types": "daily"},
+         sep("Temperature", "mdi:thermometer"),
+         {"type": "custom:apexcharts-card", "graph_span": "48h",
+          "header": {"show": True, "title": "Temperature", "show_states": True, "colorize_states": True},
+          "apex_config": {"legend": {"show": False}}, "series": [{"entity": e, "name": n} for n, e in temps]}],
+        [sep("Rain radar", "mdi:radar"), radar, rain_chart(False)])}
 home["sections"][-1]["cards"].append(weather_popup)
 
 dash = {"x-meta": {"title": "Home", "icon": "mdi:home-variant-outline", "show_in_sidebar": True},

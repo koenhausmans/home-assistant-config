@@ -839,272 +839,288 @@ views:
           show_background: false
           show_icon: true
         bottom: []
+      width_desktop: 1080px
       cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.living_room_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.living_room_globe
-        name: Globe
-        icon: mdi:globe-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.living_room_standing
-        name: Standing lamp
-        icon: mdi:floor-lamp-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.dinnertable_left
-        name: Dinner table left
-        icon: mdi:ceiling-light-multiple-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.dinnertable_right
-        name: Dinner table right
-        icon: mdi:ceiling-light-multiple-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Devices
-        icon: mdi:power-plug-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: switch
-        entity: switch.living_room_subwoofer
-        name: Subwoofer
-        icon: mdi:speaker
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: switch
-        entity: switch.christmas_lights_1
-        name: Christmas lights 1
-        icon: mdi:string-lights
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: switch
-        entity: switch.christmas_lights_2
-        name: Christmas lights 2
-        icon: mdi:string-lights
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Scenes
-        icon: mdi:palette-outline
-      - type: horizontal-stack
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr
+          grid-gap: 12px
+          margin: '0'
+          padding: '0'
+          mediaquery:
+            '(min-width: 768px)':
+              grid-template-columns: 1fr 1fr
         cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Bright
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_bright
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_bright
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Bright warm
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_bright_warm
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_bright_warm
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Concentrate
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_concentrate
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_concentrate
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Dimmed
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_dimmed
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_dimmed
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Palm beach
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_palm_beach
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_palm_beach
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Relax
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_relax
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_relax
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Soho
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_soho
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_soho
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Tokyo
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.living_tokyo
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.living_tokyo
-              data:
-                transition: 0.5
-      - type: history-graph
-        title: Temperature (24 h)
-        hours_to_show: 24
-        entities:
-        - entity: sensor.living_room_temperature
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Lights
+            icon: mdi:lightbulb-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.living_room_ceiling
+            name: Ceiling
+            icon: mdi:ceiling-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.living_room_globe
+            name: Globe
+            icon: mdi:globe-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.living_room_standing
+            name: Standing lamp
+            icon: mdi:floor-lamp-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.dinnertable_left
+            name: Dinner table left
+            icon: mdi:ceiling-light-multiple-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.dinnertable_right
+            name: Dinner table right
+            icon: mdi:ceiling-light-multiple-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: separator
+            name: Devices
+            icon: mdi:power-plug-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: switch.living_room_subwoofer
+            name: Subwoofer
+            icon: mdi:speaker
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: switch.christmas_lights_1
+            name: Christmas lights 1
+            icon: mdi:string-lights
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: switch.christmas_lights_2
+            name: Christmas lights 2
+            icon: mdi:string-lights
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Scenes
+            icon: mdi:palette-outline
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Bright
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_bright
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_bright
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Bright warm
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_bright_warm
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_bright_warm
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Concentrate
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_concentrate
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_concentrate
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Dimmed
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_dimmed
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_dimmed
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Palm beach
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_palm_beach
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_palm_beach
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Relax
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_relax
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_relax
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Soho
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_soho
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_soho
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Tokyo
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.living_tokyo
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.living_tokyo
+                  data:
+                    transition: 0.5
+          - type: history-graph
+            title: Temperature (24 h)
+            hours_to_show: 24
+            entities:
+            - entity: sensor.living_room_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -1122,82 +1138,98 @@ views:
           show_background: false
           show_icon: true
         bottom: []
+      width_desktop: 1080px
       cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.kitchen_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.kitchen_lightstrip
-        name: Light strip
-        icon: mdi:led-strip-variant
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.kitchen_lightstrip_top
-        name: Light strip top
-        icon: mdi:led-strip-variant
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Scenes
-        icon: mdi:palette-outline
-      - type: horizontal-stack
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr
+          grid-gap: 12px
+          margin: '0'
+          padding: '0'
+          mediaquery:
+            '(min-width: 768px)':
+              grid-template-columns: 1fr 1fr
         cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: 'On'
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.kitchen_on
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.kitchen_on
-              data:
-                transition: 0.5
-      - type: custom:bubble-card
-        card_type: separator
-        name: Presence
-        icon: mdi:motion-sensor
-      - type: custom:bubble-card
-        card_type: button
-        button_type: state
-        entity: binary_sensor.kitchen_motion_3_occupancy
-        show_state: true
-        show_last_changed: true
-      - type: history-graph
-        title: Temperature (24 h)
-        hours_to_show: 24
-        entities:
-        - entity: sensor.kitchen_motion_3_temperature
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Lights
+            icon: mdi:lightbulb-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.kitchen_ceiling
+            name: Ceiling
+            icon: mdi:ceiling-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.kitchen_lightstrip
+            name: Light strip
+            icon: mdi:led-strip-variant
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.kitchen_lightstrip_top
+            name: Light strip top
+            icon: mdi:led-strip-variant
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: separator
+            name: Presence
+            icon: mdi:motion-sensor
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: binary_sensor.kitchen_motion_3_occupancy
+            show_state: true
+            show_last_changed: true
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Scenes
+            icon: mdi:palette-outline
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: 'On'
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.kitchen_on
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.kitchen_on
+                  data:
+                    transition: 0.5
+          - type: history-graph
+            title: Temperature (24 h)
+            hours_to_show: 24
+            entities:
+            - entity: sensor.kitchen_motion_3_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#office'
@@ -1219,134 +1251,150 @@ views:
           show_background: false
           show_icon: true
         bottom: []
+      width_desktop: 1080px
       cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.office_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.office_desklight_light
-        name: Desk light
-        icon: mdi:desk-lamp
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.office_lightstrip
-        name: Light strip
-        icon: mdi:led-strip-variant
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Scenes
-        icon: mdi:palette-outline
-      - type: horizontal-stack
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr
+          grid-gap: 12px
+          margin: '0'
+          padding: '0'
+          mediaquery:
+            '(min-width: 768px)':
+              grid-template-columns: 1fr 1fr
         cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Bright
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.office_bright
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.office_bright
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Colors
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.office_colors
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.office_colors
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Concentrate
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.office_concentrate
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.office_concentrate
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Night
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.office_night
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.office_night
-              data:
-                transition: 0.5
-      - type: history-graph
-        title: Temperature (24 h)
-        hours_to_show: 24
-        entities:
-        - entity: sensor.office_sensor_temperature
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Lights
+            icon: mdi:lightbulb-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.office_ceiling
+            name: Ceiling
+            icon: mdi:ceiling-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.office_desklight_light
+            name: Desk light
+            icon: mdi:desk-lamp
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.office_lightstrip
+            name: Light strip
+            icon: mdi:led-strip-variant
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Scenes
+            icon: mdi:palette-outline
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Bright
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.office_bright
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.office_bright
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Colors
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.office_colors
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.office_colors
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Concentrate
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.office_concentrate
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.office_concentrate
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Night
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.office_night
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.office_night
+                  data:
+                    transition: 0.5
+          - type: history-graph
+            title: Temperature (24 h)
+            hours_to_show: 24
+            entities:
+            - entity: sensor.office_sensor_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -1368,104 +1416,120 @@ views:
           show_background: false
           show_icon: true
         bottom: []
+      width_desktop: 1080px
       cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.bedroom_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.bedroom_standing
-        name: Standing lamp
-        icon: mdi:floor-lamp-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Scenes
-        icon: mdi:palette-outline
-      - type: horizontal-stack
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr
+          grid-gap: 12px
+          margin: '0'
+          padding: '0'
+          mediaquery:
+            '(min-width: 768px)':
+              grid-template-columns: 1fr 1fr
         cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Day
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.bedroom_day
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.bedroom_day
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Day bright
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.bedroom_day_bright
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.bedroom_day_bright
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Dimmed
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.bedroom_dimmed
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.bedroom_dimmed
-              data:
-                transition: 0.5
-      - type: history-graph
-        title: Temperature (24 h)
-        hours_to_show: 24
-        entities:
-        - entity: sensor.bedroom_temperature_temperature
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Lights
+            icon: mdi:lightbulb-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.bedroom_ceiling
+            name: Ceiling
+            icon: mdi:ceiling-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.bedroom_standing
+            name: Standing lamp
+            icon: mdi:floor-lamp-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Scenes
+            icon: mdi:palette-outline
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Day
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.bedroom_day
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.bedroom_day
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Day bright
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.bedroom_day_bright
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.bedroom_day_bright
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Dimmed
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.bedroom_dimmed
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.bedroom_dimmed
+                  data:
+                    transition: 0.5
+          - type: history-graph
+            title: Temperature (24 h)
+            hours_to_show: 24
+            entities:
+            - entity: sensor.bedroom_temperature_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -1483,110 +1547,126 @@ views:
           show_background: false
           show_icon: true
         bottom: []
+      width_desktop: 1080px
       cards:
-      - type: custom:bubble-card
-        card_type: separator
-        name: Lights
-        icon: mdi:lightbulb-outline
-      - type: custom:bubble-card
-        card_type: button
-        button_type: slider
-        entity: light.hallway_ceiling
-        name: Ceiling
-        icon: mdi:ceiling-light-outline
-        show_state: true
-        modules:
-        - default
-        - ulm_icon
-      - type: custom:bubble-card
-        card_type: separator
-        name: Scenes
-        icon: mdi:palette-outline
-      - type: horizontal-stack
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr
+          grid-gap: 12px
+          margin: '0'
+          padding: '0'
+          mediaquery:
+            '(min-width: 768px)':
+              grid-template-columns: 1fr 1fr
         cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Bright
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.hallway_bright
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.hallway_bright
-              data:
-                transition: 0.5
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Day
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.hallway_day
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.hallway_day
-              data:
-                transition: 0.5
-      - type: horizontal-stack
-        cards:
-        - type: custom:bubble-card
-          card_type: button
-          button_type: name
-          name: Night
-          icon: mdi:palette-outline
-          tap_action:
-            action: perform-action
-            perform_action: scene.turn_on
-            target:
-              entity_id: scene.hallway_night
-            data:
-              transition: 0.5
-          button_action:
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.hallway_night
-              data:
-                transition: 0.5
-      - type: custom:bubble-card
-        card_type: separator
-        name: Presence
-        icon: mdi:motion-sensor
-      - type: custom:bubble-card
-        card_type: button
-        button_type: state
-        entity: binary_sensor.hallway_motion_occupancy_2
-        show_state: true
-        show_last_changed: true
-      - type: custom:bubble-card
-        card_type: button
-        button_type: state
-        entity: binary_sensor.frontdoor_sensor_contact
-        show_state: true
-        show_last_changed: true
-      - type: history-graph
-        title: Temperature (24 h)
-        hours_to_show: 24
-        entities:
-        - entity: sensor.frontdoor_sensor_temperature
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Lights
+            icon: mdi:lightbulb-outline
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.hallway_ceiling
+            name: Ceiling
+            icon: mdi:ceiling-light-outline
+            show_state: true
+            modules:
+            - default
+            - ulm_icon
+          - type: custom:bubble-card
+            card_type: separator
+            name: Presence
+            icon: mdi:motion-sensor
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: binary_sensor.hallway_motion_occupancy_2
+            show_state: true
+            show_last_changed: true
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: binary_sensor.frontdoor_sensor_contact
+            show_state: true
+            show_last_changed: true
+        - type: vertical-stack
+          cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Scenes
+            icon: mdi:palette-outline
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Bright
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.hallway_bright
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.hallway_bright
+                  data:
+                    transition: 0.5
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Day
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.hallway_day
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.hallway_day
+                  data:
+                    transition: 0.5
+          - type: horizontal-stack
+            cards:
+            - type: custom:bubble-card
+              card_type: button
+              button_type: name
+              name: Night
+              icon: mdi:palette-outline
+              tap_action:
+                action: perform-action
+                perform_action: scene.turn_on
+                target:
+                  entity_id: scene.hallway_night
+                data:
+                  transition: 0.5
+              button_action:
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.hallway_night
+                  data:
+                    transition: 0.5
+          - type: history-graph
+            title: Temperature (24 h)
+            hours_to_show: 24
+            entities:
+            - entity: sensor.frontdoor_sensor_temperature
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bathroom'
