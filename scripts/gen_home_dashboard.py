@@ -60,14 +60,15 @@ DEVICES = {"living_room": [("switch.living_room_subwoofer", "Subwoofer", "mdi:sp
                            ("switch.christmas_lights_2", "Christmas lights 2", "mdi:string-lights")]}
 
 def two_cols(left, right):
-    # pop-up body: two columns on desktop, one on phones (right column below the left)
-    return [{"type": "custom:layout-card", "layout_type": "custom:grid-layout",
-             "layout": {"grid-template-columns": "1fr", "grid-gap": "12px", "margin": "0", "padding": "0",
-                        "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}},
-             # grid-layout columns instead of vertical-stack: its fixed gap spaced the buttons too far apart
-             "cards": [{"type": "custom:layout-card", "layout_type": "custom:grid-layout", "cards": col,
-                        "layout": {"grid-template-columns": "1fr", "grid-gap": "4px", "margin": "0", "padding": "0"}}
-                       for col in (left, right)]}]
+    # pop-up body: twice as wide with two columns on desktop, one column on phones (right below left)
+    col = {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "layout": {"margin": "0", "padding": "0"}}
+    return {"width_desktop": "1080px",
+            # layout-card puts margin: var(--masonry-view-card-margin, 4px 4px 8px) on each card, on top of grid-gap
+            "styles": ":host { --masonry-view-card-margin: 0px; }\n",
+            "cards": [col | {"cards": [col | {"cards": c, "layout": col["layout"] | {"grid-template-columns": "1fr", "grid-gap": "8px"}}
+                                       for c in (left, right)],
+                             "layout": col["layout"] | {"grid-template-columns": "1fr", "grid-gap": "12px",
+                                                        "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}}}]}
 
 
 for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
@@ -98,7 +99,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         right += [{"type": "history-graph", "title": "Temperature (24 h)", "hours_to_show": 24, "entities": [{"entity": temp}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
-        "sub_button": {"main": head, "bottom": []}, **({"width_desktop": "1080px", "cards": two_cols(cards, right)} if right else {"cards": cards})})
+        "sub_button": {"main": head, "bottom": []}, **(two_cols(cards, right) if right else {"cards": cards})})
 
 B = "custom:bubble-card"
 VAC = "vacuum.roborock_qrevo_master"
@@ -368,8 +369,8 @@ def sep(name, icon):
 
 weather_popup = {"type": B, "card_type": "pop-up", "hash": "#weather", "name": "Weather", "icon": "mdi:weather-partly-cloudy",
     "entity": "weather.knmi_eindhoven", "button_type": "state", "show_state": True, "show_attribute": True, "attribute": "temperature",
-    "modules": ["default"], "sub_button": {"main": [], "bottom": []}, "width_desktop": "1080px",
-    "cards": two_cols(
+    "modules": ["default"], "sub_button": {"main": [], "bottom": []},
+    **two_cols(
         [knmi_warning,
          sep("Forecast", "mdi:calendar-outline"),
          {"type": "markdown", "content": "{{ states('sensor.knmi_weather_forecast') }}"},

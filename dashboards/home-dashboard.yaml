@@ -840,20 +840,28 @@ views:
           show_icon: true
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -943,13 +951,13 @@ views:
             modules:
             - default
             - ulm_icon
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1128,11 +1136,6 @@ views:
             hours_to_show: 24
             entities:
             - entity: sensor.living_room_temperature
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -1151,20 +1154,28 @@ views:
           show_icon: true
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1210,13 +1221,13 @@ views:
             entity: binary_sensor.kitchen_motion_3_occupancy
             show_state: true
             show_last_changed: true
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1249,11 +1260,6 @@ views:
             hours_to_show: 24
             entities:
             - entity: sensor.kitchen_motion_3_temperature
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#office'
@@ -1276,20 +1282,28 @@ views:
           show_icon: true
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1325,13 +1339,13 @@ views:
             modules:
             - default
             - ulm_icon
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1426,11 +1440,6 @@ views:
             hours_to_show: 24
             entities:
             - entity: sensor.office_sensor_temperature
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -1453,20 +1462,28 @@ views:
           show_icon: true
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1492,13 +1509,13 @@ views:
             modules:
             - default
             - ulm_icon
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1573,11 +1590,6 @@ views:
             hours_to_show: 24
             entities:
             - entity: sensor.bedroom_temperature_temperature
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -1596,20 +1608,28 @@ views:
           show_icon: true
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1641,13 +1661,13 @@ views:
             entity: binary_sensor.frontdoor_sensor_contact
             show_state: true
             show_last_changed: true
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -1722,11 +1742,6 @@ views:
             hours_to_show: 24
             entities:
             - entity: sensor.frontdoor_sensor_temperature
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bathroom'
@@ -2119,20 +2134,28 @@ views:
         main: []
         bottom: []
       width_desktop: 1080px
+      styles: ':host { --masonry-view-card-margin: 0px; }
+
+        '
       cards:
       - type: custom:layout-card
         layout_type: custom:grid-layout
         layout:
-          grid-template-columns: 1fr
-          grid-gap: 12px
           margin: '0'
           padding: '0'
+          grid-template-columns: 1fr
+          grid-gap: 12px
           mediaquery:
             '(min-width: 768px)':
               grid-template-columns: 1fr 1fr
         cards:
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: conditional
             conditions:
@@ -2206,13 +2229,13 @@ views:
               name: Hallway
             - entity: sensor.outside_temperature
               name: Outside
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
         - type: custom:layout-card
           layout_type: custom:grid-layout
+          layout:
+            margin: '0'
+            padding: '0'
+            grid-template-columns: 1fr
+            grid-gap: 8px
           cards:
           - type: custom:bubble-card
             card_type: separator
@@ -2266,11 +2289,6 @@ views:
                 \  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);\n  const d = new Date(now); d.setHours(h,\
                 \ m, 0, 0);\n  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight\n  return [d.getTime(),\
                 \ Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];\n});"
-          layout:
-            grid-template-columns: 1fr
-            grid-gap: 4px
-            margin: '0'
-            padding: '0'
 - title: Energy
   path: energy
   icon: mdi:lightning-bolt
