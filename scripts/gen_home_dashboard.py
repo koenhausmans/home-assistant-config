@@ -286,7 +286,7 @@ status_cards = [
             "name": "Front door open", "icon": "mdi:door-open", "show_last_changed": True}),
 ]
 
-CLIMATE_STYLE = ":host { --bubble-state-climate-heat-color: #e65100; }\n"
+CLIMATE_STYLE = ":host { --bubble-state-climate-heat-color: #bf360c; }\n"
 
 climate = [
     {"type": "heading", "heading": "Climate", "heading_style": "title"},

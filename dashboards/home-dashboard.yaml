@@ -654,7 +654,7 @@ views:
       modules:
       - default
       - room_status
-      styles: ':host { --bubble-state-climate-heat-color: #e65100; }
+      styles: ':host { --bubble-state-climate-heat-color: #bf360c; }
 
         '
     - type: custom:bubble-card
@@ -673,7 +673,7 @@ views:
       modules:
       - default
       - room_status
-      styles: ':host { --bubble-state-climate-heat-color: #e65100; }
+      styles: ':host { --bubble-state-climate-heat-color: #bf360c; }
 
         '
     - type: custom:bubble-card
