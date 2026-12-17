@@ -119,8 +119,8 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     if sc:
         right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Scenes", "icon": "mdi:palette-outline"}] + sc
     if temp:
-        right += [{"type": "custom:apexcharts-card", "graph_span": "24h", "card_mod": BUBBLE_STYLE,
-                   "header": {"show": True, "title": "Temperature (24 h)"},
+        right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Temperature (24 h)", "icon": "mdi:thermometer"},
+                  {"type": "custom:apexcharts-card", "graph_span": "24h", "card_mod": BUBBLE_STYLE,
                    "experimental": {"color_threshold": True},
                    "apex_config": {"legend": {"show": False}, "grid": {"show": False}, "chart": {"height": 180},
                                    "tooltip": {"x": {"format": "HH:mm"}},
@@ -129,7 +129,10 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3, "show": {"extremas": True},
                                "group_by": {"func": "avg", "duration": "30min"},
                                "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
-                                                   {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]}]}]
+                                                   {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]},
+                              # a single point at "now" so extremas labels the current value in the same style as min/max
+                              {"entity": temp, "name": "Now", "type": "line", "show": {"extremas": "max"},
+                               "data_generator": "return [[new Date().getTime(), parseFloat(entity.state)]];"}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
         "sub_button": {"main": head, "bottom": []}, **(two_cols(cards, right) if right else {"cards": cards})})

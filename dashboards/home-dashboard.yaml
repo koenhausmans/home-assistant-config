@@ -1179,6 +1179,10 @@ views:
                     entity_id: scene.living_tokyo
                   data:
                     transition: 0.5
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature (24 h)
+            icon: mdi:thermometer
           - type: custom:apexcharts-card
             graph_span: 24h
             card_mod:
@@ -1186,9 +1190,6 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
-            header:
-              show: true
-              title: Temperature (24 h)
             experimental:
               color_threshold: true
             apex_config:
@@ -1232,6 +1233,12 @@ views:
                 color: '#ff9800'
               - value: 25
                 color: '#f44336'
+            - entity: sensor.living_room_temperature
+              name: Now
+              type: line
+              show:
+                extremas: max
+              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -1357,6 +1364,10 @@ views:
                     entity_id: scene.kitchen_on
                   data:
                     transition: 0.5
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature (24 h)
+            icon: mdi:thermometer
           - type: custom:apexcharts-card
             graph_span: 24h
             card_mod:
@@ -1364,9 +1375,6 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
-            header:
-              show: true
-              title: Temperature (24 h)
             experimental:
               color_threshold: true
             apex_config:
@@ -1410,6 +1418,12 @@ views:
                 color: '#ff9800'
               - value: 25
                 color: '#f44336'
+            - entity: sensor.kitchen_motion_3_temperature
+              name: Now
+              type: line
+              show:
+                extremas: max
+              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#office'
@@ -1609,6 +1623,10 @@ views:
                     entity_id: scene.office_night
                   data:
                     transition: 0.5
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature (24 h)
+            icon: mdi:thermometer
           - type: custom:apexcharts-card
             graph_span: 24h
             card_mod:
@@ -1616,9 +1634,6 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
-            header:
-              show: true
-              title: Temperature (24 h)
             experimental:
               color_threshold: true
             apex_config:
@@ -1662,6 +1677,12 @@ views:
                 color: '#ff9800'
               - value: 25
                 color: '#f44336'
+            - entity: sensor.office_sensor_temperature
+              name: Now
+              type: line
+              show:
+                extremas: max
+              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -1825,6 +1846,10 @@ views:
                     entity_id: scene.bedroom_dimmed
                   data:
                     transition: 0.5
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature (24 h)
+            icon: mdi:thermometer
           - type: custom:apexcharts-card
             graph_span: 24h
             card_mod:
@@ -1832,9 +1857,6 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
-            header:
-              show: true
-              title: Temperature (24 h)
             experimental:
               color_threshold: true
             apex_config:
@@ -1878,6 +1900,12 @@ views:
                 color: '#ff9800'
               - value: 25
                 color: '#f44336'
+            - entity: sensor.bedroom_temperature_temperature
+              name: Now
+              type: line
+              show:
+                extremas: max
+              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -2043,6 +2071,10 @@ views:
                     entity_id: scene.hallway_night
                   data:
                     transition: 0.5
+          - type: custom:bubble-card
+            card_type: separator
+            name: Temperature (24 h)
+            icon: mdi:thermometer
           - type: custom:apexcharts-card
             graph_span: 24h
             card_mod:
@@ -2050,9 +2082,6 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
-            header:
-              show: true
-              title: Temperature (24 h)
             experimental:
               color_threshold: true
             apex_config:
@@ -2096,6 +2125,12 @@ views:
                 color: '#ff9800'
               - value: 25
                 color: '#f44336'
+            - entity: sensor.frontdoor_sensor_temperature
+              name: Now
+              type: line
+              show:
+                extremas: max
+              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bathroom'
