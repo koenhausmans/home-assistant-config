@@ -46,11 +46,14 @@ def sub(entity, icon=None, **kw):
     if icon: b["icon"] = icon
     return b | kw
 
-def scene_hint(e):
-    """Icon and tint: the most saturated colour light, else dark/light by average brightness."""
+def scene_output(e):
+    return sum(l.get("brightness") or 0 for l in scene_lights.get(e, {}).values() if l.get("state") == "on")
+
+def scene_hint(e, full):
+    """Icon and tint: the most saturated colour light, else dark/light by total brightness against `full`."""
     on = [l for l in scene_lights.get(e, {}).values() if l.get("state") == "on"]
     colored = [l for l in on if l.get("color_mode") in ("xy", "hs", "rgb") and (l.get("hs_color") or [0, 0])[1] > 20]
-    bri = sum(l.get("brightness") or 0 for l in on) / len(on) / 255 if on else 1
+    bri = scene_output(e) / full if on else 1
     mix = round(5 + 55 * bri ** 1.5)  # brighter scenes get a stronger tint
     if colored:
         return "mdi:palette", "rgb({},{},{})".format(*max(colored, key=lambda l: l["hs_color"][1])["rgb_color"]), mix
@@ -59,17 +62,18 @@ def scene_hint(e):
     return ("mdi:white-balance-sunny" if bri > 0.7 else "mdi:weather-sunset"), "rgb(255,193,7)", mix
 
 def scenes(prefix, room):
-    out = []
-    for e in sorted(names):
-        if e.startswith(f"scene.{prefix}_") and not e.endswith("_off"):
-            icon, tint, mix = scene_hint(e)
-            label = re.sub(rf"^{re.escape(prefix)}\s*-?\s*", "", names[e], flags=re.I).strip() or names[e]
-            out.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "name",
-                        "name": label.capitalize(), "icon": icon,
-                        "styles": f".bubble-button-card-container {{ background: color-mix(in srgb, {tint} {mix}%, var(--bubble-main-background-color, var(--secondary-background-color))) !important; }}\n"
-                                  f".bubble-icon {{ color: {tint} !important; }}\n",
-                        "tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
-                        "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
+    out, es = [], [e for e in sorted(names) if e.startswith(f"scene.{prefix}_") and not e.endswith("_off")]
+    # total output against the room's brightest scene (at least one full light), so adding a light never dims the hint
+    full = max([255] + [scene_output(e) for e in es])
+    for e in es:
+        icon, tint, mix = scene_hint(e, full)
+        label = re.sub(rf"^{re.escape(prefix)}\s*-?\s*", "", names[e], flags=re.I).strip() or names[e]
+        out.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "name",
+                    "name": label.capitalize(), "icon": icon,
+                    "styles": f".bubble-button-card-container {{ background: color-mix(in srgb, {tint} {mix}%, var(--bubble-main-background-color, var(--secondary-background-color))) !important; }}\n"
+                              f".bubble-icon {{ color: {tint} !important; }}\n",
+                    "tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
+                    "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
 
 room_cards, popups = [], []
