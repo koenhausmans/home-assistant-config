@@ -58,11 +58,23 @@ Dashboard:
 - [X] Is it possible to make the bambu tab look more like the other bambu dashboard? At least use bubble cards if possible for the rounded corners?
 - [X] Is there a mini bubble card possible to visually shows the rani forecast for the next 2 hours?
 - [X] Rename this dashboard to Home and place it at the top of the sidebar. Can you make it the default page on both my laptop as well as my phoneS?
-- [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
 - [X] Reduce the spacing in between the different lights / scenes in the popup.
 - [X] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
 - [X] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a successor / alternative?
+- [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
 - [ ] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
+- [ ] Add the current power / gas / water usage to the home tab. On click move over to the energy tab.
+- [ ] 3D printer overview
+   - Add AMS & AMS HT titles
+   - Teh printing speed widget does not seem to be a bubble card, possble to fix?
+   - Move the P1S power and the toggle button for turning the 3D printer on to the top left.
+   - Add colors to the toggle button. (see Bambu P1S dashboard)
+   - Add AMS HT toggle button
+   - Can you add a live view of the printer (next to the current widget that allows for switching)?
+   - Is the AMS HT even in the dashboard currently? Or is the external spool missing?
+   - Add the filament types in the spool overview
+- [ ] Energy mode overview
+   - Add the power / gas / water usage over the last few hours
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------

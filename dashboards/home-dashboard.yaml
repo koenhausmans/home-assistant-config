@@ -1219,14 +1219,12 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
-              show:
-                extremas: true
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
-                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
-                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
-                return out;\n"
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1237,8 +1235,39 @@ views:
               - value: 25
                 color: '#f44336'
             - entity: sensor.living_room_temperature
+              name: Low
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.min(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] + 1e-6]] : [];\n"
+            - entity: sensor.living_room_temperature
+              name: High
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: max
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.max(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] - 1e-6]] : [];\n"
+            - entity: sensor.living_room_temperature
               name: Now
               type: line
+              color: '#2196f3'
               show:
                 extremas: max
               data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
@@ -1407,14 +1436,12 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
-              show:
-                extremas: true
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
-                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
-                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
-                return out;\n"
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1425,8 +1452,39 @@ views:
               - value: 25
                 color: '#f44336'
             - entity: sensor.kitchen_motion_3_temperature
+              name: Low
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.min(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] + 1e-6]] : [];\n"
+            - entity: sensor.kitchen_motion_3_temperature
+              name: High
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: max
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.max(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] - 1e-6]] : [];\n"
+            - entity: sensor.kitchen_motion_3_temperature
               name: Now
               type: line
+              color: '#2196f3'
               show:
                 extremas: max
               data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
@@ -1669,14 +1727,12 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
-              show:
-                extremas: true
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
-                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
-                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
-                return out;\n"
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1687,8 +1743,39 @@ views:
               - value: 25
                 color: '#f44336'
             - entity: sensor.office_sensor_temperature
+              name: Low
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.min(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] + 1e-6]] : [];\n"
+            - entity: sensor.office_sensor_temperature
+              name: High
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: max
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.max(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] - 1e-6]] : [];\n"
+            - entity: sensor.office_sensor_temperature
               name: Now
               type: line
+              color: '#2196f3'
               show:
                 extremas: max
               data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
@@ -1895,14 +1982,12 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
-              show:
-                extremas: true
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
-                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
-                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
-                return out;\n"
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1913,8 +1998,39 @@ views:
               - value: 25
                 color: '#f44336'
             - entity: sensor.bedroom_temperature_temperature
+              name: Low
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.min(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] + 1e-6]] : [];\n"
+            - entity: sensor.bedroom_temperature_temperature
+              name: High
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: max
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.max(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] - 1e-6]] : [];\n"
+            - entity: sensor.bedroom_temperature_temperature
               name: Now
               type: line
+              color: '#2196f3'
               show:
                 extremas: max
               data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
@@ -2123,14 +2239,12 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
-              show:
-                extremas: true
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
-                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
-                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
-                return out;\n"
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -2141,8 +2255,39 @@ views:
               - value: 25
                 color: '#f44336'
             - entity: sensor.frontdoor_sensor_temperature
+              name: Low
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.min(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] + 1e-6]] : [];\n"
+            - entity: sensor.frontdoor_sensor_temperature
+              name: High
+              type: line
+              color: '#ff9800'
+              extend_to: false
+              stroke_width: 0
+              show:
+                extremas: max
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst e = out.reduce((a, p) => Math.max(a[1], p[1]) === p[1] ? p : a,\
+                \ out[0]);\nreturn e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] - 1e-6]] : [];\n"
+            - entity: sensor.frontdoor_sensor_temperature
               name: Now
               type: line
+              color: '#2196f3'
               show:
                 extremas: max
               data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];

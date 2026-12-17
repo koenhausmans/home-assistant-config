@@ -82,19 +82,25 @@ BUBBLE_STYLE = {"style": "ha-card { border: none; box-shadow: none; border-radiu
                          " background: var(--bubble-main-background-color, var(--secondary-background-color)); }\n"}
 
 
-# 30 min averages plus the current reading, so the line ends on the "now" dot (group_by can't mix functions)
-TEMP_AVG_NOW = """
+# 30 min averages, then TAIL picks what to plot. The first block starts 5 min into the chart: the card's window
+# starts a moment after the generator's, and the extrema search skips points before it (group_by can't mix functions or skip labels)
+TEMP_AVG = """
 const r = await hass.callWS({type: "history/history_during_period", start_time: new Date(start).toISOString(),
   end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes: true});
 const b = {};
 for (const p of r[entity.entity_id] || []) {
   const v = parseFloat(p.s);
-  if (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);
+  if (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)] ??= []).push(v);
 }
 const out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);
-out.push([Date.now(), parseFloat(entity.state)]);
-return out;
+TAIL
 """
+# the line ends on the current reading so it meets the "now" dot
+TEMP_AVG_NOW = TEMP_AVG.replace("TAIL", "out.push([Date.now(), parseFloat(entity.state)]);\nreturn out;")
+# one low/high point, dropped within 1 h of now where its label would cover the "now" label
+TEMP_EXTREME = {f: TEMP_AVG.replace("TAIL", f"const e = out.reduce((a, p) => Math.{f}(a[1], p[1]) === p[1] ? p : a, out[0]);\n"
+                                            f"return e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] {'+' if f == 'min' else '-'} 1e-6]] : [];")
+                for f in ("min", "max")}  # the nudged copy keeps the card's extrema search, which treats the last value as lasting to the chart end, on e
 
 
 def two_cols(left, right):
@@ -141,12 +147,14 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
                                    "tooltip": {"x": {"format": "HH:mm"}},
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
                    "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
-                   "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3, "show": {"extremas": True},
+                   "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
                                "data_generator": TEMP_AVG_NOW,
                                "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
                                                    {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]},
-                              # a single point at "now" so extremas labels the current value in the same style as min/max
-                              {"entity": temp, "name": "Now", "type": "line", "show": {"extremas": "max"},
+                              # single points labelled by extremas, so all three labels share one style
+                              *({"entity": temp, "name": n, "type": "line", "color": "#ff9800", "extend_to": False, "stroke_width": 0, "show": {"extremas": f},
+                                 "data_generator": TEMP_EXTREME[f]} for n, f in (("Low", "min"), ("High", "max"))),
+                              {"entity": temp, "name": "Now", "type": "line", "color": "#2196f3", "show": {"extremas": "max"},
                                "data_generator": "return [[new Date().getTime(), parseFloat(entity.state)]];"}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
