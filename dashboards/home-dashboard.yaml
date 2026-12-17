@@ -3098,7 +3098,6 @@ views:
   - type: grid
     cards:
     - type: energy-usage-graph
-    - type: energy-devices-graph
     - type: energy-water-graph
 - title: Bambu P1S
   path: bambu

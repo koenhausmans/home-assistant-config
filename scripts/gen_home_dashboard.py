@@ -444,7 +444,7 @@ energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "ty
                               "unit": "l/min", "group_by": {"func": "max", "duration": "5min"}})]}]},
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
                                {"type": "energy-sources-table"}]},
-    {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-devices-graph"}, {"type": "energy-water-graph"}]}]}
+    {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-water-graph"}]}]}
 
 bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "cards": [{"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
