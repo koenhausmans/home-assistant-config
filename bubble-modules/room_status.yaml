@@ -1,13 +1,14 @@
 room_status:
   name: Room status
-  version: v1.10
+  version: v1.11
   creator: koenhausmans
   description: |
     Tints the card background: orange while one of the card entity's alerts is
     active, light blue while a device is busy (filled up to its progress sensor
     when it has one, e.g. the vacuum cleaning), else
     light yellow while the entity is on. Alerts and busy states are listed per
-    entity below.
+    entity below. Busy cards and climate cards that are heating or cooling get
+    a sweeping glow.
   code: |
     ${(() => {
       const is = (e, s) => () => hass.states[e]?.state === s;
@@ -24,25 +25,30 @@ room_status:
       const busy = {
         'vacuum.roborock_qrevo_master': ['cleaning', 'returning'],
         'sensor.p1s_print_status': ['running', 'pause'],
+        'input_select.washing_machine': ['Running'],
       };
       const progress = {
         'vacuum.roborock_qrevo_master': 'sensor.roborock_qrevo_master_cleaning_progress',
         'sensor.p1s_print_status': 'sensor.p1s_print_progress',
       };
       const alert = (alerts[entity] || []).some((active) => active());
+      const isBusy = (busy[entity] || []).includes(state);
+      // climate cards keep their own state colour, only the glow is added
+      const climate = entity.startsWith('climate.')
+        && ['heating', 'cooling'].includes(hass.states[entity]?.attributes?.hvac_action);
       const tint = alert ? 'rgba(255, 152, 0, 0.28)'
-        : (busy[entity] || []).includes(state) ? 'rgba(3, 169, 244, 0.10)'
+        : isBusy ? 'rgba(3, 169, 244, 0.10)'
         : state === 'on' ? 'rgba(255, 214, 0, 0.18)' : '';
-      if (!tint) return '';
-      const pct = Number(hass.states[progress[entity]]?.state);
+      if (!tint && !climate) return '';
+      const pct = progress[entity] ? Number(hass.states[progress[entity]]?.state) : 100;
       // busy with a known progress: fill only up to that percentage, like a progress bar
-      const bar = !alert && (busy[entity] || []).includes(state) && pct >= 0 && pct <= 100;
-      const fill = bar
+      const bar = !alert && (isBusy || climate) && pct >= 0 && pct <= 100;
+      const fill = !tint ? 'none' : bar
         ? `linear-gradient(to right, ${tint} ${pct}%, transparent ${pct}%)`
         : `linear-gradient(${tint}, ${tint})`;
       // a glow sweeping left to right over the filled part of the bar
       const glow = bar ? `
-        .bubble-button-card-container::after {
+        .bubble-container::after {
           content: ''; position: absolute; inset: 0 auto 0 0; width: ${pct}%;
           pointer-events: none;
           background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent) no-repeat;
@@ -52,6 +58,6 @@ room_status:
         /* 1.5 s sweep, then 1.5 s pause off to the right. With an 80% band, x% offsets by x * 20% of the
            bar, so -400% and 500% put it fully outside on either side */
         @keyframes room-status-glow { 0% { background-position: -400% 0; } 50%, 100% { background-position: 500% 0; } }
-        @media (prefers-reduced-motion: reduce) { .bubble-button-card-container::after { animation: none; background: none; } }` : '';
-      return `.bubble-button-card-container { background-image: ${fill} !important; }${glow}`;
+        @media (prefers-reduced-motion: reduce) { .bubble-container::after { animation: none; background: none; } }` : '';
+      return `.bubble-container { background-image: ${fill} !important; }${glow}`;
     })()}

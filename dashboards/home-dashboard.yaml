@@ -550,6 +550,9 @@ views:
         entity: input_select.washing_machine
         name: Washing machine running
         icon: mdi:washing-machine
+        modules:
+        - default
+        - room_status
         sub_button:
         - entity: sensor.washing_machine_power
           show_state: true
@@ -648,6 +651,12 @@ views:
         select_attribute: hvac_modes
         state_background: false
         show_arrow: false
+      modules:
+      - default
+      - room_status
+      styles: ':host { --bubble-state-climate-heat-color: #e65100; }
+
+        '
     - type: custom:bubble-card
       card_type: climate
       entity: climate.living_room_airco
@@ -661,6 +670,12 @@ views:
         select_attribute: hvac_modes
         state_background: false
         show_arrow: false
+      modules:
+      - default
+      - room_status
+      styles: ':host { --bubble-state-climate-heat-color: #e65100; }
+
+        '
     - type: custom:bubble-card
       card_type: button
       button_type: state

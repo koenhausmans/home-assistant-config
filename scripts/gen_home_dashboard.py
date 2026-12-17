@@ -273,7 +273,7 @@ status_cards = [
             "tap_action": {"action": "navigate", "navigation_path": "bambu"}}),
     status({"condition": "state", "entity": WASHER, "state": "Running"},
            {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
-            "name": "Washing machine running", "icon": "mdi:washing-machine",
+            "name": "Washing machine running", "icon": "mdi:washing-machine", "modules": ["default", "room_status"],
             "sub_button": [{"entity": "sensor.washing_machine_power", "show_state": True, "show_background": False}]}),
     status({"condition": "state", "entity": WASHER, "state": "Done"},
            {"type": B, "card_type": "button", "button_type": "name", "entity": WASHER,
@@ -286,13 +286,17 @@ status_cards = [
             "name": "Front door open", "icon": "mdi:door-open", "show_last_changed": True}),
 ]
 
+CLIMATE_STYLE = ":host { --bubble-state-climate-heat-color: #e65100; }\n"
+
 climate = [
     {"type": "heading", "heading": "Climate", "heading_style": "title"},
     {"type": B, "card_type": "climate", "entity": "climate.living_room", "name": "Central heating", "icon": "mdi:radiator",
      "min_temp": 17, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True, "card_layout": "large",
-     "show_attribute": True, "attribute": "current_temperature", "sub_button": modes},
+     "show_attribute": True, "attribute": "current_temperature", "sub_button": modes,
+     "modules": ["default", "room_status"], "styles": CLIMATE_STYLE},
     {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
-     "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes},
+     "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes,
+     "modules": ["default", "room_status"], "styles": CLIMATE_STYLE},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
