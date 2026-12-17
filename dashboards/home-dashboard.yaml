@@ -705,6 +705,25 @@ views:
         show_state: true
         show_background: false
         icon: mdi:weather-rainy
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: sensor.power_consumed
+      name: Energy
+      icon: mdi:lightning-bolt
+      show_state: true
+      tap_action:
+        action: navigate
+        navigation_path: energy
+      button_action:
+        tap_action:
+          action: navigate
+          navigation_path: energy
+      sub_button:
+      - entity: sensor.water_usage_liter
+        show_state: true
+        show_background: false
+        icon: mdi:water
     - type: custom:apexcharts-card
       graph_span: 2h
       span:
