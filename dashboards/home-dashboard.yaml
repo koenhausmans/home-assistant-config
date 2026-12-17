@@ -1189,8 +1189,6 @@ views:
             header:
               show: true
               title: Temperature (24 h)
-              show_states: true
-              colorize_states: true
             experimental:
               color_threshold: true
             apex_config:
@@ -1220,6 +1218,8 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              show:
+                extremas: true
               group_by:
                 func: avg
                 duration: 30min
@@ -1367,8 +1367,6 @@ views:
             header:
               show: true
               title: Temperature (24 h)
-              show_states: true
-              colorize_states: true
             experimental:
               color_threshold: true
             apex_config:
@@ -1398,6 +1396,8 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              show:
+                extremas: true
               group_by:
                 func: avg
                 duration: 30min
@@ -1619,8 +1619,6 @@ views:
             header:
               show: true
               title: Temperature (24 h)
-              show_states: true
-              colorize_states: true
             experimental:
               color_threshold: true
             apex_config:
@@ -1650,6 +1648,8 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              show:
+                extremas: true
               group_by:
                 func: avg
                 duration: 30min
@@ -1835,8 +1835,6 @@ views:
             header:
               show: true
               title: Temperature (24 h)
-              show_states: true
-              colorize_states: true
             experimental:
               color_threshold: true
             apex_config:
@@ -1866,6 +1864,8 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              show:
+                extremas: true
               group_by:
                 func: avg
                 duration: 30min
@@ -2053,8 +2053,6 @@ views:
             header:
               show: true
               title: Temperature (24 h)
-              show_states: true
-              colorize_states: true
             experimental:
               color_threshold: true
             apex_config:
@@ -2084,6 +2082,8 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              show:
+                extremas: true
               group_by:
                 func: avg
                 duration: 30min
