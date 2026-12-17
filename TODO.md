@@ -59,9 +59,10 @@ Dashboard:
 - [X] Is there a mini bubble card possible to visually shows the rani forecast for the next 2 hours?
 - [X] Rename this dashboard to Home and place it at the top of the sidebar. Can you make it the default page on both my laptop as well as my phoneS?
 - [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
-- [ ] Reduce the spacing in between the different lights / scenes in the popup.
-- [ ] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
-- [ ] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a scuces
+- [X] Reduce the spacing in between the different lights / scenes in the popup.
+- [X] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
+- [X] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a successor / alternative?
+- [ ] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------

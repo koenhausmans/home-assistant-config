@@ -1221,9 +1221,12 @@ views:
               stroke_width: 3
               show:
                 extremas: true
-              group_by:
-                func: last
-                duration: 30min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
+                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
+                return out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1406,9 +1409,12 @@ views:
               stroke_width: 3
               show:
                 extremas: true
-              group_by:
-                func: last
-                duration: 30min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
+                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
+                return out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1665,9 +1671,12 @@ views:
               stroke_width: 3
               show:
                 extremas: true
-              group_by:
-                func: last
-                duration: 30min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
+                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
+                return out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1888,9 +1897,12 @@ views:
               stroke_width: 3
               show:
                 extremas: true
-              group_by:
-                func: last
-                duration: 30min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
+                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
+                return out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -2113,9 +2125,12 @@ views:
               stroke_width: 3
               show:
                 extremas: true
-              group_by:
-                func: last
-                duration: 30min
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.floor(p.lu * 1000 / 1800000) * 1800000] ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x,\
+                \ y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\n\
+                return out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
