@@ -127,7 +127,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
                    "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3, "show": {"extremas": True},
-                               "group_by": {"func": "avg", "duration": "30min"},
+                               "group_by": {"func": "last", "duration": "30min"},
                                "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
                                                    {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]},
                               # a single point at "now" so extremas labels the current value in the same style as min/max
