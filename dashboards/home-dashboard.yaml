@@ -983,6 +983,9 @@ views:
                   entity_id: scene.living_bright
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731492254672
               button_action:
                 tap_action:
                   action: perform-action
@@ -991,6 +994,9 @@ views:
                     entity_id: scene.living_bright
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731492254672
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1009,6 +1015,9 @@ views:
                   entity_id: scene.living_bright_warm
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731612758490
               button_action:
                 tap_action:
                   action: perform-action
@@ -1017,6 +1026,9 @@ views:
                     entity_id: scene.living_bright_warm
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731612758490
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -1037,6 +1049,9 @@ views:
                   entity_id: scene.living_concentrate
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731492292315
               button_action:
                 tap_action:
                   action: perform-action
@@ -1045,6 +1060,9 @@ views:
                     entity_id: scene.living_concentrate
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731492292315
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1063,6 +1081,9 @@ views:
                   entity_id: scene.living_dimmed
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731492401589
               button_action:
                 tap_action:
                   action: perform-action
@@ -1071,6 +1092,9 @@ views:
                     entity_id: scene.living_dimmed
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731492401589
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -1091,6 +1115,9 @@ views:
                   entity_id: scene.living_palm_beach
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731490976486
               button_action:
                 tap_action:
                   action: perform-action
@@ -1099,6 +1126,9 @@ views:
                     entity_id: scene.living_palm_beach
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731490976486
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1117,6 +1147,9 @@ views:
                   entity_id: scene.living_relax
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731492351546
               button_action:
                 tap_action:
                   action: perform-action
@@ -1125,6 +1158,9 @@ views:
                     entity_id: scene.living_relax
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731492351546
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -1145,6 +1181,9 @@ views:
                   entity_id: scene.living_soho
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731491123281
               button_action:
                 tap_action:
                   action: perform-action
@@ -1153,6 +1192,9 @@ views:
                     entity_id: scene.living_soho
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731491123281
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1171,6 +1213,9 @@ views:
                   entity_id: scene.living_tokyo
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731491038446
               button_action:
                 tap_action:
                   action: perform-action
@@ -1179,6 +1224,9 @@ views:
                     entity_id: scene.living_tokyo
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731491038446
           - type: custom:bubble-card
             card_type: separator
             name: Temperature (24 h)
@@ -1388,6 +1436,9 @@ views:
                   entity_id: scene.kitchen_on
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1673537171151
               button_action:
                 tap_action:
                   action: perform-action
@@ -1396,6 +1447,9 @@ views:
                     entity_id: scene.kitchen_on
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1673537171151
           - type: custom:bubble-card
             card_type: separator
             name: Temperature (24 h)
@@ -1599,6 +1653,9 @@ views:
                   entity_id: scene.office_bright
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1669018158187
               button_action:
                 tap_action:
                   action: perform-action
@@ -1607,6 +1664,9 @@ views:
                     entity_id: scene.office_bright
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1669018158187
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1625,6 +1685,9 @@ views:
                   entity_id: scene.office_colors
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1704360069452
               button_action:
                 tap_action:
                   action: perform-action
@@ -1633,6 +1696,9 @@ views:
                     entity_id: scene.office_colors
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1704360069452
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -1653,6 +1719,9 @@ views:
                   entity_id: scene.office_concentrate
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1669018223789
               button_action:
                 tap_action:
                   action: perform-action
@@ -1661,6 +1730,9 @@ views:
                     entity_id: scene.office_concentrate
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1669018223789
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1679,6 +1751,9 @@ views:
                   entity_id: scene.office_night
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1689803477807
               button_action:
                 tap_action:
                   action: perform-action
@@ -1687,6 +1762,9 @@ views:
                     entity_id: scene.office_night
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1689803477807
           - type: custom:bubble-card
             card_type: separator
             name: Temperature (24 h)
@@ -1880,6 +1958,9 @@ views:
                   entity_id: scene.bedroom_day
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1702678652844
               button_action:
                 tap_action:
                   action: perform-action
@@ -1888,6 +1969,9 @@ views:
                     entity_id: scene.bedroom_day
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1702678652844
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -1906,6 +1990,9 @@ views:
                   entity_id: scene.bedroom_day_bright
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1702678682009
               button_action:
                 tap_action:
                   action: perform-action
@@ -1914,6 +2001,9 @@ views:
                     entity_id: scene.bedroom_day_bright
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1702678682009
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -1934,6 +2024,9 @@ views:
                   entity_id: scene.bedroom_dimmed
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1702678590812
               button_action:
                 tap_action:
                   action: perform-action
@@ -1942,6 +2035,9 @@ views:
                     entity_id: scene.bedroom_dimmed
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1702678590812
           - type: custom:bubble-card
             card_type: separator
             name: Temperature (24 h)
@@ -2137,6 +2233,9 @@ views:
                   entity_id: scene.hallway_bright
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1731489750906
               button_action:
                 tap_action:
                   action: perform-action
@@ -2145,6 +2244,9 @@ views:
                     entity_id: scene.hallway_bright
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1731489750906
             - type: custom:bubble-card
               card_type: button
               button_type: name
@@ -2163,6 +2265,9 @@ views:
                   entity_id: scene.hallway_day
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1673471242556
               button_action:
                 tap_action:
                   action: perform-action
@@ -2171,6 +2276,9 @@ views:
                     entity_id: scene.hallway_day
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1673471242556
           - type: horizontal-stack
             cards:
             - type: custom:bubble-card
@@ -2191,6 +2299,9 @@ views:
                   entity_id: scene.hallway_night
                 data:
                   transition: 0.5
+              hold_action:
+                action: navigate
+                navigation_path: /config/scene/edit/1673471269041
               button_action:
                 tap_action:
                   action: perform-action
@@ -2199,6 +2310,9 @@ views:
                     entity_id: scene.hallway_night
                   data:
                     transition: 0.5
+                hold_action:
+                  action: navigate
+                  navigation_path: /config/scene/edit/1673471269041
           - type: custom:bubble-card
             card_type: separator
             name: Temperature (24 h)

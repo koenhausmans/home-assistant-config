@@ -18,6 +18,7 @@ from ha_install import REPO, HAClient, get_config
 with HAClient(get_config(False)) as ha:
     states = ha.call("get_states")
     names = {s["entity_id"]: s["attributes"].get("friendly_name", "") for s in states}
+    scene_ids = {s["entity_id"]: s["attributes"]["id"] for s in states if s["entity_id"].startswith("scene.") and "id" in s["attributes"]}
     scene_lights = {s["entity_id"]: ha.rest("GET", f"config/scene/config/{s['attributes']['id']}").get("entities", {})
                     for s in states if s["entity_id"].startswith("scene.") and "id" in s["attributes"]}
 
@@ -68,12 +69,16 @@ def scenes(prefix, room):
     for e in es:
         icon, tint, mix = scene_hint(e, full)
         label = re.sub(rf"^{re.escape(prefix)}\s*-?\s*", "", names[e], flags=re.I).strip() or names[e]
+        hold = ({"action": "navigate", "navigation_path": f"/config/scene/edit/{scene_ids[e]}"} if e in scene_ids
+                else {"action": "more-info"})
         out.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "name",
                     "name": label.capitalize(), "icon": icon,
                     "styles": f".bubble-button-card-container {{ background: color-mix(in srgb, {tint} {mix}%, var(--bubble-main-background-color, var(--secondary-background-color))) !important; }}\n"
                               f".bubble-icon {{ color: {tint} !important; }}\n",
                     "tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
-                    "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}}}})
+                    "hold_action": hold,
+                    "button_action": {"tap_action": {"action": "perform-action", "perform_action": "scene.turn_on", "target": {"entity_id": e}, "data": {"transition": 0.5}},
+                                      "hold_action": hold}})
     return [{"type": "horizontal-stack", "cards": out[i:i+2]} for i in range(0, len(out), 2)]
 
 room_cards, popups = [], []

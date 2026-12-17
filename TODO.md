@@ -62,6 +62,7 @@ Dashboard:
 - [X] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
 - [X] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a successor / alternative?
 - [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
+   - [ ] Increase the scene transition timer. What's the current time set to?
 - [ ] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
 - [ ] Add the current power / gas / water usage to the home tab. On click move over to the energy tab.
 - [ ] 3D printer overview
