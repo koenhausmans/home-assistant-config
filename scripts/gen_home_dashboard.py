@@ -434,12 +434,15 @@ def usage_chart(title, series):
 energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
         {"type": "heading", "heading": "Last 6 hours", "heading_style": "title"},
-        {"type": "horizontal-stack", "grid_options": {"columns": "full"}, "cards": [
+        # stacked on phone, side by side from 768px
+        {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"},
+         "layout": {"grid-template-columns": "1fr", "grid-gap": "8px", "margin": "0", "padding": "0",
+                    "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(3, 1fr)"}}}, "cards": [
         usage_chart("Power", {"entity": "sensor.power_consumed", "name": "Power", "color": "#ffc107", "stroke_width": 2,
                               "group_by": {"func": "avg", "duration": "5min"}}),
-        # the gas meter only reports a cumulative total, so show usage per half hour
+        # the gas meter only reports a cumulative total, so show the hourly change from its statistics
         usage_chart("Gas", {"entity": "sensor.gas_consumed", "name": "Gas", "type": "column", "color": "#ff7043",
-                            "unit": "m³", "float_precision": 2, "group_by": {"func": "diff", "duration": "30min"}}),
+                            "unit": "m³", "float_precision": 2, "statistics": {"type": "change", "period": "hour", "align": "start"}}),
         usage_chart("Water", {"entity": "sensor.water_pulse_meter", "name": "Water", "color": "#2196f3", "stroke_width": 2,
                               "unit": "l/min", "group_by": {"func": "max", "duration": "5min"}})]}]},
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
