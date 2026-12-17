@@ -307,7 +307,7 @@ climate = [
      "icon": "mdi:lightning-bolt", "show_state": True,
      "tap_action": {"action": "navigate", "navigation_path": "energy"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "energy"}},
-     "sub_button": [sub("sensor.water_usage_liter", "mdi:water")]},
+     "sub_button": [sub("sensor.water_pulse_meter", "mdi:water")]},
 ]
 
 # the zoommap gadget has fixed sizes (330x330, 550x512) that never fit the pop-up width;
@@ -423,7 +423,25 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                      {"type": "grid", "cards": vacuum_cards},
                      {"type": "grid", "cards": popups + [vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
+def usage_chart(title, series):
+    return {"type": "custom:apexcharts-card", "graph_span": "6h", "header": {"show": True, "title": title, "show_states": True},
+            "card_mod": BUBBLE_STYLE,
+            "apex_config": {"chart": {"height": 150}, "legend": {"show": False},
+                                                     "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},
+            "series": [series]}
+
+
 energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
+    {"type": "grid", "column_span": 2, "cards": [
+        {"type": "heading", "heading": "Last 6 hours", "heading_style": "title"},
+        {"type": "horizontal-stack", "grid_options": {"columns": "full"}, "cards": [
+        usage_chart("Power", {"entity": "sensor.power_consumed", "name": "Power", "color": "#ffc107", "stroke_width": 2,
+                              "group_by": {"func": "avg", "duration": "5min"}}),
+        # the gas meter only reports a cumulative total, so show usage per half hour
+        usage_chart("Gas", {"entity": "sensor.gas_consumed", "name": "Gas", "type": "column", "color": "#ff7043",
+                            "unit": "m³", "float_precision": 2, "group_by": {"func": "diff", "duration": "30min"}}),
+        usage_chart("Water", {"entity": "sensor.water_pulse_meter", "name": "Water", "color": "#2196f3", "stroke_width": 2,
+                              "unit": "l/min", "group_by": {"func": "max", "duration": "5min"}})]}]},
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
                                {"type": "energy-sources-table"}]},
     {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-devices-graph"}, {"type": "energy-water-graph"}]}]}

@@ -720,7 +720,7 @@ views:
           action: navigate
           navigation_path: energy
       sub_button:
-      - entity: sensor.water_usage_liter
+      - entity: sensor.water_pulse_meter
         show_state: true
         show_background: false
         icon: mdi:water
@@ -2992,6 +2992,103 @@ views:
   type: sections
   max_columns: 2
   sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Last 6 hours
+      heading_style: title
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: custom:apexcharts-card
+        graph_span: 6h
+        header:
+          show: true
+          title: Power
+          show_states: true
+        card_mod:
+          style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
+            var(--bubble-main-background-color, var(--secondary-background-color)); }
+
+            '
+        apex_config:
+          chart:
+            height: 150
+          legend:
+            show: false
+          xaxis:
+            labels:
+              datetimeUTC: false
+              format: HH:mm
+        series:
+        - entity: sensor.power_consumed
+          name: Power
+          color: '#ffc107'
+          stroke_width: 2
+          group_by:
+            func: avg
+            duration: 5min
+      - type: custom:apexcharts-card
+        graph_span: 6h
+        header:
+          show: true
+          title: Gas
+          show_states: true
+        card_mod:
+          style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
+            var(--bubble-main-background-color, var(--secondary-background-color)); }
+
+            '
+        apex_config:
+          chart:
+            height: 150
+          legend:
+            show: false
+          xaxis:
+            labels:
+              datetimeUTC: false
+              format: HH:mm
+        series:
+        - entity: sensor.gas_consumed
+          name: Gas
+          type: column
+          color: '#ff7043'
+          unit: m³
+          float_precision: 2
+          group_by:
+            func: diff
+            duration: 30min
+      - type: custom:apexcharts-card
+        graph_span: 6h
+        header:
+          show: true
+          title: Water
+          show_states: true
+        card_mod:
+          style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
+            var(--bubble-main-background-color, var(--secondary-background-color)); }
+
+            '
+        apex_config:
+          chart:
+            height: 150
+          legend:
+            show: false
+          xaxis:
+            labels:
+              datetimeUTC: false
+              format: HH:mm
+        series:
+        - entity: sensor.water_pulse_meter
+          name: Water
+          color: '#2196f3'
+          stroke_width: 2
+          unit: l/min
+          group_by:
+            func: max
+            duration: 5min
   - type: grid
     cards:
     - type: energy-date-selection
