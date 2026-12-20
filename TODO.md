@@ -61,10 +61,11 @@ Dashboard:
 - [X] Reduce the spacing in between the different lights / scenes in the popup.
 - [X] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
 - [X] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a successor / alternative?
-- [ ] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
-   - [ ] Increase the scene transition timer. What's the current time set to?
-- [ ] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
+- [X] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
+   - [X] Increase the scene transition timer. What's the current time set to?
+- [X] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
 - [ ] Add the current power / gas / water usage to the home tab. On click move over to the energy tab.
+   - Change the energy dashboard, 
 - [ ] 3D printer overview
    - Add AMS & AMS HT titles
    - Teh printing speed widget does not seem to be a bubble card, possble to fix?
@@ -74,8 +75,12 @@ Dashboard:
    - Can you add a live view of the printer (next to the current widget that allows for switching)?
    - Is the AMS HT even in the dashboard currently? Or is the external spool missing?
    - Add the filament types in the spool overview
-- [ ] Energy mode overview
+- [ ] Energy mode tab page
    - Add the power / gas / water usage over the last few hours
+- [ ] Add warning when Roborock has a pending warning on home page
+   - Also include error messages (e.g. robot stuck?)
+- [ ] Add warning when a device (e.g. frontdoor sensor has not communicated for > 3 days)
+- [ ] Add bathroom temperature & humidity sensor in Home Assistant, currently not installed yet
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------
