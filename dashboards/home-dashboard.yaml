@@ -532,12 +532,13 @@ views:
         - default
         - room_status
         styles: "${(() => {\n  const r = renderTemplate(\"{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[])\
-          \ %} {% set loaded = states | map(attribute='entity_id') | list %} {% for d in loaded | map('device_id') | reject('none')\
-          \ | unique\\n     if d not in skip %}\\n  {% set es = device_entities(d) | select('in', loaded) | list %}\\n  {%\
-          \ if es and es | map('states') | reject('eq', 'unavailable') | list | count == 0 %}\\n    {% set ns.items = ns.items\
-          \ + [{'entity': es[0],\\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\\n  {% endif\
-          \ %}\\n{% endfor %} {{ ns.items | to_json }}\");\n  let items = [];\n  try { items = Array.isArray(r) ? r : JSON.parse(r\
-          \ || '[]'); } catch (e) {}\n  const name = card.querySelector('.bubble-name'), line = card.querySelector('.bubble-state');\n\
+          \ %} {% set last_seen = integration_entities('mqtt') | select('match', '^sensor[.].*_last_seen(_[0-9]+)?$') | list\
+          \ %} {% set loaded = states | map(attribute='entity_id') | reject('in', last_seen) | list %} {% for d in loaded\
+          \ | map('device_id') | reject('none') | unique\\n     if d not in skip %}\\n  {% set es = device_entities(d) | select('in',\
+          \ loaded) | list %}\\n  {% if es and es | map('states') | reject('eq', 'unavailable') | list | count == 0 %}\\n\
+          \    {% set ns.items = ns.items + [{'entity': es[0],\\n         'name': device_attr(d, 'name_by_user') or device_attr(d,\
+          \ 'name')}] %}\\n  {% endif %}\\n{% endfor %} {{ ns.items | to_json }}\");\n  let items = [];\n  try { items = Array.isArray(r)\
+          \ ? r : JSON.parse(r || '[]'); } catch (e) {}\n  const name = card.querySelector('.bubble-name'), line = card.querySelector('.bubble-state');\n\
           \  if (name) name.innerText = `Disconnected devices (${items.length})`;\n  if (line) line.innerText = items.map((i)\
           \ => i.level ? `${i.name} (${i.level})` : i.name).join(', ');\n  return '';\n})()}\n"
         tap_action:
@@ -547,6 +548,42 @@ views:
           tap_action:
             action: navigate
             navigation_path: '#disconnected-devices'
+    - type: conditional
+      conditions:
+      - condition: numeric_state
+        entity: sensor.stale_device_count
+        above: 0
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.stale_device_count
+        name: Stale devices
+        icon: mdi:clock-alert-outline
+        show_state: true
+        modules:
+        - default
+        - room_status
+        styles: "${(() => {\n  const r = renderTemplate(\"{% set skip = label_devices('no_alerts') %} {% set current = as_timestamp(now())\
+          \ %} {% set ns = namespace(items=[], reports=[]) %} {% for e in integration_entities('mqtt') | select('match', '^sensor[.].*_last_seen(_[0-9]+)?$')\\\
+          n     if state_attr(e, 'device_class') == 'timestamp' %}\\n  {% set d = device_id(e) %}\\n  {% set seen = as_timestamp(states(e),\
+          \ none) %}\\n  {% if d and d not in skip and seen is not none %}\\n    {% set ns.reports = ns.reports + [{'entity':\
+          \ e, 'device': d, 'seen': seen}] %}\\n  {% endif %}\\n{% endfor %} {% for r in ns.reports | sort(attribute='seen',\
+          \ reverse=true) | unique(attribute='device') %}\\n  {% set age = current - r.seen %}\\n  {% if age > 3 * 86400 %}\\\
+          n    {% set ns.items = ns.items + [{'entity': r.entity,\\n         'name': device_attr(r.device, 'name_by_user')\
+          \ or device_attr(r.device, 'name') or r.entity,\\n         'level': 'no communication for over ' ~ ((age // 86400)\
+          \ | int) ~ ' days'}] %}\\n  {% endif %}\\n{% endfor %} {{ ns.items | to_json }}\");\n  let items = [];\n  try {\
+          \ items = Array.isArray(r) ? r : JSON.parse(r || '[]'); } catch (e) {}\n  const name = card.querySelector('.bubble-name'),\
+          \ line = card.querySelector('.bubble-state');\n  if (name) name.innerText = `Stale devices (${items.length})`;\n\
+          \  if (line) line.innerText = items.map((i) => i.level ? `${i.name} (${i.level})` : i.name).join(', ');\n  return\
+          \ '';\n})()}\n"
+        tap_action:
+          action: navigate
+          navigation_path: '#stale-devices'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#stale-devices'
     - type: conditional
       conditions:
       - condition: state
@@ -2927,14 +2964,49 @@ views:
       cards:
       - type: custom:auto-entities
         filter:
-          template: "{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[]) %} {% set loaded = states\
-            \ | map(attribute='entity_id') | list %} {% for d in loaded | map('device_id') | reject('none') | unique\n   \
-            \  if d not in skip %}\n  {% set es = device_entities(d) | select('in', loaded) | list %}\n  {% if es and es |\
-            \ map('states') | reject('eq', 'unavailable') | list | count == 0 %}\n    {% set ns.items = ns.items + [{'entity':\
-            \ es[0],\n         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif %}\n{% endfor\
-            \ %} {% set out = namespace(cards=[]) %}{% for i in ns.items %}{% set out.cards = out.cards + [{'type': 'custom:bubble-card',\
+          template: "{% set skip = label_devices('no_alerts') %} {% set ns = namespace(items=[]) %} {% set last_seen = integration_entities('mqtt')\
+            \ | select('match', '^sensor[.].*_last_seen(_[0-9]+)?$') | list %} {% set loaded = states | map(attribute='entity_id')\
+            \ | reject('in', last_seen) | list %} {% for d in loaded | map('device_id') | reject('none') | unique\n     if\
+            \ d not in skip %}\n  {% set es = device_entities(d) | select('in', loaded) | list %}\n  {% if es and es | map('states')\
+            \ | reject('eq', 'unavailable') | list | count == 0 %}\n    {% set ns.items = ns.items + [{'entity': es[0],\n\
+            \         'name': device_attr(d, 'name_by_user') or device_attr(d, 'name')}] %}\n  {% endif %}\n{% endfor %} {%\
+            \ set out = namespace(cards=[]) %}{% for i in ns.items %}{% set out.cards = out.cards + [{'type': 'custom:bubble-card',\
             \ 'card_type': 'button', 'button_type': 'state', 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules':\
             \ ['default']}] %}{% endfor %}{{ out.cards }}"
+        show_empty: false
+        card:
+          type: vertical-stack
+        card_param: cards
+    - type: custom:bubble-card
+      card_type: pop-up
+      hash: '#stale-devices'
+      name: Stale devices
+      icon: mdi:clock-alert-outline
+      button_type: name
+      modules:
+      - default
+      sub_button:
+        main: []
+        bottom: []
+      styles: '${(() => { const n = card.querySelector(''.bubble-name''); if (n) n.innerText = `Stale devices (${hass.states[''sensor.stale_device_count'']?.state
+        ?? 0})`; return ''''; })()}
+
+        '
+      cards:
+      - type: custom:auto-entities
+        filter:
+          template: "{% set skip = label_devices('no_alerts') %} {% set current = as_timestamp(now()) %} {% set ns = namespace(items=[],\
+            \ reports=[]) %} {% for e in integration_entities('mqtt') | select('match', '^sensor[.].*_last_seen(_[0-9]+)?$')\n\
+            \     if state_attr(e, 'device_class') == 'timestamp' %}\n  {% set d = device_id(e) %}\n  {% set seen = as_timestamp(states(e),\
+            \ none) %}\n  {% if d and d not in skip and seen is not none %}\n    {% set ns.reports = ns.reports + [{'entity':\
+            \ e, 'device': d, 'seen': seen}] %}\n  {% endif %}\n{% endfor %} {% for r in ns.reports | sort(attribute='seen',\
+            \ reverse=true) | unique(attribute='device') %}\n  {% set age = current - r.seen %}\n  {% if age > 3 * 86400 %}\n\
+            \    {% set ns.items = ns.items + [{'entity': r.entity,\n         'name': device_attr(r.device, 'name_by_user')\
+            \ or device_attr(r.device, 'name') or r.entity,\n         'level': 'no communication for over ' ~ ((age // 86400)\
+            \ | int) ~ ' days'}] %}\n  {% endif %}\n{% endfor %} {% set out = namespace(cards=[]) %}{% for i in ns.items %}{%\
+            \ set out.cards = out.cards + [{'type': 'custom:bubble-card', 'card_type': 'button', 'button_type': 'state', 'entity':\
+            \ i.entity, 'name': i.name, 'show_state': true, 'modules': ['default'], 'styles': \"${(() => { const line = card.querySelector('.bubble-state');\
+            \ if (line) line.innerText = \" ~ (i.level | to_json) ~ \"; return ''; })()}\"}] %}{% endfor %}{{ out.cards }}"
         show_empty: false
         card:
           type: vertical-stack

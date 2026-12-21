@@ -206,15 +206,19 @@ ALERT_TEMPLATES = {h["name"]: h["state"] for h in yaml.safe_load((REPO / "helper
 alert_popups = []
 
 
-def device_alert(count_sensor, helper_name, title, icon, hash_):
+def device_alert(count_sensor, helper_name, title, icon, hash_, *, show_level=False):
     # reuse the helper's Jinja so the summary and list always match its count
     listing = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", "{{ ns.items | to_json }}")
     assert listing != ALERT_TEMPLATES[helper_name], f"{helper_name}: template must end in {{{{ ns.items | count }}}}"
     # one Bubble button per device, so the pop-up matches the rest of the dashboard
+    level_style = ""
+    if show_level:
+        level_style = (", 'styles': \"${(() => { const line = card.querySelector('.bubble-state');"
+                       " if (line) line.innerText = \" ~ (i.level | to_json) ~ \"; return ''; })()}\"")
     rows = ALERT_TEMPLATES[helper_name].replace("{{ ns.items | count }}", (
         "{% set out = namespace(cards=[]) %}{% for i in ns.items %}"
         "{% set out.cards = out.cards + [{'type': 'custom:bubble-card', 'card_type': 'button', 'button_type': 'state',"
-        " 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules': ['default']}] %}"
+        " 'entity': i.entity, 'name': i.name, 'show_state': true, 'modules': ['default']" + level_style + "}] %}"
         "{% endfor %}{{ out.cards }}"))
     # line 1 "<title> (N)", line 2 "Name (level), ..."; renderTemplate renders Jinja server-side
     styles = ("${(() => {\n"
@@ -267,6 +271,8 @@ status_cards = [
                     "state": "on"}, "Roborock: Check dirty water tank", show_state=False),
     device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline", "#low-batteries"),
     device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect", "#disconnected-devices"),
+    device_alert("sensor.stale_device_count", "Stale device count", "Stale devices", "mdi:clock-alert-outline",
+                 "#stale-devices", show_level=True),
     status({"condition": "state", "entity": PRINT, "state": ["running", "pause"]},
            {"type": B, "card_type": "button", "button_type": "name", "entity": PRINT, "name": "Printing",
             "icon": "mdi:printer-3d-nozzle", "show_state": True, "modules": ["default", "room_status"],

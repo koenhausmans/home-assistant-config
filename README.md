@@ -374,9 +374,32 @@ Collection helpers (`input_select:`, `input_boolean:`, ...) and labels (`label:`
 plain list per domain in the same files, created over the WebSocket API.
 
 `helpers/alerts.yaml` counts devices with a low battery (≤ 15% or a battery-low flag;
-Companion-app devices skipped) and devices that are disconnected (all entities
-unavailable). The `home-dashboard` Status section lists them. To exempt a device, give it the
+Companion-app devices skipped), disconnected devices (all entities except MQTT Last seen
+diagnostics are unavailable), and Zigbee2MQTT devices that have not reported for more
+than 72 hours. The `home-dashboard` Status section lists them. To exempt a device, give it the
 **No alerts** label in Home Assistant (device page → Labels).
+
+For the **Stale devices** warning:
+
+1. In Zigbee2MQTT, set [**Settings → Advanced → Last seen**](https://www.zigbee2mqtt.io/guide/configuration/all-settings.html#last-seen)
+   to `ISO_8601` and restart Zigbee2MQTT.
+2. In Home Assistant, open each device to monitor and enable its **Last seen** diagnostic
+   entity (for example, `sensor.frontdoor_sensor_last_seen`). The warning starts tracking
+   it once it has a valid timestamp. Keep the `_last_seen` suffix on the entity ID.
+3. If [Zigbee2MQTT device availability](https://www.zigbee2mqtt.io/guide/configuration/device-availability.html)
+   is enabled, it can hide the timestamp when the device goes offline. In the device's
+   Zigbee2MQTT configuration, omit availability from the discovery payload for **Last seen**
+   only, then restart Zigbee2MQTT. Leave availability enabled for the other entities.
+
+   ```yaml
+   # Add under the existing device entry (devices → device IEEE address).
+   homeassistant:
+     last_seen:
+       availability: null
+   ```
+
+Deploy with `scripts/ha_install.py helpers alerts.yaml` and
+`scripts/ha_install.py dashboards home-dashboard.yaml`.
 
 Bubble Card modules in `bubble-modules/<id>.yaml` are written through
 [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which must be installed.

@@ -79,7 +79,7 @@ Dashboard:
    - Add the power / gas / water usage over the last few hours
 - [ ] Verify Roborock alerts on the live Home dashboard
    - Home → Status now has water-tank warnings and vacuum/dock error messages (e.g. robot trapped). Confirm the entity IDs and visibility after deployment.
-- [ ] Add warning when a device (e.g. frontdoor sensor has not communicated for > 3 days)
+- [X] Add warning when a device (e.g. frontdoor sensor has not communicated for > 3 days)
 - [ ] Add bathroom temperature & humidity sensor in Home Assistant, currently not installed yet
 
 Cleanup after the new `home-dashboard` dashboard works:
