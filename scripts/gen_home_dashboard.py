@@ -540,7 +540,10 @@ bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type"
                     "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(2, minmax(0, 1fr))"}}},
          "cards": [printer_status,
                    {"type": "picture-entity", "entity": "camera.p1s_camera", "camera_view": "live",
-                    "show_name": False, "show_state": False},
+                    "fit_mode": "cover", "show_name": False, "show_state": False,
+                    # MJPEG sets the image width but leaves its height at the feed's natural ratio.
+                    "card_mod": {"style": {"hui-image $": {"ha-camera-stream $":
+                        "@media (min-width: 768px) { img { height: 100%; } }\n"}}}},
                    print_controls]}]},
     {"type": "grid", "visibility": printer_online, "cards": [
         {"type": "heading", "heading": "AMS", "heading_style": "subtitle"},
