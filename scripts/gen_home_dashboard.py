@@ -477,7 +477,9 @@ energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "ty
 def printer_power(name, switch, power, icon):
     # Match the standalone Bambu dashboard: green on, red off, neither when unavailable.
     return {"type": B, "card_type": "button", "button_type": "switch", "entity": switch,
-            "name": name, "icon": icon, "show_state": True, "sub_button": [sub(power)],
+            "name": name, "icon": icon, "show_state": True,
+            "sub_button": [sub(power, visibility=[{"condition": "state", "entity": power,
+                                                  "state_not": ["unknown", "unavailable"]}])],
             "grid_options": {"columns": 12},
             "styles": """.bubble-button-background {
   opacity: 1 !important;
@@ -526,21 +528,24 @@ def ams_overview(device, columns):
                     "info-bar $": ".info { border-radius: 999px !important; }\n"}}}}}
 
 
+# Leave the independently powered switches visible even when the printer is offline.
+printer_online = [{"condition": "state", "entity": "binary_sensor.p1s_online", "state": "on"}]
 bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
         printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d"),
         printer_power("AMS HT power", "switch.ams_ht_power", "sensor.ams_ht_power", "mdi:power-plug"),
         {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"},
+         "visibility": printer_online,
          "layout": {"grid-template-columns": "minmax(0, 1fr)", "grid-gap": "8px", "margin": "0", "padding": "0",
                     "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(2, minmax(0, 1fr))"}}},
          "cards": [printer_status,
                    {"type": "picture-entity", "entity": "camera.p1s_camera", "camera_view": "live",
                     "show_name": False, "show_state": False},
                    print_controls]}]},
-    {"type": "grid", "cards": [
+    {"type": "grid", "visibility": printer_online, "cards": [
         {"type": "heading", "heading": "AMS", "heading_style": "subtitle"},
         ams_overview(AMS_DEV, 12)]},
-    {"type": "grid", "cards": [
+    {"type": "grid", "visibility": printer_online, "cards": [
         # The Bambu info bar suppresses its built-in title on the AMS HT.
         {"type": "heading", "heading": "AMS HT", "heading_style": "subtitle", "grid_options": {"columns": 6}},
         {"type": "heading", "heading": "External spool", "heading_style": "subtitle", "grid_options": {"columns": 6}},

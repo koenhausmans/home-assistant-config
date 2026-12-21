@@ -3327,6 +3327,12 @@ views:
       - entity: sensor.p1s_power
         show_state: true
         show_background: false
+        visibility:
+        - condition: state
+          entity: sensor.p1s_power
+          state_not:
+          - unknown
+          - unavailable
       grid_options:
         columns: 12
       styles: ".bubble-button-background {\n  opacity: 1 !important;\n  background-color: ${state === 'on' ? 'color-mix(in\
@@ -3344,6 +3350,12 @@ views:
       - entity: sensor.ams_ht_power
         show_state: true
         show_background: false
+        visibility:
+        - condition: state
+          entity: sensor.ams_ht_power
+          state_not:
+          - unknown
+          - unavailable
       grid_options:
         columns: 12
       styles: ".bubble-button-background {\n  opacity: 1 !important;\n  background-color: ${state === 'on' ? 'color-mix(in\
@@ -3354,6 +3366,10 @@ views:
       layout_type: custom:grid-layout
       grid_options:
         columns: full
+      visibility:
+      - condition: state
+        entity: binary_sensor.p1s_online
+        state: 'on'
       layout:
         grid-template-columns: minmax(0, 1fr)
         grid-gap: 8px
@@ -3429,6 +3445,10 @@ views:
 
               '
   - type: grid
+    visibility:
+    - condition: state
+      entity: binary_sensor.p1s_online
+      state: 'on'
     cards:
     - type: heading
       heading: AMS
@@ -3457,6 +3477,10 @@ views:
 
                 '
   - type: grid
+    visibility:
+    - condition: state
+      entity: binary_sensor.p1s_online
+      state: 'on'
     cards:
     - type: heading
       heading: AMS HT
