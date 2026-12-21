@@ -26,4 +26,4 @@ python3 -c "import yaml,sys; yaml.SafeLoader.add_multi_constructor('!', lambda l
 - Install via native blueprint import (README badges). HACS has no blueprint category — no `hacs.json`.
 - Keep `README.md` input descriptions in sync with each `input:` block.
 - Release with `vMAJOR.MINOR.PATCH` tags per user-facing change; no version in YAML.
-- Commit on the current branch: imperative subject, body explaining why.
+- Commit on the current branch.
