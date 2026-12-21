@@ -3363,13 +3363,28 @@ views:
           '(min-width: 768px)':
             grid-template-columns: repeat(2, minmax(0, 1fr))
       cards:
-      - type: custom:ha-bambulab-print_status-card
-        printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
-        style: simple
+      - type: custom:mod-card
+        card:
+          type: custom:ha-bambulab-print_status-card
+          printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
+          style: simple
+        card_mod:
+          style:
+            .: 'ha-card { background: none; box-shadow: none; border: none; }
+
+              '
+            ha-bambulab-print_status-card $:
+              a1-screen-card $: 'ha-card { border-radius: var(--bubble-border-radius, 32px) !important; }
+
+                .ha-bambulab-ssc-control-button { border-radius: 999px !important; }
+
+                .ha-bambulab-ssc-sensors { border-radius: 20px !important; }
+
+                '
       - type: picture-entity
         entity: camera.p1s_camera
         camera_view: live
-        name: Live view
+        show_name: false
         show_state: false
       - type: vertical-stack
         cards:
@@ -3418,11 +3433,29 @@ views:
     - type: heading
       heading: AMS
       heading_style: subtitle
-    - type: custom:ha-bambulab-ams-card
-      ams: 5048ad5e4696e2a7552e5a9f8fcfa27b
-      style: vector
-      show_info_bar: true
-      show_type: true
+    - type: custom:mod-card
+      grid_options:
+        columns: 12
+        rows: 4
+      card:
+        type: custom:ha-bambulab-ams-card
+        ams: 5048ad5e4696e2a7552e5a9f8fcfa27b
+        style: vector
+        show_info_bar: true
+        show_type: true
+      card_mod:
+        style:
+          .: 'ha-card { height: 100%; background: var(--ha-card-background, var(--card-background-color)); }
+
+            '
+          ha-bambulab-ams-card $:
+            vector-ams-card $:
+              ha-bambulab-spool $: '.ha-bambulab-spool-info { border-radius: 999px !important; }
+
+                '
+              info-bar $: '.info { border-radius: 999px !important; }
+
+                '
   - type: grid
     cards:
     - type: heading
@@ -3435,16 +3468,37 @@ views:
       heading_style: subtitle
       grid_options:
         columns: 6
-    - type: custom:ha-bambulab-ams-card
-      ams: ad1cbcf25b073b0932127969cd6e72a0
-      style: vector
-      show_info_bar: true
-      show_type: true
+    - type: custom:mod-card
       grid_options:
         columns: 6
+        rows: 4
+      card:
+        type: custom:ha-bambulab-ams-card
+        ams: ad1cbcf25b073b0932127969cd6e72a0
+        style: vector
+        show_info_bar: true
+        show_type: true
+      card_mod:
+        style:
+          .: 'ha-card { height: 100%; background: var(--ha-card-background, var(--card-background-color)); }
+
+            '
+          ha-bambulab-ams-card $:
+            vector-ams-card $:
+              ha-bambulab-spool $: '.ha-bambulab-spool-info { border-radius: 999px !important; }
+
+                '
+              info-bar $: '.info { border-radius: 999px !important; }
+
+                '
     - type: custom:ha-bambulab-spool-card
       spool: f1652ef561e7e44960e6963f968d96d4
       show_info_bar: true
       show_type: true
       grid_options:
         columns: 6
+      card_mod:
+        style:
+          ha-bambulab-spool $: '.ha-bambulab-spool-info { border-radius: 999px !important; }
+
+            '

@@ -502,6 +502,30 @@ print_controls = {"type": "vertical-stack", "cards": [
      "card_mod": {"style": BUBBLE_STYLE["style"] + "#speed { display: none !important; }\n"
                            ".buttons-container { justify-content: center !important; }\n"}}]}
 
+# The simple Bambu status card renders its ha-card inside a nested shadow root.
+printer_status = {"type": "custom:mod-card",
+    "card": {"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
+    "card_mod": {"style": {
+        ".": "ha-card { background: none; box-shadow: none; border: none; }\n",
+        "ha-bambulab-print_status-card $": {"a1-screen-card $":
+            "ha-card { border-radius: var(--bubble-border-radius, 32px) !important; }\n"
+            ".ha-bambulab-ssc-control-button { border-radius: 999px !important; }\n"
+            ".ha-bambulab-ssc-sensors { border-radius: 20px !important; }\n"}}}}
+
+filament_pill = {"ha-bambulab-spool $": ".ha-bambulab-spool-info { border-radius: 999px !important; }\n"}
+
+
+def ams_overview(device, columns):
+    # The vector AMS card nests its ha-card. Keep its four rows when wrapping it for card-mod.
+    return {"type": "custom:mod-card", "grid_options": {"columns": columns, "rows": 4},
+            "card": {"type": "custom:ha-bambulab-ams-card", "ams": device, "style": "vector",
+                     "show_info_bar": True, "show_type": True},
+            "card_mod": {"style": {
+                ".": "ha-card { height: 100%; background: var(--ha-card-background, var(--card-background-color)); }\n",
+                "ha-bambulab-ams-card $": {"vector-ams-card $": filament_pill | {
+                    "info-bar $": ".info { border-radius: 999px !important; }\n"}}}}}
+
+
 bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
         printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d"),
@@ -509,22 +533,20 @@ bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type"
         {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"},
          "layout": {"grid-template-columns": "minmax(0, 1fr)", "grid-gap": "8px", "margin": "0", "padding": "0",
                     "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(2, minmax(0, 1fr))"}}},
-         "cards": [{"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
+         "cards": [printer_status,
                    {"type": "picture-entity", "entity": "camera.p1s_camera", "camera_view": "live",
-                    "name": "Live view", "show_state": False},
+                    "show_name": False, "show_state": False},
                    print_controls]}]},
     {"type": "grid", "cards": [
         {"type": "heading", "heading": "AMS", "heading_style": "subtitle"},
-        {"type": "custom:ha-bambulab-ams-card", "ams": AMS_DEV, "style": "vector",
-         "show_info_bar": True, "show_type": True}]},
+        ams_overview(AMS_DEV, 12)]},
     {"type": "grid", "cards": [
         # The Bambu info bar suppresses its built-in title on the AMS HT.
         {"type": "heading", "heading": "AMS HT", "heading_style": "subtitle", "grid_options": {"columns": 6}},
         {"type": "heading", "heading": "External spool", "heading_style": "subtitle", "grid_options": {"columns": 6}},
-        {"type": "custom:ha-bambulab-ams-card", "ams": AMS_HT_DEV, "style": "vector",
-         "show_info_bar": True, "show_type": True, "grid_options": {"columns": 6}},
+        ams_overview(AMS_HT_DEV, 6),
         {"type": "custom:ha-bambulab-spool-card", "spool": EXT_SPOOL_DEV, "show_info_bar": True, "show_type": True,
-         "grid_options": {"columns": 6}}]}]}
+         "grid_options": {"columns": 6}, "card_mod": {"style": filament_pill}}]}]}
 
 temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
 forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
