@@ -376,6 +376,112 @@ views:
             navigation_path: '#weather'
     - type: conditional
       conditions:
+      - condition: state
+        entity: sensor.roborock_qrevo_master_vacuum_error
+        state_not:
+        - none
+        - unknown
+        - unavailable
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.roborock_qrevo_master_vacuum_error
+        name: Roborock vacuum error
+        icon: mdi:alert-outline
+        show_state: true
+        modules:
+        - default
+        styles: '.bubble-icon { color: var(--warning-color) !important; }
+
+          '
+        tap_action:
+          action: navigate
+          navigation_path: '#vacuum'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#vacuum'
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.roborock_qrevo_master_dock_dock_error
+        state_not:
+        - ok
+        - unknown
+        - unavailable
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: sensor.roborock_qrevo_master_dock_dock_error
+        name: Roborock dock error
+        icon: mdi:alert-outline
+        show_state: true
+        modules:
+        - default
+        styles: '.bubble-icon { color: var(--warning-color) !important; }
+
+          '
+        tap_action:
+          action: navigate
+          navigation_path: '#vacuum'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#vacuum'
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.roborock_qrevo_master_dock_clean_water_box
+        state: 'on'
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: binary_sensor.roborock_qrevo_master_dock_clean_water_box
+        name: 'Roborock: Check clean water tank'
+        icon: mdi:alert-outline
+        show_state: false
+        modules:
+        - default
+        styles: '.bubble-icon { color: var(--warning-color) !important; }
+
+          '
+        tap_action:
+          action: navigate
+          navigation_path: '#vacuum'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#vacuum'
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.roborock_qrevo_master_dock_dirty_water_box
+        state: 'on'
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: binary_sensor.roborock_qrevo_master_dock_dirty_water_box
+        name: 'Roborock: Check dirty water tank'
+        icon: mdi:alert-outline
+        show_state: false
+        modules:
+        - default
+        styles: '.bubble-icon { color: var(--warning-color) !important; }
+
+          '
+        tap_action:
+          action: navigate
+          navigation_path: '#vacuum'
+        button_action:
+          tap_action:
+            action: navigate
+            navigation_path: '#vacuum'
+    - type: conditional
+      conditions:
       - condition: numeric_state
         entity: sensor.low_battery_count
         above: 0
@@ -602,6 +708,24 @@ views:
       conditions:
       - condition: state
         entity: binary_sensor.knmi_warning
+        state: 'on'
+      - condition: state
+        entity: sensor.roborock_qrevo_master_vacuum_error
+        state_not:
+        - none
+        - unknown
+        - unavailable
+      - condition: state
+        entity: sensor.roborock_qrevo_master_dock_dock_error
+        state_not:
+        - ok
+        - unknown
+        - unavailable
+      - condition: state
+        entity: binary_sensor.roborock_qrevo_master_dock_clean_water_box
+        state: 'on'
+      - condition: state
+        entity: binary_sensor.roborock_qrevo_master_dock_dirty_water_box
         state: 'on'
       - condition: numeric_state
         entity: sensor.low_battery_count

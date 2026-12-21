@@ -77,8 +77,8 @@ Dashboard:
    - Add the filament types in the spool overview
 - [ ] Energy mode tab page
    - Add the power / gas / water usage over the last few hours
-- [ ] Add warning when Roborock has a pending warning on home page
-   - Also include error messages (e.g. robot stuck?)
+- [ ] Verify Roborock alerts on the live Home dashboard
+   - Home → Status now has water-tank warnings and vacuum/dock error messages (e.g. robot trapped). Confirm the entity IDs and visibility after deployment.
 - [ ] Add warning when a device (e.g. frontdoor sensor has not communicated for > 3 days)
 - [ ] Add bathroom temperature & humidity sensor in Home Assistant, currently not installed yet
 

@@ -247,8 +247,24 @@ knmi_warning = status({"condition": "state", "entity": WARNING, "state": "on"},
      "modules": ["default", "room_status"], "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}})
 
+def roborock_alert(cond, title, show_state=True):
+    nav = {"action": "navigate", "navigation_path": "#vacuum"}
+    return status(cond, {"type": B, "card_type": "button", "button_type": "state", "entity": cond["entity"],
+                         "name": title, "icon": "mdi:alert-outline", "show_state": show_state, "modules": ["default"],
+                         "styles": ".bubble-icon { color: var(--warning-color) !important; }\n",
+                         "tap_action": nav, "button_action": {"tap_action": nav}})
+
+
 status_cards = [
     knmi_warning,
+    roborock_alert({"condition": "state", "entity": "sensor.roborock_qrevo_master_vacuum_error",
+                    "state_not": ["none", "unknown", "unavailable"]}, "Roborock vacuum error"),
+    roborock_alert({"condition": "state", "entity": "sensor.roborock_qrevo_master_dock_dock_error",
+                    "state_not": ["ok", "unknown", "unavailable"]}, "Roborock dock error"),
+    roborock_alert({"condition": "state", "entity": "binary_sensor.roborock_qrevo_master_dock_clean_water_box",
+                    "state": "on"}, "Roborock: Check clean water tank", show_state=False),
+    roborock_alert({"condition": "state", "entity": "binary_sensor.roborock_qrevo_master_dock_dirty_water_box",
+                    "state": "on"}, "Roborock: Check dirty water tank", show_state=False),
     device_alert("sensor.low_battery_count", "Low battery count", "Low batteries", "mdi:battery-alert-variant-outline", "#low-batteries"),
     device_alert("sensor.disconnected_device_count", "Disconnected device count", "Disconnected devices", "mdi:lan-disconnect", "#disconnected-devices"),
     status({"condition": "state", "entity": PRINT, "state": ["running", "pause"]},
