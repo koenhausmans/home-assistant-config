@@ -343,7 +343,7 @@ radar = {"type": "picture", "image": "https://image.buienradar.nl/2.0/image/anim
 def rain_chart(compact):
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
         "grid_options": {"columns": "full", "rows": "auto"},  # fixed rows leave blank space under the chart
-        "header": {"show": True, "title": "Rain next 2 hours"} | (
+        "header": {"show": True, "title": "Rain next 2 hours", "show_states": False} | (
             {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
         "yaxis": [{"min": 0, "max": "~3", "decimals": 1, "apex_config": {"tickAmount": 3}}],
         "card_mod": BUBBLE_STYLE,

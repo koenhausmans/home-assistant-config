@@ -896,6 +896,7 @@ views:
       header:
         show: true
         title: Rain next 2 hours
+        show_states: false
         title_actions:
           tap_action:
             action: navigate
@@ -3147,6 +3148,7 @@ views:
             header:
               show: true
               title: Rain next 2 hours
+              show_states: false
             yaxis:
             - min: 0
               max: ~3
