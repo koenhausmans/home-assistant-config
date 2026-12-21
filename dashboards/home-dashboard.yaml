@@ -3314,27 +3314,137 @@ views:
   max_columns: 2
   sections:
   - type: grid
+    column_span: 2
     cards:
-    - type: custom:ha-bambulab-print_status-card
-      printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
-      style: simple
-    - type: custom:ha-bambulab-print_control-card
-      printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
-  - type: grid
-    cards:
-    - type: custom:ha-bambulab-ams-card
-      ams: 5048ad5e4696e2a7552e5a9f8fcfa27b
-      style: vector
-    - type: custom:ha-bambulab-ams-card
-      ams: ad1cbcf25b073b0932127969cd6e72a0
-      style: vector
     - type: custom:bubble-card
       card_type: button
       button_type: switch
       entity: switch.3d_printer_power_strip_1
       name: P1S power
-      icon: mdi:power-plug
+      icon: mdi:printer-3d
+      show_state: true
       sub_button:
       - entity: sensor.p1s_power
         show_state: true
         show_background: false
+      grid_options:
+        columns: 12
+      styles: ".bubble-button-background {\n  opacity: 1 !important;\n  background-color: ${state === 'on' ? 'color-mix(in\
+        \ srgb, var(--green-color) 15%, transparent)' : state === 'off' ? 'color-mix(in srgb, var(--red-color) 10%, transparent)'\
+        \ : 'transparent'} !important;\n}\n.bubble-icon {\n  color: ${state === 'on' ? 'var(--green-color)' : state === 'off'\
+        \ ? 'var(--red-color)' : 'var(--disabled-text-color)'} !important;\n}\n"
+    - type: custom:bubble-card
+      card_type: button
+      button_type: switch
+      entity: switch.ams_ht_power
+      name: AMS HT power
+      icon: mdi:power-plug
+      show_state: true
+      sub_button:
+      - entity: sensor.ams_ht_power
+        show_state: true
+        show_background: false
+      grid_options:
+        columns: 12
+      styles: ".bubble-button-background {\n  opacity: 1 !important;\n  background-color: ${state === 'on' ? 'color-mix(in\
+        \ srgb, var(--green-color) 15%, transparent)' : state === 'off' ? 'color-mix(in srgb, var(--red-color) 10%, transparent)'\
+        \ : 'transparent'} !important;\n}\n.bubble-icon {\n  color: ${state === 'on' ? 'var(--green-color)' : state === 'off'\
+        \ ? 'var(--red-color)' : 'var(--disabled-text-color)'} !important;\n}\n"
+    - type: custom:layout-card
+      layout_type: custom:grid-layout
+      grid_options:
+        columns: full
+      layout:
+        grid-template-columns: minmax(0, 1fr)
+        grid-gap: 8px
+        margin: '0'
+        padding: '0'
+        mediaquery:
+          '(min-width: 768px)':
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+      cards:
+      - type: custom:ha-bambulab-print_status-card
+        printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
+        style: simple
+      - type: picture-entity
+        entity: camera.p1s_camera
+        camera_view: live
+        name: Live view
+        show_state: false
+      - type: vertical-stack
+        cards:
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: select.p1s_printing_speed
+            state_not:
+            - unavailable
+            - unknown
+          card:
+            type: custom:bubble-card
+            name: Printing speed
+            icon: mdi:speedometer
+            show_state: true
+            card_type: select
+            entity: select.p1s_printing_speed
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: select.p1s_printing_speed
+            state:
+            - unavailable
+            - unknown
+          card:
+            type: custom:bubble-card
+            name: Printing speed
+            icon: mdi:speedometer
+            show_state: true
+            card_type: button
+            button_type: state
+            entity: sensor.p1s_speed_profile
+        - type: custom:ha-bambulab-print_control-card
+          printer: 3e33c4e522ff2944ddc80ed8bcea3fd7
+          card_mod:
+            style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
+              var(--bubble-main-background-color, var(--secondary-background-color)); }
+
+              #speed { display: none !important; }
+
+              .buttons-container { justify-content: center !important; }
+
+              '
+  - type: grid
+    cards:
+    - type: heading
+      heading: AMS
+      heading_style: subtitle
+    - type: custom:ha-bambulab-ams-card
+      ams: 5048ad5e4696e2a7552e5a9f8fcfa27b
+      style: vector
+      show_info_bar: true
+      show_type: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: AMS HT
+      heading_style: subtitle
+      grid_options:
+        columns: 6
+    - type: heading
+      heading: External spool
+      heading_style: subtitle
+      grid_options:
+        columns: 6
+    - type: custom:ha-bambulab-ams-card
+      ams: ad1cbcf25b073b0932127969cd6e72a0
+      style: vector
+      show_info_bar: true
+      show_type: true
+      grid_options:
+        columns: 6
+    - type: custom:ha-bambulab-spool-card
+      spool: f1652ef561e7e44960e6963f968d96d4
+      show_info_bar: true
+      show_type: true
+      grid_options:
+        columns: 6

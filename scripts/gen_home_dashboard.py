@@ -172,7 +172,10 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
 B = "custom:bubble-card"
 VAC = "vacuum.roborock_qrevo_master"
 WASHER = "input_select.washing_machine"
-PRINTER_DEV, AMS_DEV, AMS_HT_DEV = "3e33c4e522ff2944ddc80ed8bcea3fd7", "5048ad5e4696e2a7552e5a9f8fcfa27b", "ad1cbcf25b073b0932127969cd6e72a0"
+PRINTER_DEV = "3e33c4e522ff2944ddc80ed8bcea3fd7"
+AMS_DEV = "5048ad5e4696e2a7552e5a9f8fcfa27b"
+AMS_HT_DEV = "ad1cbcf25b073b0932127969cd6e72a0"
+EXT_SPOOL_DEV = "f1652ef561e7e44960e6963f968d96d4"
 modes = [{"name": "HVAC modes menu", "select_attribute": "hvac_modes", "state_background": False, "show_arrow": False}]
 
 def act(action, entity):
@@ -471,13 +474,57 @@ energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "ty
                                {"type": "energy-sources-table"}]},
     {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-water-graph"}]}]}
 
+def printer_power(name, switch, power, icon):
+    # Match the standalone Bambu dashboard: green on, red off, neither when unavailable.
+    return {"type": B, "card_type": "button", "button_type": "switch", "entity": switch,
+            "name": name, "icon": icon, "show_state": True, "sub_button": [sub(power)],
+            "grid_options": {"columns": 12},
+            "styles": """.bubble-button-background {
+  opacity: 1 !important;
+  background-color: ${state === 'on' ? 'color-mix(in srgb, var(--green-color) 15%, transparent)' : state === 'off' ? 'color-mix(in srgb, var(--red-color) 10%, transparent)' : 'transparent'} !important;
+}
+.bubble-icon {
+  color: ${state === 'on' ? 'var(--green-color)' : state === 'off' ? 'var(--red-color)' : 'var(--disabled-text-color)'} !important;
+}
+"""}
+
+
+speed = "select.p1s_printing_speed"
+speed_unavailable = ["unavailable", "unknown"]
+speed_label = {"type": B, "name": "Printing speed", "icon": "mdi:speedometer", "show_state": True}
+print_controls = {"type": "vertical-stack", "cards": [
+    status({"condition": "state", "entity": speed, "state_not": speed_unavailable},
+           speed_label | {"card_type": "select", "entity": speed}),
+    status({"condition": "state", "entity": speed, "state": speed_unavailable},
+           speed_label | {"card_type": "button", "button_type": "state", "entity": "sensor.p1s_speed_profile"}),
+    # Bambu Cards 0.8.5 has no option to hide just the speed row. Keep its other controls.
+    {"type": "custom:ha-bambulab-print_control-card", "printer": PRINTER_DEV,
+     "card_mod": {"style": BUBBLE_STYLE["style"] + "#speed { display: none !important; }\n"
+                           ".buttons-container { justify-content: center !important; }\n"}}]}
+
 bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
-    {"type": "grid", "cards": [{"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
-                               {"type": "custom:ha-bambulab-print_control-card", "printer": PRINTER_DEV}]},
-    {"type": "grid", "cards": [{"type": "custom:ha-bambulab-ams-card", "ams": AMS_DEV, "style": "vector"},
-                               {"type": "custom:ha-bambulab-ams-card", "ams": AMS_HT_DEV, "style": "vector"},
-                               {"type": B, "card_type": "button", "button_type": "switch", "entity": "switch.3d_printer_power_strip_1",
-                                "name": "P1S power", "icon": "mdi:power-plug", "sub_button": [sub("sensor.p1s_power")]}]}]}
+    {"type": "grid", "column_span": 2, "cards": [
+        printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d"),
+        printer_power("AMS HT power", "switch.ams_ht_power", "sensor.ams_ht_power", "mdi:power-plug"),
+        {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"},
+         "layout": {"grid-template-columns": "minmax(0, 1fr)", "grid-gap": "8px", "margin": "0", "padding": "0",
+                    "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(2, minmax(0, 1fr))"}}},
+         "cards": [{"type": "custom:ha-bambulab-print_status-card", "printer": PRINTER_DEV, "style": "simple"},
+                   {"type": "picture-entity", "entity": "camera.p1s_camera", "camera_view": "live",
+                    "name": "Live view", "show_state": False},
+                   print_controls]}]},
+    {"type": "grid", "cards": [
+        {"type": "heading", "heading": "AMS", "heading_style": "subtitle"},
+        {"type": "custom:ha-bambulab-ams-card", "ams": AMS_DEV, "style": "vector",
+         "show_info_bar": True, "show_type": True}]},
+    {"type": "grid", "cards": [
+        # The Bambu info bar suppresses its built-in title on the AMS HT.
+        {"type": "heading", "heading": "AMS HT", "heading_style": "subtitle", "grid_options": {"columns": 6}},
+        {"type": "heading", "heading": "External spool", "heading_style": "subtitle", "grid_options": {"columns": 6}},
+        {"type": "custom:ha-bambulab-ams-card", "ams": AMS_HT_DEV, "style": "vector",
+         "show_info_bar": True, "show_type": True, "grid_options": {"columns": 6}},
+        {"type": "custom:ha-bambulab-spool-card", "spool": EXT_SPOOL_DEV, "show_info_bar": True, "show_type": True,
+         "grid_options": {"columns": 6}}]}]}
 
 temps = [(n, t) for n, _, _, _, t, *_ in ROOMS if t] + [("Outside", "sensor.outside_temperature")]
 forecast = {"type": "custom:weather-forecast-card", "entity": "weather.knmi_eindhoven", "show_current": False,
