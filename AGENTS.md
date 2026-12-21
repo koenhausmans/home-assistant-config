@@ -27,3 +27,4 @@ python3 -c "import yaml,sys; yaml.SafeLoader.add_multi_constructor('!', lambda l
 - Keep `README.md` input descriptions in sync with each `input:` block.
 - Release with `vMAJOR.MINOR.PATCH` tags per user-facing change; no version in YAML.
 - You may commit on the current branch once the work is complete and all applicable checks have passed on the final changes.
+- After each successful commit, immediately push the current branch to its upstream unless the user says not to push. If there is no upstream or the push fails, report the blocker. Never force-push.
