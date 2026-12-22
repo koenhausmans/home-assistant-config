@@ -1493,8 +1493,6 @@ views:
                 height: 180
               grid:
                 show: false
-                padding:
-                  right: 94
               tooltip:
                 x:
                   format: HH:mm
@@ -1505,10 +1503,9 @@ views:
                 - 0
                 - 4
               dataLabels:
-                textAnchor: start
-                offsetX: 8
-                offsetY: -4
-                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
+                textAnchor: end
+                offsetY: -20
+                formatter: '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -1741,8 +1738,6 @@ views:
                 height: 180
               grid:
                 show: false
-                padding:
-                  right: 94
               tooltip:
                 x:
                   format: HH:mm
@@ -1753,10 +1748,9 @@ views:
                 - 0
                 - 4
               dataLabels:
-                textAnchor: start
-                offsetX: 8
-                offsetY: -4
-                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
+                textAnchor: end
+                offsetY: -20
+                formatter: '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2081,8 +2075,6 @@ views:
                 height: 180
               grid:
                 show: false
-                padding:
-                  right: 94
               tooltip:
                 x:
                   format: HH:mm
@@ -2093,10 +2085,9 @@ views:
                 - 0
                 - 4
               dataLabels:
-                textAnchor: start
-                offsetX: 8
-                offsetY: -4
-                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
+                textAnchor: end
+                offsetY: -20
+                formatter: '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2379,8 +2370,6 @@ views:
                 height: 180
               grid:
                 show: false
-                padding:
-                  right: 94
               tooltip:
                 x:
                   format: HH:mm
@@ -2391,10 +2380,9 @@ views:
                 - 0
                 - 4
               dataLabels:
-                textAnchor: start
-                offsetX: 8
-                offsetY: -4
-                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
+                textAnchor: end
+                offsetY: -20
+                formatter: '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2679,8 +2667,6 @@ views:
                 height: 180
               grid:
                 show: false
-                padding:
-                  right: 94
               tooltip:
                 x:
                   format: HH:mm
@@ -2691,10 +2677,9 @@ views:
                 - 0
                 - 4
               dataLabels:
-                textAnchor: start
-                offsetX: 8
-                offsetY: -4
-                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
+                textAnchor: end
+                offsetY: -20
+                formatter: '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:

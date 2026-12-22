@@ -155,11 +155,11 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
                    "header": {"show": False},
                    "experimental": {"color_threshold": True},
                    "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
-                                   # Put the live label beside the endpoint, clear of the historical labels.
-                                   "grid": {"show": False, "padding": {"right": 94}},
+                                   "grid": {"show": False},
                                    "tooltip": {"x": {"format": "HH:mm"}}, "markers": {"size": [0, 0, 0, 4]},
-                                   "dataLabels": {"textAnchor": "start", "offsetX": 8, "offsetY": -4,
-                                                  "formatter": '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'},
+                                   # Extend the value left above the endpoint so it doesn't need its own column.
+                                   "dataLabels": {"textAnchor": "end", "offsetY": -20,
+                                                  "formatter": '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'},
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
                    "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
