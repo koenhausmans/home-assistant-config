@@ -474,7 +474,7 @@ energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "ty
                                {"type": "energy-sources-table"}]},
     {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-water-graph"}]}]}
 
-def printer_power(name, switch, power, icon):
+def printer_power(name, switch, power, icon, tap=None):
     # Match the standalone Bambu dashboard: green on, red off, neither when unavailable.
     return {"type": B, "card_type": "button", "button_type": "switch", "entity": switch,
             "name": name, "icon": icon, "show_state": True,
@@ -488,7 +488,7 @@ def printer_power(name, switch, power, icon):
 .bubble-icon {
   color: ${state === 'on' ? 'var(--green-color)' : state === 'off' ? 'var(--red-color)' : 'var(--disabled-text-color)'} !important;
 }
-"""}
+"""} | ({"tap_action": tap, "button_action": {"tap_action": tap}} if tap else {})
 
 
 speed = "select.p1s_printing_speed"
@@ -532,7 +532,8 @@ def ams_overview(device, columns):
 printer_online = [{"condition": "state", "entity": "binary_sensor.p1s_online", "state": "on"}]
 bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
-        printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d"),
+        printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d",
+                      act("script.turn_on", "script.p1s_power_toggle")),
         printer_power("AMS HT power", "switch.ams_ht_power", "sensor.ams_ht_power", "mdi:power-plug"),
         {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"},
          "visibility": printer_online,

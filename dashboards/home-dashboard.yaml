@@ -3339,6 +3339,17 @@ views:
         \ srgb, var(--green-color) 15%, transparent)' : state === 'off' ? 'color-mix(in srgb, var(--red-color) 10%, transparent)'\
         \ : 'transparent'} !important;\n}\n.bubble-icon {\n  color: ${state === 'on' ? 'var(--green-color)' : state === 'off'\
         \ ? 'var(--red-color)' : 'var(--disabled-text-color)'} !important;\n}\n"
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.p1s_power_toggle
+      button_action:
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.p1s_power_toggle
     - type: custom:bubble-card
       card_type: button
       button_type: switch

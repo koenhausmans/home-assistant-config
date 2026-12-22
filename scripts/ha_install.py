@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["websockets>=12", "pyyaml>=6"]
 # ///
-"""Install blueprints, helpers, Bubble Card modules and dashboards into Home Assistant.
+"""Install blueprints, helpers, Bubble Card modules, scripts and dashboards into Home Assistant.
 
 Uses the Home Assistant WebSocket and REST APIs with a long-lived access token. The URL
 and token are asked on first run and stored in scripts/.ha-install.env (gitignored).
@@ -357,6 +357,40 @@ def install_modules(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -
     return results
 
 
+# --- scripts ---------------------------------------------------------------
+
+
+def install_scripts(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -> list:
+    results = []
+    for file in files:
+        name = file.relative_to(REPO)
+        path = f"config/script/config/{file.stem}"
+        try:
+            config = yaml.safe_load(file.read_text())
+            if not isinstance(config, dict) or not isinstance(config.get("sequence"), list):
+                raise HAError("script must define a sequence")
+            try:
+                live = ha.rest("GET", path)
+            except HAError as err:
+                if not str(err).startswith(f"GET {path}: 404:"):
+                    raise
+                live = None
+            if live == config:
+                results.append((name, "unchanged"))
+                continue
+            if live is not None and not yes:
+                show_diff(live, config, str(name))
+                if dry_run or input(f"Overwrite script '{file.stem}'? [y/N]: ").strip().lower() not in ("y", "yes"):
+                    results.append((name, "skipped (differs from Home Assistant)"))
+                    continue
+            if not dry_run:
+                ha.rest("POST", path, config)
+            results.append((name, "created" if live is None else "updated"))
+        except (HAError, yaml.YAMLError) as err:
+            results.append((name, f"FAILED: {err}"))
+    return results
+
+
 # --- dashboards ------------------------------------------------------------
 
 
@@ -435,11 +469,11 @@ def main() -> int:
         "target",
         nargs="?",
         default="all",
-        choices=("all", "blueprints", "helpers", "modules", "dashboards"),
+        choices=("all", "blueprints", "helpers", "modules", "scripts", "dashboards"),
     )
     parser.add_argument("files", nargs="*", help="only install these files (path, name or stem)")
     parser.add_argument("--dry-run", action="store_true", help="show what would change")
-    parser.add_argument("--yes", "-y", action="store_true", help="overwrite changed dashboards without asking")
+    parser.add_argument("--yes", "-y", action="store_true", help="overwrite changed configuration without asking")
     parser.add_argument("--reconfigure", action="store_true", help="ask for URL and token again")
     args = parser.parse_args()
 
@@ -464,10 +498,20 @@ def main() -> int:
                 results += install_modules(
                     ha, select_files("bubble-modules", args.files), args.dry_run, args.yes
                 )
-            if args.target in ("all", "dashboards"):
-                results += install_dashboards(
-                    ha, select_files("dashboards", args.files), args.dry_run, args.yes
+            scripts_ready = True
+            if args.target in ("all", "scripts"):
+                script_results = install_scripts(ha, select_files("scripts", args.files), args.dry_run, args.yes)
+                results += script_results
+                scripts_ready = args.dry_run or not any(
+                    status.startswith(("FAILED", "skipped")) for _, status in script_results
                 )
+            if args.target in ("all", "dashboards"):
+                if scripts_ready:
+                    results += install_dashboards(
+                        ha, select_files("dashboards", args.files), args.dry_run, args.yes
+                    )
+                else:
+                    results.append(("dashboards", "skipped (script not installed)"))
     except HAError as err:
         print(f"Error: {err}", file=sys.stderr)
         return 1

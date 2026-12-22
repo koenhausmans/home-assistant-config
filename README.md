@@ -342,14 +342,15 @@ brightening during civil twilight.
 
 ## Install via script
 
-`scripts/ha_install.py` pushes the blueprints, helpers, Bubble Card modules and dashboards
+`scripts/ha_install.py` pushes the blueprints, helpers, Bubble Card modules, scripts and dashboards
 in your local checkout straight into Home Assistant, in that order. It needs
 [uv](https://docs.astral.sh/uv/) and a long-lived access token of an admin user
 (**Profile → Security**).
 
 ```bash
 scripts/ha_install.py                   # everything
-scripts/ha_install.py blueprints        # only blueprints (also: helpers, modules, dashboards)
+scripts/ha_install.py blueprints        # only blueprints (also: helpers, modules, scripts, dashboards)
+scripts/ha_install.py scripts p1s_power_toggle.yaml
 scripts/ha_install.py dashboards home-dashboard.yaml
 scripts/ha_install.py --dry-run         # show what would change
 scripts/ha_install.py --reconfigure     # enter URL / token again
@@ -358,6 +359,11 @@ scripts/ha_install.py --reconfigure     # enter URL / token again
 On first run it asks for the URL and token and stores them in `scripts/.ha-install.env`
 (mode 600, gitignored). Blueprints are saved with the same `source_url` as a badge import,
 so existing imports are updated in place; affected automations are reloaded afterwards.
+
+Home Assistant scripts in `scripts/*.yaml` are installed under their file stem. Install
+`p1s_power_toggle.yaml` before `home-dashboard.yaml` when deploying them separately.
+The dashboard's P1S toggle waits for the printer to come online before turning on the
+chamber light. The AMS HT outlet is controlled separately.
 
 Dashboards are storage-mode dashboards: `dashboards/<url-path>.yaml` (the name must contain a
 hyphen) holds the dashboard config, with an optional top-level `x-meta:` block
