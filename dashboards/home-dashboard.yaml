@@ -948,7 +948,7 @@ views:
       entity: climate.living_room
       name: Central heating
       icon: mdi:radiator
-      min_temp: 17
+      min_temp: 15
       max_temp: 23
       step: 0.5
       state_color: true

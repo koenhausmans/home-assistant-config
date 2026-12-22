@@ -336,7 +336,7 @@ CLIMATE_STYLE = ":host { --bubble-state-climate-heat-color: #bf360c; }\n"
 climate = [
     {"type": "heading", "heading": "Climate", "heading_style": "title"},
     {"type": B, "card_type": "climate", "entity": "climate.living_room", "name": "Central heating", "icon": "mdi:radiator",
-     "min_temp": 17, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True, "card_layout": "large",
+     "min_temp": 15, "max_temp": 23, "step": 0.5, "state_color": True, "show_state": True, "card_layout": "large",
      "show_attribute": True, "attribute": "current_temperature", "sub_button": modes,
      "modules": ["default", "room_status"], "styles": CLIMATE_STYLE},
     {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
