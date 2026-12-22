@@ -866,25 +866,6 @@ views:
         show_state: true
         show_background: false
         icon: mdi:weather-rainy
-    - type: custom:bubble-card
-      card_type: button
-      button_type: state
-      entity: sensor.power_consumed
-      name: Energy
-      icon: mdi:lightning-bolt
-      show_state: true
-      tap_action:
-        action: navigate
-        navigation_path: energy
-      button_action:
-        tap_action:
-          action: navigate
-          navigation_path: energy
-      sub_button:
-      - entity: sensor.water_pulse_meter
-        show_state: true
-        show_background: false
-        icon: mdi:water
     - type: custom:apexcharts-card
       graph_span: 2h
       span:
@@ -952,6 +933,25 @@ views:
           \ < 360 || pointMinute >= 1080) return [];\n    const time = (Math.floor(now.getTime() / 60000) + pointMinute -\
           \ localMinute) * 60000;\n\n    return [[time, v ? Math.round(10 ** ((v - 109) / 32) * 10) / 10 : 0]];\n  });\n}\
           \ catch {\n  return [];\n}"
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: sensor.power_consumed
+      name: Energy
+      icon: mdi:lightning-bolt
+      show_state: true
+      tap_action:
+        action: navigate
+        navigation_path: energy
+      button_action:
+        tap_action:
+          action: navigate
+          navigation_path: energy
+      sub_button:
+      - entity: sensor.water_pulse_meter
+        show_state: true
+        show_background: false
+        icon: mdi:water
   - type: grid
     cards:
     - type: heading

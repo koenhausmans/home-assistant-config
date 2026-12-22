@@ -328,11 +328,6 @@ climate = [
      "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
                     sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
                     sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
-    {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.power_consumed", "name": "Energy",
-     "icon": "mdi:lightning-bolt", "show_state": True,
-     "tap_action": {"action": "navigate", "navigation_path": "energy"},
-     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "energy"}},
-     "sub_button": [sub("sensor.water_pulse_meter", "mdi:water")]},
 ]
 
 # the zoommap gadget has fixed sizes (330x330, 550x512) that never fit the pop-up width;
@@ -391,7 +386,14 @@ def rain_chart(compact):
         "series": [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]}
 
 
-climate.append(rain_chart(True))
+climate.extend([
+    rain_chart(True),
+    {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.power_consumed", "name": "Energy",
+     "icon": "mdi:lightning-bolt", "show_state": True,
+     "tap_action": {"action": "navigate", "navigation_path": "energy"},
+     "button_action": {"tap_action": {"action": "navigate", "navigation_path": "energy"}},
+     "sub_button": [sub("sensor.water_pulse_meter", "mdi:water")]},
+])
 
 
 def vac_state(*states):
