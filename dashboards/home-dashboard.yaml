@@ -1482,18 +1482,33 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
+            header:
+              show: false
             experimental:
               color_threshold: true
             apex_config:
               legend:
                 show: false
-              grid:
-                show: false
               chart:
                 height: 180
+              grid:
+                show: false
+                padding:
+                  right: 94
               tooltip:
                 x:
                   format: HH:mm
+              markers:
+                size:
+                - 0
+                - 0
+                - 0
+                - 4
+              dataLabels:
+                textAnchor: start
+                offsetX: 8
+                offsetY: -4
+                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -1516,7 +1531,8 @@ views:
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
                 \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
                 \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
-                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1534,6 +1550,7 @@ views:
               stroke_width: 0
               show:
                 extremas: min
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1549,6 +1566,7 @@ views:
               stroke_width: 0
               show:
                 extremas: max
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1560,9 +1578,16 @@ views:
               name: Now
               type: line
               color: '#2196f3'
+              extend_to: false
+              stroke_width: 0
               show:
-                extremas: max
-              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
+                datalabels: true
+                in_tooltip: false
+              data_generator: 'const value = parseFloat(entity.state);
+
+                const point = [end.getTime(), value];
+
+                return Number.isFinite(value) ? [point] : [];'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -1705,18 +1730,33 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
+            header:
+              show: false
             experimental:
               color_threshold: true
             apex_config:
               legend:
                 show: false
-              grid:
-                show: false
               chart:
                 height: 180
+              grid:
+                show: false
+                padding:
+                  right: 94
               tooltip:
                 x:
                   format: HH:mm
+              markers:
+                size:
+                - 0
+                - 0
+                - 0
+                - 4
+              dataLabels:
+                textAnchor: start
+                offsetX: 8
+                offsetY: -4
+                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -1739,7 +1779,8 @@ views:
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
                 \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
                 \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
-                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -1757,6 +1798,7 @@ views:
               stroke_width: 0
               show:
                 extremas: min
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1772,6 +1814,7 @@ views:
               stroke_width: 0
               show:
                 extremas: max
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1783,9 +1826,16 @@ views:
               name: Now
               type: line
               color: '#2196f3'
+              extend_to: false
+              stroke_width: 0
               show:
-                extremas: max
-              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
+                datalabels: true
+                in_tooltip: false
+              data_generator: 'const value = parseFloat(entity.state);
+
+                const point = [end.getTime(), value];
+
+                return Number.isFinite(value) ? [point] : [];'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#office'
@@ -2020,18 +2070,33 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
+            header:
+              show: false
             experimental:
               color_threshold: true
             apex_config:
               legend:
                 show: false
-              grid:
-                show: false
               chart:
                 height: 180
+              grid:
+                show: false
+                padding:
+                  right: 94
               tooltip:
                 x:
                   format: HH:mm
+              markers:
+                size:
+                - 0
+                - 0
+                - 0
+                - 4
+              dataLabels:
+                textAnchor: start
+                offsetX: 8
+                offsetY: -4
+                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2054,7 +2119,8 @@ views:
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
                 \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
                 \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
-                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -2072,6 +2138,7 @@ views:
               stroke_width: 0
               show:
                 extremas: min
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2087,6 +2154,7 @@ views:
               stroke_width: 0
               show:
                 extremas: max
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2098,9 +2166,16 @@ views:
               name: Now
               type: line
               color: '#2196f3'
+              extend_to: false
+              stroke_width: 0
               show:
-                extremas: max
-              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
+                datalabels: true
+                in_tooltip: false
+              data_generator: 'const value = parseFloat(entity.state);
+
+                const point = [end.getTime(), value];
+
+                return Number.isFinite(value) ? [point] : [];'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -2293,18 +2368,33 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
+            header:
+              show: false
             experimental:
               color_threshold: true
             apex_config:
               legend:
                 show: false
-              grid:
-                show: false
               chart:
                 height: 180
+              grid:
+                show: false
+                padding:
+                  right: 94
               tooltip:
                 x:
                   format: HH:mm
+              markers:
+                size:
+                - 0
+                - 0
+                - 0
+                - 4
+              dataLabels:
+                textAnchor: start
+                offsetX: 8
+                offsetY: -4
+                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2327,7 +2417,8 @@ views:
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
                 \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
                 \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
-                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -2345,6 +2436,7 @@ views:
               stroke_width: 0
               show:
                 extremas: min
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2360,6 +2452,7 @@ views:
               stroke_width: 0
               show:
                 extremas: max
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2371,9 +2464,16 @@ views:
               name: Now
               type: line
               color: '#2196f3'
+              extend_to: false
+              stroke_width: 0
               show:
-                extremas: max
-              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
+                datalabels: true
+                in_tooltip: false
+              data_generator: 'const value = parseFloat(entity.state);
+
+                const point = [end.getTime(), value];
+
+                return Number.isFinite(value) ? [point] : [];'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -2568,18 +2668,33 @@ views:
                 var(--bubble-main-background-color, var(--secondary-background-color)); }
 
                 '
+            header:
+              show: false
             experimental:
               color_threshold: true
             apex_config:
               legend:
                 show: false
-              grid:
-                show: false
               chart:
                 height: 180
+              grid:
+                show: false
+                padding:
+                  right: 94
               tooltip:
                 x:
                   format: HH:mm
+              markers:
+                size:
+                - 0
+                - 0
+                - 0
+                - 4
+              dataLabels:
+                textAnchor: start
+                offsetX: 8
+                offsetY: -4
+                formatter: '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'
               xaxis:
                 tickAmount: 4
                 labels:
@@ -2602,7 +2717,8 @@ views:
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
                 \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
                 \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
-                \ c) => a + c, 0) / b[t].length]);\nout.push([Date.now(), parseFloat(entity.state)]);\nreturn out;\n"
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
               color_threshold:
               - value: 16
                 color: '#2196f3'
@@ -2620,6 +2736,7 @@ views:
               stroke_width: 0
               show:
                 extremas: min
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2635,6 +2752,7 @@ views:
               stroke_width: 0
               show:
                 extremas: max
+                in_tooltip: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2646,9 +2764,16 @@ views:
               name: Now
               type: line
               color: '#2196f3'
+              extend_to: false
+              stroke_width: 0
               show:
-                extremas: max
-              data_generator: return [[new Date().getTime(), parseFloat(entity.state)]];
+                datalabels: true
+                in_tooltip: false
+              data_generator: 'const value = parseFloat(entity.state);
+
+                const point = [end.getTime(), value];
+
+                return Number.isFinite(value) ? [point] : [];'
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bathroom'

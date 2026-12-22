@@ -104,8 +104,9 @@ for (const p of r[entity.entity_id] || []) {
 const out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a, c) => a + c, 0) / b[t].length]);
 TAIL
 """
-# the line ends on the current reading so it meets the "now" dot
-TEMP_AVG_NOW = TEMP_AVG.replace("TAIL", "out.push([Date.now(), parseFloat(entity.state)]);\nreturn out;")
+# Keep the endpoint and its label inside the card's window, even if the history request takes time.
+TEMP_NOW_POINT = "const value = parseFloat(entity.state);\nconst point = [end.getTime(), value];"
+TEMP_AVG_NOW = TEMP_AVG.replace("TAIL", TEMP_NOW_POINT + "\nif (Number.isFinite(value)) out.push(point);\nreturn out;")
 # one low/high point, dropped within 1 h of now where its label would cover the "now" label
 TEMP_EXTREME = {f: TEMP_AVG.replace("TAIL", f"const e = out.reduce((a, p) => Math.{f}(a[1], p[1]) === p[1] ? p : a, out[0]);\n"
                                             f"return e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] {'+' if f == 'min' else '-'} 1e-6]] : [];")
@@ -151,20 +152,26 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
     if temp:
         right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Temperature (24 h)", "icon": "mdi:thermometer"},
                   {"type": "custom:apexcharts-card", "graph_span": "24h", "card_mod": BUBBLE_STYLE,
+                   "header": {"show": False},
                    "experimental": {"color_threshold": True},
-                   "apex_config": {"legend": {"show": False}, "grid": {"show": False}, "chart": {"height": 180},
-                                   "tooltip": {"x": {"format": "HH:mm"}},
+                   "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
+                                   # Put the live label beside the endpoint, clear of the historical labels.
+                                   "grid": {"show": False, "padding": {"right": 94}},
+                                   "tooltip": {"x": {"format": "HH:mm"}}, "markers": {"size": [0, 0, 0, 4]},
+                                   "dataLabels": {"textAnchor": "start", "offsetX": 8, "offsetY": -4,
+                                                  "formatter": '[[[ return (value) => "Now " + value.toFixed(1) + "°C"; ]]]'},
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
                    "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
                                "data_generator": TEMP_AVG_NOW,
                                "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
                                                    {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]},
-                              # single points labelled by extremas, so all three labels share one style
-                              *({"entity": temp, "name": n, "type": "line", "color": "#ff9800", "extend_to": False, "stroke_width": 0, "show": {"extremas": f},
+                              # Label the historical extrema separately from the live reading.
+                              *({"entity": temp, "name": n, "type": "line", "color": "#ff9800", "extend_to": False, "stroke_width": 0, "show": {"extremas": f, "in_tooltip": False},
                                  "data_generator": TEMP_EXTREME[f]} for n, f in (("Low", "min"), ("High", "max"))),
-                              {"entity": temp, "name": "Now", "type": "line", "color": "#2196f3", "show": {"extremas": "max"},
-                               "data_generator": "return [[new Date().getTime(), parseFloat(entity.state)]];"}]}]
+                              {"entity": temp, "name": "Now", "type": "line", "color": "#2196f3", "extend_to": False,
+                               "stroke_width": 0, "show": {"datalabels": True, "in_tooltip": False},
+                               "data_generator": TEMP_NOW_POINT + "\nreturn Number.isFinite(value) ? [point] : [];"}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
         "sub_button": {"main": head, "bottom": []}, **(two_cols(cards, right) if right else {"cards": cards})})
