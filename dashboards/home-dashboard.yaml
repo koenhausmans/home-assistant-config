@@ -1484,6 +1484,8 @@ views:
                 '
             header:
               show: false
+            modern_tooltip:
+              time_format: HH:mm
             experimental:
               color_threshold: true
             apex_config:
@@ -1493,9 +1495,6 @@ views:
                 height: 180
               grid:
                 show: false
-              tooltip:
-                x:
-                  format: HH:mm
               markers:
                 size:
                 - 0
@@ -1729,6 +1728,8 @@ views:
                 '
             header:
               show: false
+            modern_tooltip:
+              time_format: HH:mm
             experimental:
               color_threshold: true
             apex_config:
@@ -1738,9 +1739,6 @@ views:
                 height: 180
               grid:
                 show: false
-              tooltip:
-                x:
-                  format: HH:mm
               markers:
                 size:
                 - 0
@@ -2066,6 +2064,8 @@ views:
                 '
             header:
               show: false
+            modern_tooltip:
+              time_format: HH:mm
             experimental:
               color_threshold: true
             apex_config:
@@ -2075,9 +2075,6 @@ views:
                 height: 180
               grid:
                 show: false
-              tooltip:
-                x:
-                  format: HH:mm
               markers:
                 size:
                 - 0
@@ -2361,6 +2358,8 @@ views:
                 '
             header:
               show: false
+            modern_tooltip:
+              time_format: HH:mm
             experimental:
               color_threshold: true
             apex_config:
@@ -2370,9 +2369,6 @@ views:
                 height: 180
               grid:
                 show: false
-              tooltip:
-                x:
-                  format: HH:mm
               markers:
                 size:
                 - 0
@@ -2658,6 +2654,8 @@ views:
                 '
             header:
               show: false
+            modern_tooltip:
+              time_format: HH:mm
             experimental:
               color_threshold: true
             apex_config:
@@ -2667,9 +2665,6 @@ views:
                 height: 180
               grid:
                 show: false
-              tooltip:
-                x:
-                  format: HH:mm
               markers:
                 size:
                 - 0

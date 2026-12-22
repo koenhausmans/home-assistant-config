@@ -153,10 +153,11 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         right += [{"type": "custom:bubble-card", "card_type": "separator", "name": "Temperature (24 h)", "icon": "mdi:thermometer"},
                   {"type": "custom:apexcharts-card", "graph_span": "24h", "card_mod": BUBBLE_STYLE,
                    "header": {"show": False},
+                   # The legacy tooltip.x.format leaves the crosshair stuck with the single-point Now series.
+                   "modern_tooltip": {"time_format": "HH:mm"},
                    "experimental": {"color_threshold": True},
                    "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
-                                   "grid": {"show": False},
-                                   "tooltip": {"x": {"format": "HH:mm"}}, "markers": {"size": [0, 0, 0, 4]},
+                                   "grid": {"show": False}, "markers": {"size": [0, 0, 0, 4]},
                                    # Extend the value left above the endpoint so it doesn't need its own column.
                                    "dataLabels": {"textAnchor": "end", "offsetY": -20,
                                                   "formatter": '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'},
