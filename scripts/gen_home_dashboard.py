@@ -322,6 +322,10 @@ climate = [
     {"type": B, "card_type": "climate", "entity": "climate.living_room_airco", "name": "Air conditioning",
      "icon": "mdi:air-conditioner", "state_color": True, "show_state": True, "card_layout": "large", "sub_button": modes,
      "modules": ["default", "room_status"], "styles": CLIMATE_STYLE},
+]
+
+weather = [
+    {"type": "heading", "heading": "Weather", "heading_style": "title"},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
@@ -386,14 +390,16 @@ def rain_chart(compact):
         "series": [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]}
 
 
-climate.extend([
-    rain_chart(True),
+weather.append(rain_chart(True))
+
+energy_summary = [
+    {"type": "heading", "heading": "Energy", "heading_style": "title"},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "sensor.power_consumed", "name": "Energy",
      "icon": "mdi:lightning-bolt", "show_state": True,
      "tap_action": {"action": "navigate", "navigation_path": "energy"},
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "energy"}},
      "sub_button": [sub("sensor.water_pulse_meter", "mdi:water")]},
-])
+]
 
 
 def vac_state(*states):
@@ -471,10 +477,11 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "ty
                          {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"}, "cards": room_cards,
                           "layout": {"grid-template-columns": "repeat(2, 1fr)", "grid-gap": "6px", "margin": "0", "padding": "0",
                                      "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "repeat(3, 1fr)"}}}}]},
-                     {"type": "grid", "cards": [{"type": "heading", "heading": "Status", "heading_style": "title"}] + status_cards,
-                      "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
-                     {"type": "grid", "cards": climate},
-                     {"type": "grid", "cards": vacuum_cards},
+                     {"type": "grid", "cards": weather + energy_summary},
+                     {"type": "grid", "cards": [
+                         {"type": "heading", "heading": "Status", "heading_style": "title",
+                          "visibility": [{"condition": "or", "conditions": [c["conditions"][0] for c in status_cards]}]},
+                     ] + status_cards + climate + vacuum_cards},
                      {"type": "grid", "cards": popups + [vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
 def usage_chart(title, series):
