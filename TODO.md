@@ -28,69 +28,20 @@ Scripts:
 Dashboard:
 ----------
 
-- [X] Is it an option to store my dashboard in this repository and auto install it into my home assistant setup?
-- [X] Do a proposal for a full dashboard based on the current home dashboard that I once made.
-  - Give me a list of modern plugins to use for a dashboard, right now I mostly rely on Bubble Card. Is this still best practice?
-  - I prefer to have popup cards for details of a specific room and control individual lights.
-  - In the specific room cards I want to be able to toggle the entire room (lights), but also specify a specific scene.
-- [X] Add a vacuum bubble card on the home screen, similar to the old dashboard-home.
-    - [X] Include buttons on the vacuum bubble card, return to home, pause (when running), or start when not running. On start ask which rooms to clean (several options; Kitchen, Living Room, Office, All)
-- [X] What are the tabs at the bottom of the screen doing in this case?
-- [X] Add colored background to the room cards in case there is something relevant, lights on = light yellow BG. Notification (e.g. washing machine = orange BG).
-- [X] Add a washing machine status if it is running or when it is completed.
-- [X] Add warnings in the notifications popup about empty batteries
-- [X] Add warnings in the notifications list about disconnected devices (with an optional exemption list from the notifications)
-- [X] Change the roborock vacuum tab to a popup when clicking on the vacuum icon on the home tab.
-- [X] When clicking on a "Clean Room" button in the vacuum popup, if it is accepted, please close the popup automatically.
-- [X] Fix the buienradar popup
-  - [X] Move the weather popup to the temperature tab, the current content of the weather popup should move to a (renamed) weather tab.
-- [X] Is it possible to add an animation on top of the progress bar for the vacuum? Sort of like a glow overlay that animates from left to right.
-- [X] Add a bambulab 3D printer card on the home tab when it is running. Is it possible to show the percentage it is done, the time remaining until completion and a pause(or resume) & stop button?
-- [X] Is it possible to add a background icon to the room cards? Make it the current icon, but than rendered on the background of the card. Ideally located on the bottom right and there is some parts of the icons rendered outside of the box for a visually appealing effect.
-- [X] Change the view, add the rooms on the top and make them wider, they should cover both columns of the current view.
-- [X] Test whether room cleaning works with the Roborock
-- [?] Test washing machine notifications
-- [X] Test bambulab integration on home page
-- [X] Add subwoofer to lviing room popup
-- [X] Add bambu printer live feed on home page when the printer is running.
-- [X] Remove the map tab
-- [X] Move the weather information towards a popup instead of a tab.
-- [X] Is it possible to make the bambu tab look more like the other bambu dashboard? At least use bubble cards if possible for the rounded corners?
-- [X] Is there a mini bubble card possible to visually shows the rani forecast for the next 2 hours?
-- [X] Rename this dashboard to Home and place it at the top of the sidebar. Can you make it the default page on both my laptop as well as my phoneS?
-- [X] Reduce the spacing in between the different lights / scenes in the popup.
-- [X] Change the Room Temperature graphs to the nicer looking graph of ApexCharts(?).
-- [X] Is ApexCharts still being used? I saw something about a license change and therefore closing of the HomeAssistnat plugin. Is that correct? Can you recommend a successor / alternative?
-- [X] Add some kind of hint on the scenes that showcase what the scene is about, colored / dark / light. Do a proposal.
-   - [X] Increase the scene transition timer. What's the current time set to?
-- [X] Make the orange of central heating / air conditioning darker. And add the animated bar (like vacuum / washing machine) overlay here as well.
-- [ ] Add the current power / gas / water usage to the home tab. On click move over to the energy tab.
-   - Change the energy dashboard, 
-- [ ] 3D printer overview
-   - Add AMS & AMS HT titles
-   - Teh printing speed widget does not seem to be a bubble card, possble to fix?
-   - Move the P1S power and the toggle button for turning the 3D printer on to the top left.
-   - Add colors to the toggle button. (see Bambu P1S dashboard)
-   - Add AMS HT toggle button
-   - Can you add a live view of the printer (next to the current widget that allows for switching)?
-   - Is the AMS HT even in the dashboard currently? Or is the external spool missing?
-   - Add the filament types in the spool overview
-- [ ] Energy mode tab page
-   - Add the power / gas / water usage over the last few hours
-- [ ] Verify Roborock alerts on the live Home dashboard
-   - Home → Status now has water-tank warnings and vacuum/dock error messages (e.g. robot trapped). Confirm the entity IDs and visibility after deployment.
-- [X] Add warning when a device (e.g. frontdoor sensor has not communicated for > 3 days)
 - [ ] Add bathroom temperature & humidity sensor in Home Assistant, currently not installed yet
+- [X] Add titles with the tabbar on the Home dashboard
+- [ ] Fix energy graphs, remove heating, add dot at end with current value if not zoomed
+- [ ] Why is there a lower limit of 17C for the Central heating?
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------
 
-- [ ] Remove the old `dashboard-home` dashboard (keep its Vacuum view: move it to `home-dashboard` first).
-- [ ] Remove the `ui-lovelace-minimalist` dashboard and the UI Lovelace Minimalist integration.
+- [X] Removed the old `dashboard-home` dashboard. The Vacuum popup in `home-dashboard` replaces its Vacuum view.
+- [X] Remove the `ui-lovelace-minimalist` dashboard and the UI Lovelace Minimalist integration.
 - [ ] Remove unused frontend resources, after checking the other dashboards (`bambu-dashboard`, `dashboard-power`, `dashboard-temperature`, `roborock-qrevo`, `lovelace`) don't use them: button-card, vertical-stack-in-card, hui-element, config-template-card, custom-ui, light-entity-card, my-cards, state-switch, mushroom. Keep card-mod and layout-card: `home-dashboard` uses them.
 - [ ] Remove the dashboards now covered by `home-dashboard` tabs: `dashboard-power`, `dashboard-temperature`, `bambu-dashboard`, `roborock-qrevo`, `map`.
 - [ ] After removing `bambu-dashboard`: button-card, config-template-card and timer-bar-card are likely unused too.
-- [ ] Delete `input_boolean.washing_machine_running`: replaced by `input_select.washing_machine` (blueprint v0.3.0).
+- [X] Delete `input_boolean.washing_machine_running`: replaced by `input_select.washing_machine` (blueprint v0.3.0).
 - [ ] Delete the `Toilet lights` group (`light.toilet_lights`) and `Toilet lights on` sensor in HA: the toilet light moved into `Bathroom lights`.
 - [ ] Check for old blueprint copies in HA (imported from previous repo URLs), re-point their automations, delete the copies.
 

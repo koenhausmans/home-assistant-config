@@ -191,15 +191,35 @@ def print_button(action, icon, *states, **tap):
 def status(cond, card):
     return {"type": "conditional", "conditions": [cond], "card": card}
 
-badges = [
+# Match the view badges' theme colors while keeping the smaller heading badge size.
+HEADING_BADGE_PILL = """.heading-badge, button.button {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 0 8px;
+  border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
+  border-radius: 9999px;
+  background: var(--ha-card-background, var(--card-background-color));
+}
+button.button::before { content: none; }
+"""
+HEADING_BADGE_STYLE = {"style": {
+    "hui-entity-heading-badge $": {"ha-heading-badge $": HEADING_BADGE_PILL},
+    "hui-button-heading-badge $": {"ha-control-button $": HEADING_BADGE_PILL},
+}}
+
+weather_badges = [
     {"type": "entity", "entity": "weather.knmi_eindhoven", "show_state": True,
      "tap_action": {"action": "navigate", "navigation_path": "#weather"}},
-    {"type": "entity", "entity": "sensor.outside_temperature", "show_state": True},
+    {"type": "entity", "entity": "sensor.outside_temperature", "show_state": True,
+     "tap_action": {"action": "more-info"}},
+]
+
+room_badges = [
     {"type": "entity", "entity": "sensor.lights_on_total", "icon": "mdi:lightbulb-group", "show_state": True,
      "tap_action": {"action": "more-info", "entity": "light.all_lights"},
      "visibility": [{"condition": "numeric_state", "entity": "sensor.lights_on_total", "above": 0}]},
-    {"type": "entity", "entity": "light.all_lights", "name": "All off", "icon": "mdi:lightbulb-off-outline",
-     "show_name": True, "show_state": False, "tap_action": act("light.turn_off", "light.all_lights"),
+    {"type": "button", "text": "All off", "icon": "mdi:lightbulb-off-outline",
+     "tap_action": act("light.turn_off", "light.all_lights"),
      "visibility": [{"condition": "state", "entity": "light.all_lights", "state": "on"}]},
 ]
 
@@ -325,7 +345,8 @@ climate = [
 ]
 
 weather = [
-    {"type": "heading", "heading": "Weather", "heading_style": "title"},
+    {"type": "heading", "heading": "Weather", "heading_style": "title", "badges": weather_badges,
+     "card_mod": HEADING_BADGE_STYLE},
     {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
@@ -469,10 +490,11 @@ vacuum_popup = {"type": B, "card_type": "pop-up", "hash": "#vacuum-start", "name
               {"type": "horizontal-stack", "cards": [clean("Office", "mdi:desk", "office"),
                                                      clean("All", "mdi:home-outline")]}]}
 
-home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline", "type": "sections", "max_columns": 2,
-        "badges": badges,
+home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline",
+        "show_icon_and_title": True, "type": "sections", "max_columns": 2,
         "sections": [{"type": "grid", "column_span": 2, "cards": [
-                         {"type": "heading", "heading": "Rooms", "heading_style": "title"},
+                         {"type": "heading", "heading": "Rooms", "heading_style": "title", "badges": room_badges,
+                          "card_mod": HEADING_BADGE_STYLE},
                          # layout-card: 2 rooms per row on phone, 3 from 768px
                          {"type": "custom:layout-card", "layout_type": "custom:grid-layout", "grid_options": {"columns": "full"}, "cards": room_cards,
                           "layout": {"grid-template-columns": "repeat(2, 1fr)", "grid-gap": "6px", "margin": "0", "padding": "0",
@@ -492,7 +514,8 @@ def usage_chart(title, series):
             "series": [series]}
 
 
-energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt", "type": "sections", "max_columns": 2, "sections": [
+energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt",
+          "show_icon_and_title": True, "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
         {"type": "heading", "heading": "Last 6 hours", "heading_style": "title"},
         # stacked on phone, side by side from 768px
@@ -566,7 +589,8 @@ def ams_overview(device, columns):
 
 # Leave the independently powered switches visible even when the printer is offline.
 printer_online = [{"condition": "state", "entity": "binary_sensor.p1s_online", "state": "on"}]
-bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d", "type": "sections", "max_columns": 2, "sections": [
+bambu = {"title": "Bambu P1S", "path": "bambu", "icon": "mdi:printer-3d",
+         "show_icon_and_title": True, "type": "sections", "max_columns": 2, "sections": [
     {"type": "grid", "column_span": 2, "cards": [
         printer_power("P1S power", "switch.3d_printer_power_strip_1", "sensor.p1s_power", "mdi:printer-3d",
                       act("script.turn_on", "script.p1s_power_toggle")),
