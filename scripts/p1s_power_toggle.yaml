@@ -9,7 +9,9 @@ sequence:
         sequence:
           - action: switch.turn_off
             target:
-              entity_id: switch.3d_printer_power_strip_1
+              entity_id:
+                - switch.3d_printer_power_strip_1
+                - switch.ams_ht_power
       - conditions:
           - condition: state
             entity_id: switch.3d_printer_power_strip_1
@@ -17,7 +19,9 @@ sequence:
         sequence:
           - action: switch.turn_on
             target:
-              entity_id: switch.3d_printer_power_strip_1
+              entity_id:
+                - switch.3d_printer_power_strip_1
+                - switch.ams_ht_power
           - wait_template: >-
               {{ is_state('binary_sensor.p1s_online', 'on') and has_value('light.p1s_chamber_light') }}
             timeout: '00:02:00'

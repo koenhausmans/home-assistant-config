@@ -362,8 +362,14 @@ so existing imports are updated in place; affected automations are reloaded afte
 
 Home Assistant scripts in `scripts/*.yaml` are installed under their file stem. Install
 `p1s_power_toggle.yaml` before `home-dashboard.yaml` when deploying them separately.
-The dashboard's P1S toggle waits for the printer to come online before turning on the
-chamber light. The AMS HT outlet is controlled separately.
+The dashboard’s P1S toggle and the physical **3D Printer Button** share this script.
+Both toggle P1S and AMS HT power together. On startup the script waits for the P1S
+before turning on the chamber light. The dashboard’s AMS HT toggle still controls
+that outlet on its own.
+
+The physical button automation is managed in Home Assistant. Its blueprint input
+`action_button_up_short` runs `action: script.p1s_power_toggle`. Leave the down-button
+action in place.
 
 Dashboards are storage-mode dashboards: `dashboards/<url-path>.yaml` (the name must contain a
 hyphen) holds the dashboard config, with an optional top-level `x-meta:` block
