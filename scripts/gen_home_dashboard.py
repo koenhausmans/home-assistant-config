@@ -343,6 +343,41 @@ radar = {"type": "picture", "image": "https://image.buienradar.nl/2.0/image/anim
 
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
 # 0 = dry, else 10^((v-109)/32) mm/h
+def rain_series(name, color, work=False):
+    # Use a stable chart entity so a missing work zone doesn't hide the home series.
+    setup = "const latitude = 51.44, longitude = 5.48;" if not work else """
+const {latitude, longitude} = hass.states['zone.work']?.attributes ?? {};
+if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return [];
+const parts = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Amsterdam', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+}).formatToParts(now);
+const {weekday, hour, minute} = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+const localMinute = Number(hour) * 60 + Number(minute);
+if (weekday === 'Sat' || weekday === 'Sun' || localMinute < 360 || localMinute >= 1080) return [];
+"""
+    timestamp = """
+    const pointMinute = h * 60 + m;
+    if (pointMinute < 360 || pointMinute >= 1080) return [];
+    const time = (Math.floor(now.getTime() / 60000) + pointMinute - localMinute) * 60000;
+""" if work else """
+    const d = new Date(now); d.setHours(h, m, 0, 0);
+    if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
+    const time = d.getTime();
+"""
+    return {"entity": "sun.sun", "name": name, "unit": "mm/h", "type": "column", "color": color,
+        "data_generator": "const now = new Date();\n" + setup + r"""
+try {
+  const r = await fetch(`https://gpsgadget.buienradar.nl/data/raintext?lat=${latitude}&lon=${longitude}&c=${now.getTime()}`);
+  if (!r.ok) return [];
+  return Array.from((await r.text()).matchAll(/^(\d{1,3})\|(\d{2}):(\d{2})\r?$/gm)).flatMap(([, v, h, m]) => {
+    [v, h, m] = [v, h, m].map(Number);""" + timestamp + """
+    return [[time, v ? Math.round(10 ** ((v - 109) / 32) * 10) / 10 : 0]];
+  });
+} catch {
+  return [];
+}"""}
+
+
 def rain_chart(compact):
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
         "grid_options": {"columns": "full", "rows": "auto"},  # fixed rows leave blank space under the chart
@@ -353,16 +388,8 @@ def rain_chart(compact):
         "apex_config": {"chart": {"height": 150 if compact else 220}, "legend": {"show": False},
                         "tooltip": {"x": {"format": "HH:mm"}},
                         "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
-        "series": [{"entity": "sun.sun", "name": "Rain", "unit": "mm/h", "type": "column", "color": "#2196f3",
-                    "data_generator": """
-const r = await fetch('https://gpsgadget.buienradar.nl/data/raintext?lat=51.44&lon=5.48&c=' + Date.now());
-const now = new Date();
-return (await r.text()).trim().split(/\\r?\\n/).map((l) => {
-  const [v, t] = l.split('|'); const [h, m] = t.split(':').map(Number);
-  const d = new Date(now); d.setHours(h, m, 0, 0);
-  if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
-  return [d.getTime(), Number(v) ? Math.round(10 ** ((Number(v) - 109) / 32) * 10) / 10 : 0];
-});"""}]}
+        "series": [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]}
+
 
 climate.append(rain_chart(True))
 

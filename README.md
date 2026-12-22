@@ -377,6 +377,11 @@ hyphen) holds the dashboard config, with an optional top-level `x-meta:` block
 version replaces the whole dashboard; when the live config differs, the script shows a
 diff and asks before overwriting (`--yes` skips the question).
 
+Installing `home-dashboard` creates a passive `zone.work` if it does not exist and leaves
+any existing zone unchanged. Both rain charts show home rain in blue and work rain in orange.
+Work rain uses the zone's coordinates and appears Monday through Friday from 06:00 to 18:00
+(Europe/Amsterdam), on the charts' five-minute refresh cycle.
+
 Helpers in `helpers/*.yaml` are UI helpers created through their config flow
 (`<integration>: <type>: [form fields]`, e.g. `group: light:`). They are matched by
 integration and name; a changed helper goes through its options flow after a diff and

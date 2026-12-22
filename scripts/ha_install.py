@@ -394,6 +394,17 @@ def install_scripts(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -
 # --- dashboards ------------------------------------------------------------
 
 
+def ensure_work_zone(ha: HAClient, dry_run: bool) -> str:
+    # Check states for YAML zones and the registry for disabled storage zones.
+    if any(s["entity_id"] == "zone.work" for s in ha.call("get_states")) or any(
+        e["entity_id"] == "zone.work" for e in ha.call("config/entity_registry/list")
+    ):
+        return "unchanged"
+    if not dry_run:
+        ha.call("zone/create", name="Work", latitude=51.4996086, longitude=5.4530535, passive=True)
+    return "created"
+
+
 def install_dashboards(ha: HAClient, files: list[Path], dry_run: bool, yes: bool) -> list:
     results = []
     dashboards = {d["url_path"]: d for d in ha.call("lovelace/dashboards/list")}
@@ -406,37 +417,37 @@ def install_dashboards(ha: HAClient, files: list[Path], dry_run: bool, yes: bool
             if "-" not in url_path:
                 raise HAError("file name (url_path) must contain a hyphen")
 
-            if url_path not in dashboards:
-                if not dry_run:
+            exists = url_path in dashboards
+            live = None
+            if exists:
+                if dashboards[url_path].get("mode") == "yaml":
+                    raise HAError("dashboard is in YAML mode; it cannot be written via the API")
+                try:
+                    live = ha.call("lovelace/config", url_path=url_path, force=True)
+                except HAError as err:
+                    if "config_not_found" not in str(err):
+                        raise
+
+            if live is not None and live != config and not yes:
+                show_diff(live, config, url_path)
+                if dry_run or input(f"Overwrite dashboard '{url_path}'? [y/N]: ").strip().lower() not in ("y", "yes"):
+                    results.append((name, "skipped (differs from Home Assistant)"))
+                    continue
+            if url_path == "home-dashboard":
+                results.append(("zone.work", ensure_work_zone(ha, dry_run)))
+            if live == config:
+                results.append((name, "unchanged"))
+                continue
+            if not dry_run:
+                if not exists:
                     ha.call(
                         "lovelace/dashboards/create",
                         url_path=url_path,
                         title=meta.get("title", url_path),
                         **{k: meta[k] for k in ("icon", "show_in_sidebar", "require_admin") if k in meta},
                     )
-                    ha.call("lovelace/config/save", url_path=url_path, config=config)
-                results.append((name, "created"))
-                continue
-
-            if dashboards[url_path].get("mode") == "yaml":
-                raise HAError("dashboard is in YAML mode; it cannot be written via the API")
-            try:
-                live = ha.call("lovelace/config", url_path=url_path, force=True)
-            except HAError as err:
-                if "config_not_found" not in str(err):
-                    raise
-                live = None
-            if live == config:
-                results.append((name, "unchanged"))
-                continue
-            if live is not None and not yes:
-                show_diff(live, config, url_path)
-                if dry_run or input(f"Overwrite dashboard '{url_path}'? [y/N]: ").strip().lower() not in ("y", "yes"):
-                    results.append((name, "skipped (differs from Home Assistant)"))
-                    continue
-            if not dry_run:
                 ha.call("lovelace/config/save", url_path=url_path, config=config)
-            results.append((name, "updated"))
+            results.append((name, "updated" if exists else "created"))
         except (HAError, AttributeError, yaml.YAMLError) as err:
             results.append((name, f"FAILED: {err}"))
     return results
