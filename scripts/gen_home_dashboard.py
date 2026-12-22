@@ -515,7 +515,7 @@ home = {"title": "Home", "path": "home", "icon": "mdi:home-variant-outline",
                      {"type": "grid", "cards": popups + [vacuum_map_popup, vacuum_popup] + alert_popups}]}
 
 def usage_chart(title, series):
-    return {"type": "custom:apexcharts-card", "graph_span": "6h", "header": {"show": True, "title": title, "show_states": True},
+    return {"type": "custom:apexcharts-card", "graph_span": "6h", "header": {"show": True, "title": title, "show_states": False},
             "card_mod": BUBBLE_STYLE,
             "apex_config": {"chart": {"height": 150}, "legend": {"show": False},
                                                      "xaxis": {"labels": {"datetimeUTC": False, "format": "HH:mm"}}},

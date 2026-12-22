@@ -3386,7 +3386,7 @@ views:
         header:
           show: true
           title: Power
-          show_states: true
+          show_states: false
         card_mod:
           style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
             var(--bubble-main-background-color, var(--secondary-background-color)); }
@@ -3414,7 +3414,7 @@ views:
         header:
           show: true
           title: Gas
-          show_states: true
+          show_states: false
         card_mod:
           style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
             var(--bubble-main-background-color, var(--secondary-background-color)); }
@@ -3445,7 +3445,7 @@ views:
         header:
           show: true
           title: Water
-          show_states: true
+          show_states: false
         card_mod:
           style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
             var(--bubble-main-background-color, var(--secondary-background-color)); }
