@@ -378,7 +378,7 @@ views:
       card_type: button
       button_type: state
       entity: weather.knmi_eindhoven
-      name: Weather today
+      name: Weather Eindhoven
       button_action:
         tap_action:
           action: navigate

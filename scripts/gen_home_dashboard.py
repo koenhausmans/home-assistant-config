@@ -368,7 +368,7 @@ climate = [
 weather = [
     {"type": "heading", "heading": "Weather", "heading_style": "title", "badges": weather_badges,
      "card_mod": HEADING_BADGE_STYLE},
-    {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather today",
+    {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.knmi_eindhoven", "name": "Weather Eindhoven",
      "button_action": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}, "tap_action": {"action": "navigate", "navigation_path": "#weather"},
      "card_layout": "large-2-rows", "show_state": True, "show_attribute": True, "attribute": "temperature",
      "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
