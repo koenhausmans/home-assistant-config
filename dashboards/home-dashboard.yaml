@@ -446,10 +446,15 @@ views:
       card_mod:
         style: "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background: var(--bubble-main-background-color,\
           \ var(--secondary-background-color)); }\n#header { display: flex; align-items: baseline; gap: 8px; }\n#header::before,\
-          \ #header::after {\n  order: 1;\n  flex-shrink: 0;\n  color: var(--secondary-text-color);\n  font-size: 12px;\n\
-          \  padding-left: 12px;\n  background: radial-gradient(circle closest-side, var(--rain-legend-color) 85%, transparent)\
-          \ left center / 8px 8px no-repeat;\n}\n#header::before { margin-left: auto; }\n#header::before { content: \"Work\"\
-          ; --rain-legend-color: #ff9800; }\n#header::after { content: \"Home\"; --rain-legend-color: #2196f3; }\n"
+          \ #header::after, #header__title::after {\n  order: 1;\n  flex-shrink: 0;\n  color: var(--secondary-text-color);\n\
+          \  font-size: 12px;\n  padding-left: 12px;\n  background: radial-gradient(circle closest-side, var(--rain-legend-color)\
+          \ 85%, transparent) left center / 8px 8px no-repeat;\n}\n#header::before { margin-left: auto; }\n{% if now().weekday()\
+          \ in [1, 4, 5, 6] %}\n#header__title { display: flex; flex: 1; align-items: baseline; gap: 8px; min-width: 0; }\n\
+          #header__title::after { margin-left: auto; }\n#header::before { margin-left: 0; }\n#header__title::after { content:\
+          \ \"Work\"; --rain-legend-color: #ff9800; }\n#header::before { content: \"Home\"; --rain-legend-color: #2196f3;\
+          \ }\n#header::after { content: \"Echt\"; --rain-legend-color: #9c27b0; }\n{% else %}\n#header::before { content:\
+          \ \"Work\"; --rain-legend-color: #ff9800; }\n#header::after { content: \"Home\"; --rain-legend-color: #2196f3; }\n\
+          {% endif %}\n"
       apex_config:
         chart:
           height: 150
@@ -490,6 +495,23 @@ views:
           \ < 360 || pointMinute >= 1080) return [];\n    const time = (Math.floor(now.getTime() / 60000) + pointMinute -\
           \ localMinute) * 60000;\n\n    return [[time, v ? Math.round(10 ** ((v - 109) / 32) * 10) / 10 : 0]];\n  });\n}\
           \ catch {\n  return [];\n}"
+      - entity: sun.sun
+        name: Echt
+        unit: mm/h
+        type: column
+        color: '#9c27b0'
+        data_generator: "const now = new Date();\nconst days = [\"Tue\", \"Fri\", \"Sat\", \"Sun\"];\nconst latitude = 51.10583,\
+          \ longitude = 5.87361;\nconst local = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/Amsterdam', weekday:\
+          \ 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'\n});\nconst parts = (date) => Object.fromEntries(local.formatToParts(date).map(({type,\
+          \ value}) => [type, value]));\nif (!days.includes(parts(now).weekday)) return [];\n// Match local clock labels in\
+          \ forecast order to real instants, including DST changes.\nconst step = 5 * 60000;\nconst firstSlot = Math.floor(now.getTime()\
+          \ / step) * step;\nconst points = Array.from({length: 26}, (_, i) => {\n  const time = firstSlot + (i - 1) * step;\n\
+          \  return {time, ...parts(time)};\n});\nlet previous = -1;\n\ntry {\n  const r = await fetch(`https://gpsgadget.buienradar.nl/data/raintext?lat=${latitude}&lon=${longitude}&c=${now.getTime()}`);\n\
+          \  if (!r.ok) return [];\n  return Array.from((await r.text()).matchAll(/^(\\d{1,3})\\|(\\d{2}):(\\d{2})\\r?$/gm)).flatMap(([,\
+          \ v, h, m]) => {\n    [v, h, m] = [v, h, m].map(Number);\n    const index = points.findIndex((point, i) => i > previous\
+          \ && +point.hour === h && +point.minute === m);\n    if (index < 0) return [];\n    previous = index;\n    const\
+          \ {time, weekday} = points[index];\n    if (!days.includes(weekday)) return [];\n\n    return [[time, v ? Math.round(10\
+          \ ** ((v - 109) / 32) * 10) / 10 : 0]];\n  });\n} catch {\n  return [];\n}"
     - type: heading
       heading: Energy
       heading_style: title
@@ -3477,11 +3499,15 @@ views:
             card_mod:
               style: "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:\
                 \ var(--bubble-main-background-color, var(--secondary-background-color)); }\n#header { display: flex; align-items:\
-                \ baseline; gap: 8px; }\n#header::before, #header::after {\n  order: 1;\n  flex-shrink: 0;\n  color: var(--secondary-text-color);\n\
-                \  font-size: 12px;\n  padding-left: 12px;\n  background: radial-gradient(circle closest-side, var(--rain-legend-color)\
-                \ 85%, transparent) left center / 8px 8px no-repeat;\n}\n#header::before { margin-left: auto; }\n#header::before\
-                \ { content: \"Work\"; --rain-legend-color: #ff9800; }\n#header::after { content: \"Home\"; --rain-legend-color:\
-                \ #2196f3; }\n"
+                \ baseline; gap: 8px; }\n#header::before, #header::after, #header__title::after {\n  order: 1;\n  flex-shrink:\
+                \ 0;\n  color: var(--secondary-text-color);\n  font-size: 12px;\n  padding-left: 12px;\n  background: radial-gradient(circle\
+                \ closest-side, var(--rain-legend-color) 85%, transparent) left center / 8px 8px no-repeat;\n}\n#header::before\
+                \ { margin-left: auto; }\n{% if now().weekday() in [1, 4, 5, 6] %}\n#header__title { display: flex; flex:\
+                \ 1; align-items: baseline; gap: 8px; min-width: 0; }\n#header__title::after { margin-left: auto; }\n#header::before\
+                \ { margin-left: 0; }\n#header__title::after { content: \"Work\"; --rain-legend-color: #ff9800; }\n#header::before\
+                \ { content: \"Home\"; --rain-legend-color: #2196f3; }\n#header::after { content: \"Echt\"; --rain-legend-color:\
+                \ #9c27b0; }\n{% else %}\n#header::before { content: \"Work\"; --rain-legend-color: #ff9800; }\n#header::after\
+                \ { content: \"Home\"; --rain-legend-color: #2196f3; }\n{% endif %}\n"
             apex_config:
               chart:
                 height: 220
@@ -3524,6 +3550,24 @@ views:
                 \ + m;\n    if (pointMinute < 360 || pointMinute >= 1080) return [];\n    const time = (Math.floor(now.getTime()\
                 \ / 60000) + pointMinute - localMinute) * 60000;\n\n    return [[time, v ? Math.round(10 ** ((v - 109) / 32)\
                 \ * 10) / 10 : 0]];\n  });\n} catch {\n  return [];\n}"
+            - entity: sun.sun
+              name: Echt
+              unit: mm/h
+              type: column
+              color: '#9c27b0'
+              data_generator: "const now = new Date();\nconst days = [\"Tue\", \"Fri\", \"Sat\", \"Sun\"];\nconst latitude\
+                \ = 51.10583, longitude = 5.87361;\nconst local = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/Amsterdam',\
+                \ weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'\n});\nconst parts = (date) => Object.fromEntries(local.formatToParts(date).map(({type,\
+                \ value}) => [type, value]));\nif (!days.includes(parts(now).weekday)) return [];\n// Match local clock labels\
+                \ in forecast order to real instants, including DST changes.\nconst step = 5 * 60000;\nconst firstSlot = Math.floor(now.getTime()\
+                \ / step) * step;\nconst points = Array.from({length: 26}, (_, i) => {\n  const time = firstSlot + (i - 1)\
+                \ * step;\n  return {time, ...parts(time)};\n});\nlet previous = -1;\n\ntry {\n  const r = await fetch(`https://gpsgadget.buienradar.nl/data/raintext?lat=${latitude}&lon=${longitude}&c=${now.getTime()}`);\n\
+                \  if (!r.ok) return [];\n  return Array.from((await r.text()).matchAll(/^(\\d{1,3})\\|(\\d{2}):(\\d{2})\\\
+                r?$/gm)).flatMap(([, v, h, m]) => {\n    [v, h, m] = [v, h, m].map(Number);\n    const index = points.findIndex((point,\
+                \ i) => i > previous && +point.hour === h && +point.minute === m);\n    if (index < 0) return [];\n    previous\
+                \ = index;\n    const {time, weekday} = points[index];\n    if (!days.includes(weekday)) return [];\n\n  \
+                \  return [[time, v ? Math.round(10 ** ((v - 109) / 32) * 10) / 10 : 0]];\n  });\n} catch {\n  return [];\n\
+                }"
 - title: Energy
   path: energy
   icon: mdi:lightning-bolt

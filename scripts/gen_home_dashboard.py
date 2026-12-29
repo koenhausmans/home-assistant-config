@@ -365,6 +365,9 @@ climate = [
      "modules": ["default", "room_status"], "styles": CLIMATE_STYLE},
 ]
 
+ECHT_DAYS = (1, 4, 5, 6)  # Monday is 0, as in Python's weekday().
+ECHT_WEATHER_SCHEDULE = f"now().weekday() in {list(ECHT_DAYS)}"
+
 weather = [
     {"type": "heading", "heading": "Weather", "heading_style": "title", "badges": weather_badges,
      "card_mod": HEADING_BADGE_STYLE},
@@ -375,7 +378,7 @@ weather = [
                     sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
                     sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
     # Use Home Assistant's local time, not the dashboard viewer's timezone.
-    status({"condition": "template", "value_template": "{{ now().weekday() in [1, 4, 5, 6] }}"},
+    status({"condition": "template", "value_template": "{{ " + ECHT_WEATHER_SCHEDULE + " }}"},
            {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.echt", "name": "Weather Echt",
             "show_state": True, "show_attribute": True, "attribute": "temperature",
             "tap_action": {"action": "more-info"}, "button_action": {"tap_action": {"action": "more-info"}}}),
@@ -389,9 +392,9 @@ radar = {"type": "picture", "image": "https://image.buienradar.nl/2.0/image/anim
 
 # Buienradar has no rain graph widget, but its raintext endpoint allows CORS: "<0-255>|HH:MM" per 5 min,
 # 0 = dry, else 10^((v-109)/32) mm/h
-def rain_series(name, color, work=False):
+def rain_series(name, color):
     # Use a stable chart entity so a missing work zone doesn't hide the home series.
-    setup = "const latitude = 51.44, longitude = 5.48;" if not work else """
+    setup = "const latitude = 51.44, longitude = 5.48;" if name != "Work" else """
 const {latitude, longitude} = hass.states['zone.work']?.attributes ?? {};
 if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return [];
 const parts = new Intl.DateTimeFormat('en-GB', {
@@ -405,10 +408,35 @@ if (weekday === 'Sat' || weekday === 'Sun' || localMinute < 360 || localMinute >
     const pointMinute = h * 60 + m;
     if (pointMinute < 360 || pointMinute >= 1080) return [];
     const time = (Math.floor(now.getTime() / 60000) + pointMinute - localMinute) * 60000;
-""" if work else """
+""" if name == "Work" else """
     const d = new Date(now); d.setHours(h, m, 0, 0);
     if (d < now - 3600e3) d.setDate(d.getDate() + 1);  // times past midnight
     const time = d.getTime();
+"""
+    if name == "Echt":
+        day_names = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        setup = "const days = " + json.dumps([day_names[day] for day in ECHT_DAYS]) + """;
+const latitude = 51.10583, longitude = 5.87361;
+const local = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Amsterdam', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const parts = (date) => Object.fromEntries(local.formatToParts(date).map(({type, value}) => [type, value]));
+if (!days.includes(parts(now).weekday)) return [];
+// Match local clock labels in forecast order to real instants, including DST changes.
+const step = 5 * 60000;
+const firstSlot = Math.floor(now.getTime() / step) * step;
+const points = Array.from({length: 26}, (_, i) => {
+  const time = firstSlot + (i - 1) * step;
+  return {time, ...parts(time)};
+});
+let previous = -1;
+"""
+        timestamp = """
+    const index = points.findIndex((point, i) => i > previous && +point.hour === h && +point.minute === m);
+    if (index < 0) return [];
+    previous = index;
+    const {time, weekday} = points[index];
+    if (!days.includes(weekday)) return [];
 """
     return {"entity": "sun.sun", "name": name, "unit": "mm/h", "type": "column", "color": color,
         "data_generator": "const now = new Date();\n" + setup + r"""
@@ -425,10 +453,12 @@ try {
 
 
 def rain_chart(compact):
-    series = [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]
-    # Keep the header legend visible even when the Work series has no data.
+    home_rain = rain_series("Home", "#2196f3")
+    work_rain = rain_series("Work", "#ff9800")
+    echt_rain = rain_series("Echt", "#9c27b0")
+    # Keep Home and Work visible even with no data; the title carries the third legend slot on Echt days.
     legend_style = """#header { display: flex; align-items: baseline; gap: 8px; }
-#header::before, #header::after {
+#header::before, #header::after, #header__title::after {
   order: 1;
   flex-shrink: 0;
   color: var(--secondary-text-color);
@@ -437,8 +467,24 @@ def rain_chart(compact):
   background: radial-gradient(circle closest-side, var(--rain-legend-color) 85%, transparent) left center / 8px 8px no-repeat;
 }
 #header::before { margin-left: auto; }
-""" + "".join(f'#header::{side} {{ content: "{s["name"]}"; --rain-legend-color: {s["color"]}; }}\n'
-              for side, s in zip(("before", "after"), reversed(series)))
+"""
+
+    def legend_label(selector, entry):
+        return f'{selector} {{ content: "{entry["name"]}"; --rain-legend-color: {entry["color"]}; }}\n'
+
+    legend_style += (
+        "{% if " + ECHT_WEATHER_SCHEDULE + " %}\n"
+        "#header__title { display: flex; flex: 1; align-items: baseline; gap: 8px; min-width: 0; }\n"
+        "#header__title::after { margin-left: auto; }\n"
+        "#header::before { margin-left: 0; }\n"
+        + legend_label("#header__title::after", work_rain)
+        + legend_label("#header::before", home_rain)
+        + legend_label("#header::after", echt_rain)
+        + "{% else %}\n"
+        + legend_label("#header::before", work_rain)
+        + legend_label("#header::after", home_rain)
+        + "{% endif %}\n"
+    )
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
         "grid_options": {"columns": "full", "rows": "auto"},  # fixed rows leave blank space under the chart
         "header": {"show": True, "title": "Rain next 2 hours", "show_states": False} | (
@@ -448,7 +494,7 @@ def rain_chart(compact):
         "apex_config": {"chart": {"height": 150 if compact else 220}, "legend": {"show": False},
                         "tooltip": {"x": {"format": "HH:mm"}},
                         "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
-        "series": series}
+        "series": [home_rain, work_rain, echt_rain]}
 
 
 weather.append(rain_chart(True))

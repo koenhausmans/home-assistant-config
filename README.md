@@ -387,6 +387,8 @@ and Sundays in Home Assistant's time zone (`Europe/Amsterdam` here). Tap it for 
 Before installing the dashboard, add a separate [Met.no](https://www.home-assistant.io/integrations/met/)
 entry for Echt, Limburg, NL (latitude `51.10583`, longitude `5.87361`, elevation `31 m`),
 and set its weather entity ID to `weather.echt`. Leave the home weather entry unchanged.
+Both **Rain next 2 hours** charts show Echt in purple on the same days, using Buienradar
+forecasts. The series stops at midnight if the next day is not an Echt day.
 
 Helpers in `helpers/*.yaml` are UI helpers created through their config flow
 (`<integration>: <type>: [form fields]`, e.g. `group: light:`). They are matched by
