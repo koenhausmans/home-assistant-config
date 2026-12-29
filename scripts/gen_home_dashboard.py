@@ -420,16 +420,30 @@ try {
 
 
 def rain_chart(compact):
+    series = [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]
+    # Keep the header legend visible even when the Work series has no data.
+    legend_style = """#header { display: flex; align-items: baseline; gap: 8px; }
+#header::before, #header::after {
+  order: 1;
+  flex-shrink: 0;
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  padding-left: 12px;
+  background: radial-gradient(circle closest-side, var(--rain-legend-color) 85%, transparent) left center / 8px 8px no-repeat;
+}
+#header::before { margin-left: auto; }
+""" + "".join(f'#header::{side} {{ content: "{s["name"]}"; --rain-legend-color: {s["color"]}; }}\n'
+              for side, s in zip(("before", "after"), reversed(series)))
     return {"type": "custom:apexcharts-card", "graph_span": "2h", "span": {"start": "minute"}, "update_interval": "5min",
         "grid_options": {"columns": "full", "rows": "auto"},  # fixed rows leave blank space under the chart
         "header": {"show": True, "title": "Rain next 2 hours", "show_states": False} | (
             {"title_actions": {"tap_action": {"action": "navigate", "navigation_path": "#weather"}}} if compact else {}),
         "yaxis": [{"min": 0, "max": "~3", "decimals": 1, "apex_config": {"tickAmount": 3}}],
-        "card_mod": BUBBLE_STYLE,
+        "card_mod": {"style": BUBBLE_STYLE["style"] + legend_style},
         "apex_config": {"chart": {"height": 150 if compact else 220}, "legend": {"show": False},
                         "tooltip": {"x": {"format": "HH:mm"}},
                         "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
-        "series": [rain_series("Home", "#2196f3"), rain_series("Work", "#ff9800", work=True)]}
+        "series": series}
 
 
 weather.append(rain_chart(True))

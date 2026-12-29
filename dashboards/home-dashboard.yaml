@@ -426,10 +426,12 @@ views:
         apex_config:
           tickAmount: 3
       card_mod:
-        style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background: var(--bubble-main-background-color,
-          var(--secondary-background-color)); }
-
-          '
+        style: "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background: var(--bubble-main-background-color,\
+          \ var(--secondary-background-color)); }\n#header { display: flex; align-items: baseline; gap: 8px; }\n#header::before,\
+          \ #header::after {\n  order: 1;\n  flex-shrink: 0;\n  color: var(--secondary-text-color);\n  font-size: 12px;\n\
+          \  padding-left: 12px;\n  background: radial-gradient(circle closest-side, var(--rain-legend-color) 85%, transparent)\
+          \ left center / 8px 8px no-repeat;\n}\n#header::before { margin-left: auto; }\n#header::before { content: \"Work\"\
+          ; --rain-legend-color: #ff9800; }\n#header::after { content: \"Home\"; --rain-legend-color: #2196f3; }\n"
       apex_config:
         chart:
           height: 150
@@ -3455,10 +3457,13 @@ views:
               apex_config:
                 tickAmount: 3
             card_mod:
-              style: 'ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:
-                var(--bubble-main-background-color, var(--secondary-background-color)); }
-
-                '
+              style: "ha-card { border: none; box-shadow: none; border-radius: var(--bubble-border-radius, 32px); background:\
+                \ var(--bubble-main-background-color, var(--secondary-background-color)); }\n#header { display: flex; align-items:\
+                \ baseline; gap: 8px; }\n#header::before, #header::after {\n  order: 1;\n  flex-shrink: 0;\n  color: var(--secondary-text-color);\n\
+                \  font-size: 12px;\n  padding-left: 12px;\n  background: radial-gradient(circle closest-side, var(--rain-legend-color)\
+                \ 85%, transparent) left center / 8px 8px no-repeat;\n}\n#header::before { margin-left: auto; }\n#header::before\
+                \ { content: \"Work\"; --rain-legend-color: #ff9800; }\n#header::after { content: \"Home\"; --rain-legend-color:\
+                \ #2196f3; }\n"
             apex_config:
               chart:
                 height: 220
