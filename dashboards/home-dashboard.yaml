@@ -1496,6 +1496,8 @@ views:
                 height: 180
               grid:
                 show: false
+                padding:
+                  right: 5
               markers:
                 size:
                 - 0
@@ -1520,13 +1522,15 @@ views:
               apex_config:
                 tickAmount: 3
             - id: humidity
-              min: 0
-              max: 100
               opposite: true
               decimals: 0
+              min: '[[[ return Number.isFinite(value) ? Math.max(0, Math.floor((value - 2) / 5) * 5) : 0; ]]]'
+              max: '[[[ return Number.isFinite(value) ? Math.min(100, Math.ceil((value + 2) / 5) * 5) : 100; ]]]'
               apex_config:
                 tickAmount: 2
+                showForNullSeries: false
                 labels:
+                  offsetX: -8
                   formatter: '[[[ return (value) => value.toFixed(0) + "%"; ]]]'
             series:
             - entity: sensor.living_room_temperature
@@ -1774,6 +1778,8 @@ views:
                 height: 180
               grid:
                 show: false
+                padding:
+                  right: 5
               markers:
                 size:
                 - 0
@@ -2116,6 +2122,8 @@ views:
                 height: 180
               grid:
                 show: false
+                padding:
+                  right: 5
               markers:
                 size:
                 - 0
@@ -2140,13 +2148,15 @@ views:
               apex_config:
                 tickAmount: 3
             - id: humidity
-              min: 0
-              max: 100
               opposite: true
               decimals: 0
+              min: '[[[ return Number.isFinite(value) ? Math.max(0, Math.floor((value - 2) / 5) * 5) : 0; ]]]'
+              max: '[[[ return Number.isFinite(value) ? Math.min(100, Math.ceil((value + 2) / 5) * 5) : 100; ]]]'
               apex_config:
                 tickAmount: 2
+                showForNullSeries: false
                 labels:
+                  offsetX: -8
                   formatter: '[[[ return (value) => value.toFixed(0) + "%"; ]]]'
             series:
             - entity: sensor.office_sensor_temperature
@@ -2440,6 +2450,8 @@ views:
                 height: 180
               grid:
                 show: false
+                padding:
+                  right: 5
               markers:
                 size:
                 - 0
@@ -2464,13 +2476,15 @@ views:
               apex_config:
                 tickAmount: 3
             - id: humidity
-              min: 0
-              max: 100
               opposite: true
               decimals: 0
+              min: '[[[ return Number.isFinite(value) ? Math.max(0, Math.floor((value - 2) / 5) * 5) : 0; ]]]'
+              max: '[[[ return Number.isFinite(value) ? Math.min(100, Math.ceil((value + 2) / 5) * 5) : 100; ]]]'
               apex_config:
                 tickAmount: 2
+                showForNullSeries: false
                 labels:
+                  offsetX: -8
                   formatter: '[[[ return (value) => value.toFixed(0) + "%"; ]]]'
             series:
             - entity: sensor.bedroom_temperature_temperature
@@ -2770,6 +2784,8 @@ views:
                 height: 180
               grid:
                 show: false
+                padding:
+                  right: 5
               markers:
                 size:
                 - 0

@@ -157,14 +157,18 @@ for (name, slug, prefix, icon, temp, humidity, motion, lights) in ROOMS:
                    "modern_tooltip": {"time_format": "HH:mm"},
                    "experimental": {"color_threshold": True},
                    "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
-                                   "grid": {"show": False}, "markers": {"size": [0, 0, 0, 4] + ([0] if humidity else [])},
+                                   "grid": {"show": False, "padding": {"right": 5}},
+                                   "markers": {"size": [0, 0, 0, 4] + ([0] if humidity else [])},
                                    # Extend the value left above the endpoint so it doesn't need its own column.
                                    "dataLabels": {"textAnchor": "end", "offsetY": -10,
                                                   "formatter": '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'},
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
                    "yaxis": [{"id": "temperature", "min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}},
-                             *([{"id": "humidity", "min": 0, "max": 100, "opposite": True, "decimals": 0,
-                                 "apex_config": {"tickAmount": 2, "labels": {
+                             # Round the humidity range out with headroom, staying within 0–100%.
+                             *([{"id": "humidity", "opposite": True, "decimals": 0,
+                                 "min": '[[[ return Number.isFinite(value) ? Math.max(0, Math.floor((value - 2) / 5) * 5) : 0; ]]]',
+                                 "max": '[[[ return Number.isFinite(value) ? Math.min(100, Math.ceil((value + 2) / 5) * 5) : 100; ]]]',
+                                 "apex_config": {"tickAmount": 2, "showForNullSeries": False, "labels": {"offsetX": -8,
                                      "formatter": '[[[ return (value) => value.toFixed(0) + "%"; ]]]'}}}] if humidity else [])],
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
                                "yaxis_id": "temperature", "data_generator": ROOM_AVG_NOW,
