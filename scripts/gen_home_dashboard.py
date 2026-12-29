@@ -22,22 +22,22 @@ with HAClient(get_config(False)) as ha:
     scene_lights = {s["entity_id"]: ha.rest("GET", f"config/scene/config/{s['attributes']['id']}").get("entities", {})
                     for s in states if s["entity_id"].startswith("scene.") and "id" in s["attributes"]}
 
-ROOMS = [  # (name, slug, scene prefix, icon, temp, humidity, motion, lights)
- ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature","sensor.living_room_humidity",None,
+ROOMS = [  # (name, slug, scene prefix, icon, temp, motion, lights)
+ ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature",None,
   [("light.living_room_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.living_room_globe","Globe","mdi:globe-light-outline"),
    ("light.living_room_standing","Standing lamp","mdi:floor-lamp-outline"),("light.dinnertable_left","Dinner table left","mdi:ceiling-light-multiple-outline"),
    ("light.dinnertable_right","Dinner table right","mdi:ceiling-light-multiple-outline")]),
- ("Kitchen","kitchen","kitchen","mdi:fridge-outline","sensor.kitchen_motion_3_temperature",None,"binary_sensor.kitchen_motion_3_occupancy",
+ ("Kitchen","kitchen","kitchen","mdi:fridge-outline","sensor.kitchen_motion_3_temperature","binary_sensor.kitchen_motion_3_occupancy",
   [("light.kitchen_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.kitchen_lightstrip","Light strip","mdi:led-strip-variant"),
    ("light.kitchen_lightstrip_top","Light strip top","mdi:led-strip-variant")]),
- ("Office","office","office","mdi:desk","sensor.office_sensor_temperature","sensor.office_sensor_humidity",None,
+ ("Office","office","office","mdi:desk","sensor.office_sensor_temperature",None,
   [("light.office_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.office_desklight_light","Desk light","mdi:desk-lamp"),
    ("light.office_lightstrip","Light strip","mdi:led-strip-variant")]),
- ("Bedroom","bedroom","bedroom","mdi:bed-outline","sensor.bedroom_temperature_temperature","sensor.bedroom_temperature_humidity",None,
+ ("Bedroom","bedroom","bedroom","mdi:bed-outline","sensor.bedroom_temperature_temperature",None,
   [("light.bedroom_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.bedroom_standing","Standing lamp","mdi:floor-lamp-outline")]),
- ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature",None,"binary_sensor.hallway_motion_occupancy_2",
+ ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature","binary_sensor.hallway_motion_occupancy_2",
   [("light.hallway_ceiling","Ceiling","mdi:ceiling-light-outline")]),
- ("Bathroom","bathroom","bathroom","mdi:shower","",None,None,
+ ("Bathroom","bathroom","bathroom","mdi:shower","",None,
   [("light.bathroom_mirror","Mirror","mdi:mirror"),("light.bathroom_spots","Spots","mdi:light-recessed"),
    ("light.toilet_ceiling","Toilet","mdi:toilet")]),
 ]
@@ -125,7 +125,7 @@ def two_cols(left, right):
                                                         "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}}}]}
 
 
-for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
+for (name, slug, prefix, icon, temp, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
     room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
@@ -133,7 +133,7 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
         "tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"},
         "button_action": {"tap_action": {"action": "navigate", "navigation_path": hash_}, "hold_action": {"action": "toggle"}},
         "sub_button": {"main": [], "bottom": subs}, "grid_options": {"rows": 2}, "card_layout": "large", "styles": ":host { margin: 0 !important; --row-height: 45px; }\n.bubble-content-container { align-self: center; }\n.bubble-sub-button { pointer-events: none; }\n"})
-    head = [sub(e, None, show_icon=True) for e in (temp, hum) if e]
+    head = [sub(temp, show_icon=True)] if temp else []
     cards = [{"type": "custom:bubble-card", "card_type": "separator", "name": "Lights", "icon": "mdi:lightbulb-outline"}]
     cards += [{"type": "custom:bubble-card", "card_type": "button", "button_type": "slider", "entity": e, "name": n,
                "icon": ic, "show_state": True, "modules": ["default", "ulm_icon"]} for e, n, ic in lights]

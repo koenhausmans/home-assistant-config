@@ -1083,10 +1083,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - entity: sensor.living_room_humidity
-          show_state: true
-          show_background: false
-          show_icon: true
         bottom: []
       width_desktop: 1080px
       styles: ':host { --masonry-view-card-margin: 0px; }
@@ -1859,10 +1855,6 @@ views:
           show_state: true
           show_background: false
           show_icon: true
-        - entity: sensor.office_sensor_humidity
-          show_state: true
-          show_background: false
-          show_icon: true
         bottom: []
       width_desktop: 1080px
       styles: ':host { --masonry-view-card-margin: 0px; }
@@ -2197,10 +2189,6 @@ views:
       sub_button:
         main:
         - entity: sensor.bedroom_temperature_temperature
-          show_state: true
-          show_background: false
-          show_icon: true
-        - entity: sensor.bedroom_temperature_humidity
           show_state: true
           show_background: false
           show_icon: true
