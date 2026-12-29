@@ -1,11 +1,12 @@
 room_brightness:
   name: Room brightness
-  version: v1.0
+  version: v1.1
   creator: koenhausmans
   description: |
     Adds a slider to a room popup's light group header. The fill shows the
     average brightness, counting off lights as zero and ignoring unavailable
-    or on/off-only lights. Drag the room name to shift member levels together.
+    or on/off-only lights. Tap the bar to toggle the group or drag to shift
+    member levels together.
   code: |
     ${(() => {
       const header = card.querySelector('.bubble-header .bubble-button-card-container');
@@ -39,12 +40,12 @@ room_brightness:
         slider.setAttribute('aria-label', 'Average room light brightness');
         title.append(label, slider);
 
-        slider.addEventListener('input', () => {
+        const preview = () => {
           slider.dataset.preview = '';
           show(slider.valueAsNumber);
           slider.setAttribute('aria-valuetext', label.textContent);
-        });
-        slider.addEventListener('change', () => {
+        };
+        const applyBrightness = () => {
           delete slider.dataset.preview;
           const lights = members(slider.hass);
           const target = slider.valueAsNumber;
@@ -65,14 +66,52 @@ room_brightness:
             slider.hass.callService('light', brightness ? 'turn_on' : 'turn_off', data)
               .catch((err) => console.error('Room brightness:', err));
           }
+        };
+        // Keep the native range for keyboard access. Handle pointer gestures ourselves
+        // so a tap on the track can't jump to that brightness before we detect a drag.
+        slider.addEventListener('input', preview);
+        slider.addEventListener('change', applyBrightness);
+        let gesture;
+        title.addEventListener('pointerdown', (ev) => {
+          if (!ev.isPrimary || ev.button !== 0 || gesture) return;
+          ev.preventDefault();
+          slider.focus({ preventScroll: true });
+          title.setPointerCapture(ev.pointerId);
+          gesture = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, dragged: false, moved: false };
         });
-        slider.addEventListener('pointercancel', () => {
+        const trackPointer = (ev) => {
+          const dx = Math.abs(ev.clientX - gesture.x);
+          const dy = Math.abs(ev.clientY - gesture.y);
+          gesture.moved ||= Math.max(dx, dy) >= 6;
+          gesture.dragged ||= dx >= 6 && dx >= dy;
+          if (!gesture.dragged) return;
+          const { left, width } = slider.getBoundingClientRect();
+          slider.value = Math.round(clamp(255 * (ev.clientX - left) / width));
+          preview();
+        };
+        title.addEventListener('pointermove', (ev) => {
+          if (ev.pointerId === gesture?.id) trackPointer(ev);
+        });
+        title.addEventListener('pointerup', (ev) => {
+          if (ev.pointerId !== gesture?.id) return;
+          trackPointer(ev);
+          const { dragged, moved } = gesture;
+          gesture = null;
+          if (dragged) applyBrightness();
+          else if (!moved) slider.hass.callService('light', 'toggle', { entity_id: entity })
+            .catch((err) => console.error('Room brightness:', err));
+        });
+        const cancel = (ev) => {
+          if (ev.pointerId !== gesture?.id) return;
+          gesture = null;
           delete slider.dataset.preview;
           slider.sync();
-        });
-        // Don't let Bubble Card treat slider interaction as a tap or swipe-to-close.
+        };
+        title.addEventListener('pointercancel', cancel);
+        title.addEventListener('lostpointercapture', cancel);
+        // Don't let Bubble Card treat slider interaction as a second tap or swipe-to-close.
         for (const event of ['click', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
-          slider.addEventListener(event, (ev) => ev.stopPropagation());
+          title.addEventListener(event, (ev) => ev.stopPropagation());
         }
       }
       slider.hass = hass;
@@ -94,12 +133,14 @@ room_brightness:
         transparent var(--room-brightness-fill)) !important;
     }
     .bubble-header .bubble-name-container:has(.room-brightness-slider) { align-self: stretch; }
+    .bubble-header .bubble-name-container:has(.room-brightness-slider:enabled) {
+      cursor: ew-resize; pointer-events: auto; touch-action: none;
+    }
     .room-brightness-label { font-size: 12px; opacity: 0.7; }
     .room-brightness-slider {
       position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-      opacity: 0; cursor: ew-resize; pointer-events: auto; touch-action: none;
+      opacity: 0; pointer-events: none;
     }
-    .room-brightness-slider:disabled { pointer-events: none; }
     .bubble-name-container:has(.room-brightness-slider:focus-visible) {
       outline: 2px solid var(--primary-color); outline-offset: -2px; border-radius: 6px;
     }
