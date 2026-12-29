@@ -1491,7 +1491,10 @@ views:
               color_threshold: true
             apex_config:
               legend:
-                show: false
+                show: true
+                position: right
+                onItemClick:
+                  toggleDataSeries: false
               chart:
                 height: 180
               grid:
@@ -1502,6 +1505,7 @@ views:
                 - 0
                 - 0
                 - 4
+                - 0
               dataLabels:
                 textAnchor: end
                 offsetY: -20
@@ -1512,17 +1516,25 @@ views:
                   datetimeUTC: false
                   format: HH:mm
             yaxis:
-            - min: '|-1|'
+            - id: temperature
+              min: '|-1|'
               max: '|+1|'
               decimals: 0
               apex_config:
                 tickAmount: 3
+            - id: humidity
+              min: 0
+              max: 100
+              show: false
             series:
             - entity: sensor.living_room_temperature
               name: Temperature
               type: line
               curve: smooth
               stroke_width: 3
+              yaxis_id: temperature
+              show:
+                legend_value: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1544,10 +1556,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: min
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1560,10 +1574,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: max
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1576,15 +1592,33 @@ views:
               type: line
               color: '#2196f3'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 datalabels: true
                 in_tooltip: false
+                in_legend: false
               data_generator: 'const value = parseFloat(entity.state);
 
                 const point = [end.getTime(), value];
 
                 return Number.isFinite(value) ? [point] : [];'
+            - entity: sensor.living_room_humidity
+              name: Humidity
+              type: line
+              color: '#90caf9'
+              yaxis_id: humidity
+              curve: smooth
+              stroke_width: 1
+              show:
+                legend_value: false
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#kitchen'
@@ -1740,7 +1774,10 @@ views:
               color_threshold: true
             apex_config:
               legend:
-                show: false
+                show: true
+                position: right
+                onItemClick:
+                  toggleDataSeries: false
               chart:
                 height: 180
               grid:
@@ -1761,7 +1798,8 @@ views:
                   datetimeUTC: false
                   format: HH:mm
             yaxis:
-            - min: '|-1|'
+            - id: temperature
+              min: '|-1|'
               max: '|+1|'
               decimals: 0
               apex_config:
@@ -1772,6 +1810,9 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              yaxis_id: temperature
+              show:
+                legend_value: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1793,10 +1834,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: min
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1809,10 +1852,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: max
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -1825,10 +1870,12 @@ views:
               type: line
               color: '#2196f3'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 datalabels: true
                 in_tooltip: false
+                in_legend: false
               data_generator: 'const value = parseFloat(entity.state);
 
                 const point = [end.getTime(), value];
@@ -2077,7 +2124,10 @@ views:
               color_threshold: true
             apex_config:
               legend:
-                show: false
+                show: true
+                position: right
+                onItemClick:
+                  toggleDataSeries: false
               chart:
                 height: 180
               grid:
@@ -2088,6 +2138,7 @@ views:
                 - 0
                 - 0
                 - 4
+                - 0
               dataLabels:
                 textAnchor: end
                 offsetY: -20
@@ -2098,17 +2149,25 @@ views:
                   datetimeUTC: false
                   format: HH:mm
             yaxis:
-            - min: '|-1|'
+            - id: temperature
+              min: '|-1|'
               max: '|+1|'
               decimals: 0
               apex_config:
                 tickAmount: 3
+            - id: humidity
+              min: 0
+              max: 100
+              show: false
             series:
             - entity: sensor.office_sensor_temperature
               name: Temperature
               type: line
               curve: smooth
               stroke_width: 3
+              yaxis_id: temperature
+              show:
+                legend_value: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2130,10 +2189,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: min
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2146,10 +2207,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: max
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2162,15 +2225,33 @@ views:
               type: line
               color: '#2196f3'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 datalabels: true
                 in_tooltip: false
+                in_legend: false
               data_generator: 'const value = parseFloat(entity.state);
 
                 const point = [end.getTime(), value];
 
                 return Number.isFinite(value) ? [point] : [];'
+            - entity: sensor.office_sensor_humidity
+              name: Humidity
+              type: line
+              color: '#90caf9'
+              yaxis_id: humidity
+              curve: smooth
+              stroke_width: 1
+              show:
+                legend_value: false
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#bedroom'
@@ -2372,7 +2453,10 @@ views:
               color_threshold: true
             apex_config:
               legend:
-                show: false
+                show: true
+                position: right
+                onItemClick:
+                  toggleDataSeries: false
               chart:
                 height: 180
               grid:
@@ -2383,6 +2467,7 @@ views:
                 - 0
                 - 0
                 - 4
+                - 0
               dataLabels:
                 textAnchor: end
                 offsetY: -20
@@ -2393,17 +2478,25 @@ views:
                   datetimeUTC: false
                   format: HH:mm
             yaxis:
-            - min: '|-1|'
+            - id: temperature
+              min: '|-1|'
               max: '|+1|'
               decimals: 0
               apex_config:
                 tickAmount: 3
+            - id: humidity
+              min: 0
+              max: 100
+              show: false
             series:
             - entity: sensor.bedroom_temperature_temperature
               name: Temperature
               type: line
               curve: smooth
               stroke_width: 3
+              yaxis_id: temperature
+              show:
+                legend_value: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2425,10 +2518,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: min
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2441,10 +2536,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: max
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2457,15 +2554,33 @@ views:
               type: line
               color: '#2196f3'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 datalabels: true
                 in_tooltip: false
+                in_legend: false
               data_generator: 'const value = parseFloat(entity.state);
 
                 const point = [end.getTime(), value];
 
                 return Number.isFinite(value) ? [point] : [];'
+            - entity: sensor.bedroom_temperature_humidity
+              name: Humidity
+              type: line
+              color: '#90caf9'
+              yaxis_id: humidity
+              curve: smooth
+              stroke_width: 1
+              show:
+                legend_value: false
+              data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
+                \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
+                \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
+                \ (!isNaN(v)) (b[Math.max(Math.floor(p.lu * 1000 / 1800000) * 1800000, new Date(start).getTime() + 300000)]\
+                \ ??= []).push(v);\n}\nconst out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].reduce((a,\
+                \ c) => a + c, 0) / b[t].length]);\nconst value = parseFloat(entity.state);\nconst point = [end.getTime(),\
+                \ value];\nif (Number.isFinite(value)) out.push(point);\nreturn out;\n"
     - type: custom:bubble-card
       card_type: pop-up
       hash: '#hallway'
@@ -2673,7 +2788,10 @@ views:
               color_threshold: true
             apex_config:
               legend:
-                show: false
+                show: true
+                position: right
+                onItemClick:
+                  toggleDataSeries: false
               chart:
                 height: 180
               grid:
@@ -2694,7 +2812,8 @@ views:
                   datetimeUTC: false
                   format: HH:mm
             yaxis:
-            - min: '|-1|'
+            - id: temperature
+              min: '|-1|'
               max: '|+1|'
               decimals: 0
               apex_config:
@@ -2705,6 +2824,9 @@ views:
               type: line
               curve: smooth
               stroke_width: 3
+              yaxis_id: temperature
+              show:
+                legend_value: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2726,10 +2848,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: min
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2742,10 +2866,12 @@ views:
               type: line
               color: '#ff9800'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 extremas: max
                 in_tooltip: false
+                in_legend: false
               data_generator: "\nconst r = await hass.callWS({type: \"history/history_during_period\", start_time: new Date(start).toISOString(),\n\
                 \  end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes:\
                 \ true});\nconst b = {};\nfor (const p of r[entity.entity_id] || []) {\n  const v = parseFloat(p.s);\n  if\
@@ -2758,10 +2884,12 @@ views:
               type: line
               color: '#2196f3'
               extend_to: false
+              yaxis_id: temperature
               stroke_width: 0
               show:
                 datalabels: true
                 in_tooltip: false
+                in_legend: false
               data_generator: 'const value = parseFloat(entity.state);
 
                 const point = [end.getTime(), value];

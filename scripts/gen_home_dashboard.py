@@ -22,22 +22,22 @@ with HAClient(get_config(False)) as ha:
     scene_lights = {s["entity_id"]: ha.rest("GET", f"config/scene/config/{s['attributes']['id']}").get("entities", {})
                     for s in states if s["entity_id"].startswith("scene.") and "id" in s["attributes"]}
 
-ROOMS = [  # (name, slug, scene prefix, icon, temp, motion, lights)
- ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature",None,
+ROOMS = [  # (name, slug, scene prefix, icon, temp, humidity, motion, lights)
+ ("Living room","living_room","living","mdi:sofa-outline","sensor.living_room_temperature","sensor.living_room_humidity",None,
   [("light.living_room_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.living_room_globe","Globe","mdi:globe-light-outline"),
    ("light.living_room_standing","Standing lamp","mdi:floor-lamp-outline"),("light.dinnertable_left","Dinner table left","mdi:ceiling-light-multiple-outline"),
    ("light.dinnertable_right","Dinner table right","mdi:ceiling-light-multiple-outline")]),
- ("Kitchen","kitchen","kitchen","mdi:fridge-outline","sensor.kitchen_motion_3_temperature","binary_sensor.kitchen_motion_3_occupancy",
+ ("Kitchen","kitchen","kitchen","mdi:fridge-outline","sensor.kitchen_motion_3_temperature",None,"binary_sensor.kitchen_motion_3_occupancy",
   [("light.kitchen_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.kitchen_lightstrip","Light strip","mdi:led-strip-variant"),
    ("light.kitchen_lightstrip_top","Light strip top","mdi:led-strip-variant")]),
- ("Office","office","office","mdi:desk","sensor.office_sensor_temperature",None,
+ ("Office","office","office","mdi:desk","sensor.office_sensor_temperature","sensor.office_sensor_humidity",None,
   [("light.office_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.office_desklight_light","Desk light","mdi:desk-lamp"),
    ("light.office_lightstrip","Light strip","mdi:led-strip-variant")]),
- ("Bedroom","bedroom","bedroom","mdi:bed-outline","sensor.bedroom_temperature_temperature",None,
+ ("Bedroom","bedroom","bedroom","mdi:bed-outline","sensor.bedroom_temperature_temperature","sensor.bedroom_temperature_humidity",None,
   [("light.bedroom_ceiling","Ceiling","mdi:ceiling-light-outline"),("light.bedroom_standing","Standing lamp","mdi:floor-lamp-outline")]),
- ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature","binary_sensor.hallway_motion_occupancy_2",
+ ("Hallway","hallway","hallway","mdi:door","sensor.frontdoor_sensor_temperature",None,"binary_sensor.hallway_motion_occupancy_2",
   [("light.hallway_ceiling","Ceiling","mdi:ceiling-light-outline")]),
- ("Bathroom","bathroom","bathroom","mdi:shower","",None,
+ ("Bathroom","bathroom","bathroom","mdi:shower","",None,None,
   [("light.bathroom_mirror","Mirror","mdi:mirror"),("light.bathroom_spots","Spots","mdi:light-recessed"),
    ("light.toilet_ceiling","Toilet","mdi:toilet")]),
 ]
@@ -93,7 +93,7 @@ BUBBLE_STYLE = {"style": "ha-card { border: none; box-shadow: none; border-radiu
 
 # 30 min averages, then TAIL picks what to plot. The first block starts 5 min into the chart: the card's window
 # starts a moment after the generator's, and the extrema search skips points before it (group_by can't mix functions or skip labels)
-TEMP_AVG = """
+ROOM_AVG = """
 const r = await hass.callWS({type: "history/history_during_period", start_time: new Date(start).toISOString(),
   end_time: new Date(end).toISOString(), entity_ids: [entity.entity_id], minimal_response: true, no_attributes: true});
 const b = {};
@@ -105,10 +105,10 @@ const out = Object.keys(b).map(Number).sort((x, y) => x - y).map(t => [t, b[t].r
 TAIL
 """
 # Keep the endpoint and its label inside the card's window, even if the history request takes time.
-TEMP_NOW_POINT = "const value = parseFloat(entity.state);\nconst point = [end.getTime(), value];"
-TEMP_AVG_NOW = TEMP_AVG.replace("TAIL", TEMP_NOW_POINT + "\nif (Number.isFinite(value)) out.push(point);\nreturn out;")
+ROOM_NOW_POINT = "const value = parseFloat(entity.state);\nconst point = [end.getTime(), value];"
+ROOM_AVG_NOW = ROOM_AVG.replace("TAIL", ROOM_NOW_POINT + "\nif (Number.isFinite(value)) out.push(point);\nreturn out;")
 # one low/high point, dropped within 1 h of now where its label would cover the "now" label
-TEMP_EXTREME = {f: TEMP_AVG.replace("TAIL", f"const e = out.reduce((a, p) => Math.{f}(a[1], p[1]) === p[1] ? p : a, out[0]);\n"
+TEMP_EXTREME = {f: ROOM_AVG.replace("TAIL", f"const e = out.reduce((a, p) => Math.{f}(a[1], p[1]) === p[1] ? p : a, out[0]);\n"
                                             f"return e && Date.now() - e[0] > 3600000 ? [e, [e[0] + 1, e[1] {'+' if f == 'min' else '-'} 1e-6]] : [];")
                 for f in ("min", "max")}  # the nudged copy keeps the card's extrema search, which treats the last value as lasting to the chart end, on e
 
@@ -125,7 +125,7 @@ def two_cols(left, right):
                                                         "mediaquery": {"(min-width: 768px)": {"grid-template-columns": "1fr 1fr"}}}}]}
 
 
-for (name, slug, prefix, icon, temp, motion, lights) in ROOMS:
+for (name, slug, prefix, icon, temp, humidity, motion, lights) in ROOMS:
     group, hash_ = f"light.{slug}_lights", f"#{slug.replace('_', '-')}"
     subs = ([sub(temp, "mdi:thermometer")] if temp else []) + [sub(f"sensor.{slug}_lights_on", "mdi:lightbulb-group-outline", tap_action={"action": "more-info", "entity": group})]
     room_cards.append({"type": "custom:bubble-card", "card_type": "button", "button_type": "state", "entity": group,
@@ -156,23 +156,31 @@ for (name, slug, prefix, icon, temp, motion, lights) in ROOMS:
                    # The legacy tooltip.x.format leaves the crosshair stuck with the single-point Now series.
                    "modern_tooltip": {"time_format": "HH:mm"},
                    "experimental": {"color_threshold": True},
-                   "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
-                                   "grid": {"show": False}, "markers": {"size": [0, 0, 0, 4]},
+                   "apex_config": {"legend": {"show": True, "position": "right",
+                                               "onItemClick": {"toggleDataSeries": False}},
+                                   "chart": {"height": 180},
+                                   "grid": {"show": False}, "markers": {"size": [0, 0, 0, 4] + ([0] if humidity else [])},
                                    # Extend the value left above the endpoint so it doesn't need its own column.
                                    "dataLabels": {"textAnchor": "end", "offsetY": -20,
                                                   "formatter": '[[[ return (value) => value.toFixed(1) + "°C"; ]]]'},
                                    "xaxis": {"tickAmount": 4, "labels": {"datetimeUTC": False, "format": "HH:mm"}}},
-                   "yaxis": [{"min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}}],
+                   "yaxis": [{"id": "temperature", "min": "|-1|", "max": "|+1|", "decimals": 0, "apex_config": {"tickAmount": 3}},
+                             *([{"id": "humidity", "min": 0, "max": 100, "show": False}] if humidity else [])],
                    "series": [{"entity": temp, "name": "Temperature", "type": "line", "curve": "smooth", "stroke_width": 3,
-                               "data_generator": TEMP_AVG_NOW,
+                               "yaxis_id": "temperature", "show": {"legend_value": False}, "data_generator": ROOM_AVG_NOW,
                                "color_threshold": [{"value": 16, "color": "#2196f3"}, {"value": 19, "color": "#4caf50"},
                                                    {"value": 22, "color": "#ff9800"}, {"value": 25, "color": "#f44336"}]},
                               # Label the historical extrema separately from the live reading.
-                              *({"entity": temp, "name": n, "type": "line", "color": "#ff9800", "extend_to": False, "stroke_width": 0, "show": {"extremas": f, "in_tooltip": False},
+                              *({"entity": temp, "name": n, "type": "line", "color": "#ff9800", "extend_to": False, "yaxis_id": "temperature",
+                                 "stroke_width": 0, "show": {"extremas": f, "in_tooltip": False, "in_legend": False},
                                  "data_generator": TEMP_EXTREME[f]} for n, f in (("Low", "min"), ("High", "max"))),
                               {"entity": temp, "name": "Now", "type": "line", "color": "#2196f3", "extend_to": False,
-                               "stroke_width": 0, "show": {"datalabels": True, "in_tooltip": False},
-                               "data_generator": TEMP_NOW_POINT + "\nreturn Number.isFinite(value) ? [point] : [];"}]}]
+                               "yaxis_id": "temperature", "stroke_width": 0,
+                               "show": {"datalabels": True, "in_tooltip": False, "in_legend": False},
+                               "data_generator": ROOM_NOW_POINT + "\nreturn Number.isFinite(value) ? [point] : [];"},
+                              *([{"entity": humidity, "name": "Humidity", "type": "line", "color": "#90caf9",
+                                  "yaxis_id": "humidity", "curve": "smooth", "stroke_width": 1,
+                                  "show": {"legend_value": False}, "data_generator": ROOM_AVG_NOW}] if humidity else [])]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
         "entity": group, "button_type": "switch", "show_header": True, "modules": ["default", "room_brightness"],
         "tap_action": {"action": "toggle"}, "hold_action": {"action": "more-info"},
