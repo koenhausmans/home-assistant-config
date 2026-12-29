@@ -425,6 +425,11 @@ The `home-dashboard` dashboard uses Bubble Card's own styling (no theme) and nee
 auto-entities, Weather Forecast Card, xiaomi-vacuum-map-card, apexcharts-card and card-mod (only to
 keep the Buienradar frame transparent in dark mode).
 
+In a room popup, drag across the room name to change the average brightness. The header fill
+shows that average, including off lights at 0%. Each available dimmable light changes by the
+same amount until it reaches 0% or 100%; the other lights keep adjusting. Tap the room icon
+to toggle the group.
+
 ## Optional: update notifications
 
 To get "new version available" notifications for these blueprints, use the

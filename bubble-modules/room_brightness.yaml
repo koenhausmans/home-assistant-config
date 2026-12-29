@@ -1,0 +1,105 @@
+room_brightness:
+  name: Room brightness
+  version: v1.0
+  creator: koenhausmans
+  description: |
+    Adds a slider to a room popup's light group header. The fill shows the
+    average brightness, counting off lights as zero and ignoring unavailable
+    or on/off-only lights. Drag the room name to shift member levels together.
+  code: |
+    ${(() => {
+      const header = card.querySelector('.bubble-header .bubble-button-card-container');
+      const title = header?.querySelector('.bubble-name-container');
+      if (!title) return '';
+
+      const clamp = (level) => Math.min(255, Math.max(0, level));
+      const members = (hass) => (hass.states[entity]?.attributes?.entity_id || []).flatMap((id) => {
+        const light = hass.states[id];
+        if (!light || !['on', 'off'].includes(light.state)) return [];
+        if (!light.attributes.supported_color_modes?.some((mode) => !['onoff', 'unknown'].includes(mode))) return [];
+        return [{ id, level: light.state === 'off' ? 0 : light.attributes.brightness ?? 255 }];
+      });
+      const mean = (lights, shift = 0) => lights.reduce((sum, { level }) => sum + clamp(level + shift), 0) / lights.length;
+      const show = (level) => {
+        const percent = level * 100 / 255;
+        header.style.setProperty('--room-brightness-fill', `${percent}%`);
+        label.textContent = `${Math.round(percent)}%`;
+      };
+      let slider = title.querySelector('.room-brightness-slider');
+      let label = title.querySelector('.room-brightness-label');
+      if (!slider) {
+        label = document.createElement('span');
+        label.className = 'room-brightness-label';
+        label.setAttribute('aria-hidden', 'true');
+        slider = document.createElement('input');
+        slider.className = 'room-brightness-slider';
+        slider.type = 'range';
+        slider.min = 0;
+        slider.max = 255;
+        slider.setAttribute('aria-label', 'Average room light brightness');
+        title.append(label, slider);
+
+        slider.addEventListener('input', () => {
+          slider.dataset.preview = '';
+          show(slider.valueAsNumber);
+          slider.setAttribute('aria-valuetext', label.textContent);
+        });
+        slider.addEventListener('change', () => {
+          delete slider.dataset.preview;
+          const lights = members(slider.hass);
+          const target = slider.valueAsNumber;
+          if (!lights.length) return;
+          // Find one shift whose average after clipping matches the chosen value.
+          // Clipped lights stop moving; the others absorb the remaining change.
+          let low = -255, high = 255;
+          for (let i = 0; i < 20; i++) {
+            const mid = (low + high) / 2;
+            if (mean(lights, mid) < target) low = mid;
+            else high = mid;
+          }
+          const shift = (low + high) / 2;
+          for (const { id, level } of lights) {
+            const brightness = Math.round(clamp(level + shift));
+            if (brightness === level) continue;
+            const data = brightness ? { entity_id: id, brightness } : { entity_id: id };
+            slider.hass.callService('light', brightness ? 'turn_on' : 'turn_off', data)
+              .catch((err) => console.error('Room brightness:', err));
+          }
+        });
+        slider.addEventListener('pointercancel', () => {
+          delete slider.dataset.preview;
+          slider.sync();
+        });
+        // Don't let Bubble Card treat slider interaction as a tap or swipe-to-close.
+        for (const event of ['click', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+          slider.addEventListener(event, (ev) => ev.stopPropagation());
+        }
+      }
+      slider.hass = hass;
+      slider.sync = () => {
+        const lights = members(hass);
+        slider.disabled = label.hidden = !lights.length;
+        if ('preview' in slider.dataset && lights.length) return;
+        const level = lights.length ? mean(lights) : 0;
+        // Keep both endpoints reachable when rounding a nearly empty/full room.
+        slider.value = level > 0 && level < 255 ? Math.max(1, Math.min(254, Math.round(level))) : level;
+        show(level);
+        slider.setAttribute('aria-valuetext', label.textContent);
+      };
+      slider.sync();
+      return '';
+    })()}
+    .bubble-header .bubble-button-card-container:has(.room-brightness-slider) .bubble-background {
+      background: linear-gradient(to right, rgba(255, 214, 0, 0.24) var(--room-brightness-fill),
+        transparent var(--room-brightness-fill)) !important;
+    }
+    .bubble-header .bubble-name-container:has(.room-brightness-slider) { align-self: stretch; }
+    .room-brightness-label { font-size: 12px; opacity: 0.7; }
+    .room-brightness-slider {
+      position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+      opacity: 0; cursor: ew-resize; pointer-events: auto; touch-action: none;
+    }
+    .room-brightness-slider:disabled { pointer-events: none; }
+    .bubble-name-container:has(.room-brightness-slider:focus-visible) {
+      outline: 2px solid var(--primary-color); outline-offset: -2px; border-radius: 6px;
+    }

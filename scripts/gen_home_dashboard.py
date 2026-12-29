@@ -174,7 +174,8 @@ for (name, slug, prefix, icon, temp, hum, motion, lights) in ROOMS:
                                "stroke_width": 0, "show": {"datalabels": True, "in_tooltip": False},
                                "data_generator": TEMP_NOW_POINT + "\nreturn Number.isFinite(value) ? [point] : [];"}]}]
     popups.append({"type": "custom:bubble-card", "card_type": "pop-up", "hash": hash_, "name": name, "icon": icon,
-        "entity": group, "button_type": "switch", "show_header": True, "modules": ["default"],
+        "entity": group, "button_type": "switch", "show_header": True, "modules": ["default", "room_brightness"],
+        "tap_action": {"action": "toggle"}, "hold_action": {"action": "more-info"},
         "sub_button": {"main": head, "bottom": []}, **(two_cols(cards, right) if right else {"cards": cards})})
 
 B = "custom:bubble-card"

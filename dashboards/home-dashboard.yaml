@@ -1072,6 +1072,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main:
         - entity: sensor.living_room_temperature
@@ -1594,6 +1599,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main:
         - entity: sensor.kitchen_motion_3_temperature
@@ -1838,6 +1848,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main:
         - entity: sensor.office_sensor_temperature
@@ -2174,6 +2189,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main:
         - entity: sensor.bedroom_temperature_temperature
@@ -2468,6 +2488,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main:
         - entity: sensor.frontdoor_sensor_temperature
@@ -2764,6 +2789,11 @@ views:
       show_header: true
       modules:
       - default
+      - room_brightness
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
       sub_button:
         main: []
         bottom: []
