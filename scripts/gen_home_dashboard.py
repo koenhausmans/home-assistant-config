@@ -616,7 +616,7 @@ energy = {"title": "Energy", "path": "energy", "icon": "mdi:lightning-bolt",
         usage_chart("Water", {"entity": "sensor.water_pulse_meter", "name": "Water", "color": "#2196f3", "stroke_width": 2,
                               "unit": "l/min", "group_by": {"func": "max", "duration": "5min"}})]}]},
     {"type": "grid", "cards": [{"type": "energy-date-selection"}, {"type": "energy-distribution", "link_dashboard": True},
-                               {"type": "energy-sources-table"}]},
+                               {"type": "energy-sources-table", "types": ["grid", "gas", "water"], "show_only_totals": True}]},
     {"type": "grid", "cards": [{"type": "energy-usage-graph"}, {"type": "energy-water-graph"}]}]}
 
 def printer_power(name, switch, power, icon, tap=None):

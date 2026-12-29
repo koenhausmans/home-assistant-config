@@ -3688,6 +3688,11 @@ views:
     - type: energy-distribution
       link_dashboard: true
     - type: energy-sources-table
+      types:
+      - grid
+      - gas
+      - water
+      show_only_totals: true
   - type: grid
     cards:
     - type: energy-usage-graph
