@@ -29,20 +29,16 @@ Dashboard:
 ----------
 
 - [ ] Add bathroom temperature & humidity sensor in Home Assistant, currently not installed yet
-- [X] Add titles with the tabbar on the Home dashboard
-- [ ] Fix energy graphs, remove heating, add dot at end with current value if not zoomed
-- [ ] Why is there a lower limit of 17C for the Central heating?
+- [X] Only show the grid, gas & water total in the source/energy overview of the energy tab.
 
 Cleanup after the new `home-dashboard` dashboard works:
 ----------------------------------------------------
 
-- [X] Removed the old `dashboard-home` dashboard. The Vacuum popup in `home-dashboard` replaces its Vacuum view.
-- [X] Remove the `ui-lovelace-minimalist` dashboard and the UI Lovelace Minimalist integration.
-- [ ] Remove unused frontend resources, after checking the other dashboards (`bambu-dashboard`, `dashboard-power`, `dashboard-temperature`, `roborock-qrevo`, `lovelace`) don't use them: button-card, vertical-stack-in-card, hui-element, config-template-card, custom-ui, light-entity-card, my-cards, state-switch, mushroom. Keep card-mod and layout-card: `home-dashboard` uses them.
+- [X] Remove unused frontend resources, after checking the other dashboards (`bambu-dashboard`, `dashboard-power`, `dashboard-temperature`, `roborock-qrevo`, `lovelace`) don't use them: button-card, vertical-stack-in-card, hui-element, config-template-card, custom-ui, light-entity-card, my-cards, state-switch, mushroom. Keep card-mod and layout-card: `home-dashboard` uses them.
 - [ ] Remove the dashboards now covered by `home-dashboard` tabs: `dashboard-power`, `dashboard-temperature`, `bambu-dashboard`, `roborock-qrevo`, `map`.
 - [ ] After removing `bambu-dashboard`: button-card, config-template-card and timer-bar-card are likely unused too.
 - [X] Delete `input_boolean.washing_machine_running`: replaced by `input_select.washing_machine` (blueprint v0.3.0).
-- [ ] Delete the `Toilet lights` group (`light.toilet_lights`) and `Toilet lights on` sensor in HA: the toilet light moved into `Bathroom lights`.
-- [ ] Check for old blueprint copies in HA (imported from previous repo URLs), re-point their automations, delete the copies.
+- [X] Delete the `Toilet lights` group (`light.toilet_lights`) and `Toilet lights on` sensor in HA: the toilet light moved into `Bathroom lights`.
+- [X] Check for old blueprint copies in HA (imported from previous repo URLs), re-point their automations, delete the copies.
 
 
