@@ -157,7 +157,7 @@ for (name, slug, prefix, icon, temp, humidity, motion, lights) in ROOMS:
                    "modern_tooltip": {"time_format": "HH:mm"},
                    "experimental": {"color_threshold": True},
                    "apex_config": {"legend": {"show": False}, "chart": {"height": 180},
-                                   "grid": {"show": False, "padding": {"right": 5}},
+                                   "grid": {"show": False, "padding": {"top": -10, "right": 5, "bottom": -2, "left": 4}},
                                    "markers": {"size": [0, 0, 0, 4] + ([0] if humidity else [])},
                                    # Extend the value left above the endpoint so it doesn't need its own column.
                                    "dataLabels": {"textAnchor": "end", "offsetY": -10,

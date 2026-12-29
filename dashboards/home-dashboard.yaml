@@ -1497,7 +1497,10 @@ views:
               grid:
                 show: false
                 padding:
+                  top: -10
                   right: 5
+                  bottom: -2
+                  left: 4
               markers:
                 size:
                 - 0
@@ -1779,7 +1782,10 @@ views:
               grid:
                 show: false
                 padding:
+                  top: -10
                   right: 5
+                  bottom: -2
+                  left: 4
               markers:
                 size:
                 - 0
@@ -2123,7 +2129,10 @@ views:
               grid:
                 show: false
                 padding:
+                  top: -10
                   right: 5
+                  bottom: -2
+                  left: 4
               markers:
                 size:
                 - 0
@@ -2451,7 +2460,10 @@ views:
               grid:
                 show: false
                 padding:
+                  top: -10
                   right: 5
+                  bottom: -2
+                  left: 4
               markers:
                 size:
                 - 0
@@ -2785,7 +2797,10 @@ views:
               grid:
                 show: false
                 padding:
+                  top: -10
                   right: 5
+                  bottom: -2
+                  left: 4
               markers:
                 size:
                 - 0
