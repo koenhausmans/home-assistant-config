@@ -374,6 +374,11 @@ weather = [
      "sub_button": [sub("sensor.knmi_max_temperature_today", "mdi:thermometer-chevron-up"),
                     sub("sensor.knmi_min_temperature_today", "mdi:thermometer-chevron-down"),
                     sub("sensor.knmi_precipitation_today", "mdi:weather-rainy")]},
+    # Use Home Assistant's local time, not the dashboard viewer's timezone.
+    status({"condition": "template", "value_template": "{{ now().weekday() in [1, 4, 5, 6] }}"},
+           {"type": B, "card_type": "button", "button_type": "state", "entity": "weather.echt", "name": "Weather Echt",
+            "show_state": True, "show_attribute": True, "attribute": "temperature",
+            "tap_action": {"action": "more-info"}, "button_action": {"tap_action": {"action": "more-info"}}}),
 ]
 
 # the zoommap gadget has fixed sizes (330x330, 550x512) that never fit the pop-up width;

@@ -403,6 +403,24 @@ views:
         show_state: true
         show_background: false
         icon: mdi:weather-rainy
+    - type: conditional
+      conditions:
+      - condition: template
+        value_template: '{{ now().weekday() in [1, 4, 5, 6] }}'
+      card:
+        type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: weather.echt
+        name: Weather Echt
+        show_state: true
+        show_attribute: true
+        attribute: temperature
+        tap_action:
+          action: more-info
+        button_action:
+          tap_action:
+            action: more-info
     - type: custom:apexcharts-card
       graph_span: 2h
       span:

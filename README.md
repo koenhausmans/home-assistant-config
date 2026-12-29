@@ -382,6 +382,12 @@ any existing zone unchanged. Both rain charts show home rain in blue and work ra
 Work rain uses the zone's coordinates and appears Monday through Friday from 06:00 to 18:00
 (Europe/Amsterdam), on the charts' five-minute refresh cycle.
 
+The **Weather Echt** card shows conditions and temperature on Tuesdays, Fridays, Saturdays
+and Sundays in Home Assistant's time zone (`Europe/Amsterdam` here). Tap it for the forecast.
+Before installing the dashboard, add a separate [Met.no](https://www.home-assistant.io/integrations/met/)
+entry for Echt, Limburg, NL (latitude `51.10583`, longitude `5.87361`, elevation `31 m`),
+and set its weather entity ID to `weather.echt`. Leave the home weather entry unchanged.
+
 Helpers in `helpers/*.yaml` are UI helpers created through their config flow
 (`<integration>: <type>: [form fields]`, e.g. `group: light:`). They are matched by
 integration and name; a changed helper goes through its options flow after a diff and
