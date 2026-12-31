@@ -400,8 +400,9 @@ plain list per domain in the same files, created over the WebSocket API.
 
 `helpers/alerts.yaml` counts devices with a low battery (≤ 15% or a battery-low flag;
 Companion-app devices skipped), disconnected devices (all entities except MQTT Last seen
-diagnostics are unavailable), and Zigbee2MQTT devices that have not reported for more
-than 72 hours. The `home-dashboard` Status section lists them. To exempt a device, give it the
+diagnostics are unavailable), Zigbee2MQTT devices that have not reported for more than
+72 hours, and Roborock alerts (robot or dock errors, problem sensors such as water shortage,
+and overdue maintenance). The `home-dashboard` Status section lists them. To exempt a device, give it the
 **No alerts** label in Home Assistant (device page → Labels).
 
 For the **Stale devices** warning:

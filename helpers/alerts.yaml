@@ -72,3 +72,24 @@ template:
           {% endif %}
         {% endfor %}
         {{ ns.items | count }}
+
+    # Roborock robot and dock: reported errors, problem sensors that are on and overdue maintenance.
+    - name: Vacuum alert count
+      state: >-
+        {% set skip = label_devices('no_alerts') %}
+        {% set vacuum = integration_entities('roborock') %}
+        {% set ns = namespace(items=[]) %}
+        {% for s in (states.sensor | list) + (states.binary_sensor | list)
+             if s.entity_id in vacuum and device_id(s.entity_id) not in skip %}
+          {% set d = device_id(s.entity_id) %}
+          {% set name = s.name | replace(device_attr(d, 'name_by_user') or device_attr(d, 'name'), '') | trim %}
+          {% if s.entity_id.endswith('_error') and s.state not in ['none', 'ok', 'unknown', 'unavailable'] %}
+            {% set ns.items = ns.items + [{'entity': s.entity_id, 'name': name, 'level': state_translated(s.entity_id)}] %}
+          {% elif s.attributes.device_class == 'problem' and s.state == 'on' %}
+            {% set ns.items = ns.items + [{'entity': s.entity_id, 'name': name}] %}
+          {% elif s.entity_id.endswith('_time_left') and s.attributes.device_class == 'duration'
+                  and s.state | is_number and s.state | float <= 0 %}
+            {% set ns.items = ns.items + [{'entity': s.entity_id, 'name': name | replace(' time left', ''), 'level': 'overdue'}] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.items | count }}
